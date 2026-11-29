@@ -1,0 +1,21 @@
+flowchart {
+  src "diagram.gr" [shape: stadium]
+  parse "Parse + validate"
+  layout "Layout" {
+    elk "ELK.js"
+    wasm "Rust / WASM"
+  }
+  out "Renderers" {
+    svg "SVG"
+    png "PNG"
+    pdf "PDF"
+    drawio "draw.io"
+    canvas "Canvas"
+    term "Terminal"
+  }
+  src -> parse
+  parse -> elk
+  parse -> wasm : "large graphs"
+  elk -> out
+  wasm -> out
+}

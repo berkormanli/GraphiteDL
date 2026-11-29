@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="815" height="662" viewBox="-20 -20 815 662" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A erd diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+      <g transform="translate(265, 12)" id="node-customers" role="group" aria-label="Entity: customers" class="">
+        <rect class="node-rect" width="210" height="30" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+        <text class="node-label" x="105" y="15">customers</text>
+        
+        <g transform="translate(0, 30)" id="node-customers-attr-0">
+          <rect width="210" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; font-weight: bold;">
+            🔑 id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 50)" id="node-customers-attr-1">
+          <rect width="210" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            name: string
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 70)" id="node-customers-attr-2">
+          <rect width="210" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            email: string
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 90)" id="node-customers-attr-3">
+          <rect width="210" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            created_at: timestamp
+          </text>
+        </g>
+      
+        <rect width="210" height="110" style="fill: none; stroke: #bbbbbb; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(567.6666666666666, 256)" id="node-products" role="group" aria-label="Entity: products" class="">
+        <rect class="node-rect" width="158" height="30" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+        <text class="node-label" x="79" y="15">products</text>
+        
+        <g transform="translate(0, 30)" id="node-products-attr-0">
+          <rect width="158" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; font-weight: bold;">
+            🔑 id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 50)" id="node-products-attr-1">
+          <rect width="158" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            name: string
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 70)" id="node-products-attr-2">
+          <rect width="158" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            price: decimal
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 90)" id="node-products-attr-3">
+          <rect width="158" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            stock: integer
+          </text>
+        </g>
+      
+        <rect width="158" height="110" style="fill: none; stroke: #bbbbbb; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(265, 236)" id="node-orders" role="group" aria-label="Entity: orders" class="">
+        <rect class="node-rect" width="210" height="30" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+        <text class="node-label" x="105" y="15">orders</text>
+        
+        <g transform="translate(0, 30)" id="node-orders-attr-0">
+          <rect width="210" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; font-weight: bold;">
+            🔑 id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 50)" id="node-orders-attr-1">
+          <rect width="210" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            customer_id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 70)" id="node-orders-attr-2">
+          <rect width="210" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            status: string
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 90)" id="node-orders-attr-3">
+          <rect width="210" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            total: decimal
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 110)" id="node-orders-attr-4">
+          <rect width="210" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            created_at: timestamp
+          </text>
+        </g>
+      
+        <rect width="210" height="130" style="fill: none; stroke: #bbbbbb; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(338, 480)" id="node-order_items" role="group" aria-label="Entity: order_items" class="">
+        <rect class="node-rect" width="195" height="30" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+        <text class="node-label" x="97.5" y="15">order_items</text>
+        
+        <g transform="translate(0, 30)" id="node-order_items-attr-0">
+          <rect width="195" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; font-weight: bold;">
+            🔑 id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 50)" id="node-order_items-attr-1">
+          <rect width="195" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            order_id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 70)" id="node-order_items-attr-2">
+          <rect width="195" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            product_id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 90)" id="node-order_items-attr-3">
+          <rect width="195" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            quantity: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 110)" id="node-order_items-attr-4">
+          <rect width="195" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            price: decimal
+          </text>
+        </g>
+      
+        <rect width="195" height="130" style="fill: none; stroke: #bbbbbb; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(583, 480)" id="node-categories" role="group" aria-label="Entity: categories" class="">
+        <rect class="node-rect" width="180" height="30" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+        <text class="node-label" x="90" y="15">categories</text>
+        
+        <g transform="translate(0, 30)" id="node-categories-attr-0">
+          <rect width="180" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; font-weight: bold;">
+            🔑 id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 50)" id="node-categories-attr-1">
+          <rect width="180" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            name: string
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 70)" id="node-categories-attr-2">
+          <rect width="180" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            description: text
+          </text>
+        </g>
+      
+        <rect width="180" height="90" style="fill: none; stroke: #bbbbbb; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(12, 32)" id="node-product_categories" role="group" aria-label="Entity: product_categories" class="">
+        <rect class="node-rect" width="203" height="30" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+        <text class="node-label" x="101.5" y="15">product_categories</text>
+        
+        <g transform="translate(0, 30)" id="node-product_categories-attr-0">
+          <rect width="203" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            product_id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 50)" id="node-product_categories-attr-1">
+          <rect width="203" height="20" style="fill: #1e1e1e; stroke: #444444;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee; ">
+            category_id: integer
+          </text>
+        </g>
+      
+        <rect width="203" height="70" style="fill: none; stroke: #bbbbbb; stroke-width: 2px;" />
+      </g>
+      
+        
+        
+    <g role="group" aria-label="Connection from customers to orders: places" class="">
+ <path class="edge-path" id="edge-customers-orders-0" d="M 370 122 L 370 236" style="stroke: #999999; stroke-dasharray: none; marker-start: url(#one); marker-end: url(#many);" />
+      <text class="edge-label" x="345.5" y="183">places</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from orders to order_items: contains" class="">
+ <path class="edge-path" id="edge-orders-order_items-1" d="M 370 366 L 370 440 L 403 440 L 403 480" style="stroke: #999999; stroke-dasharray: none; marker-start: url(#one); marker-end: url(#many);" />
+      <text class="edge-label" x="338" y="427">contains</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from products to order_items: ordered in" class="">
+ <path class="edge-path" id="edge-products-order_items-2" d="M 620.3333333333334 366 L 620.3333333333334 376 L 468 376 L 468 480" style="stroke: #999999; stroke-dasharray: none; marker-start: url(#one); marker-end: url(#many);" />
+      <text class="edge-label" x="428.5" y="427">ordered in</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from products to categories: categorized as" class="">
+ <path class="edge-path" id="edge-products-categories-3" d="M 673 366 L 673 480" style="stroke: #999999; stroke-dasharray: none; marker-start: url(#many-start); marker-end: url(#many);" />
+      <text class="edge-label" x="618.5" y="427">categorized as</text>
+    </g>
+    
+        
+      </g>
+    </svg>

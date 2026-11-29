@@ -1,0 +1,27 @@
+sequence {
+  caller "Caller"
+  CheckoutService "CheckoutService"
+  OrderRepository "OrderRepository"
+  PaymentGateway "PaymentGateway"
+  Entity "Entity"
+
+  caller -> CheckoutService : "checkout()"
+  activate CheckoutService
+  CheckoutService -> OrderRepository : "findById(…)"
+  activate OrderRepository
+  deactivate OrderRepository
+  OrderRepository --> CheckoutService : "Promise<Order | undefined>"
+  CheckoutService -> PaymentGateway : "charge(…)"
+  activate PaymentGateway
+  deactivate PaymentGateway
+  PaymentGateway --> CheckoutService : "boolean"
+  CheckoutService -> OrderRepository : "save(…)"
+  activate OrderRepository
+  OrderRepository -> Entity : "getId()"
+  activate Entity
+  deactivate Entity
+  Entity --> OrderRepository : "string"
+  deactivate OrderRepository
+  deactivate CheckoutService
+}
+

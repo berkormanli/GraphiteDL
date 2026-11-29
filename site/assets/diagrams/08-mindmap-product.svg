@@ -1,0 +1,514 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="799" height="1480" viewBox="-20 -20 799 1480" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A mindmap diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#ffffff" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#666666" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#666666" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#666666" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#666666" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #333333; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #666666; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #eeeeee; stroke: #333333; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #fff5ad; stroke: #e6db74; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #333333; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #cccccc; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+      <g transform="translate(0, 700)" id="node-Root" role="group" aria-label="MindMap: New Product">
+        <rect width="113" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="56.5" y="20" style="fill: #333; font-weight: bold;">New Product</text>
+      </g>
+      
+
+      <g transform="translate(173, 1344)" id="node-Timeline" role="group" aria-label="MindMap: Timeline">
+        <rect width="173" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="86.5" y="20" style="fill: #333; font-weight: bold;">Timeline</text>
+      </g>
+      
+
+      <g transform="translate(406, 1400)" id="node-Phase3" role="group" aria-label="MindMap: V2 - 16 weeks">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">V2 - 16 weeks</text>
+      </g>
+      
+
+      <g transform="translate(406, 1344)" id="node-Phase2" role="group" aria-label="MindMap: V1 - 12 weeks">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">V1 - 12 weeks</text>
+      </g>
+      
+
+      <g transform="translate(406, 1288)" id="node-Phase1" role="group" aria-label="MindMap: MVP - 8 weeks">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">MVP - 8 weeks</text>
+      </g>
+      
+
+      <g transform="translate(173, 1008)" id="node-Technical" role="group" aria-label="MindMap: Technical Decisions">
+        <rect width="173" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="86.5" y="20" style="fill: #333; font-weight: bold;">Technical Decisions</text>
+      </g>
+      
+
+      <g transform="translate(406, 1176)" id="node-Infra" role="group" aria-label="MindMap: Infrastructure">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Infrastructure</text>
+      </g>
+      
+
+      <g transform="translate(624, 1232)" id="node-K8s" role="group" aria-label="MindMap: Kubernetes">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Kubernetes</text>
+      </g>
+      
+
+      <g transform="translate(624, 1176)" id="node-Docker" role="group" aria-label="MindMap: Docker">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Docker</text>
+      </g>
+      
+
+      <g transform="translate(624, 1120)" id="node-AWS" role="group" aria-label="MindMap: AWS">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">AWS</text>
+      </g>
+      
+
+      <g transform="translate(406, 1008)" id="node-Backend" role="group" aria-label="MindMap: Backend">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Backend</text>
+      </g>
+      
+
+      <g transform="translate(624, 1064)" id="node-Redis" role="group" aria-label="MindMap: Redis">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Redis</text>
+      </g>
+      
+
+      <g transform="translate(624, 1008)" id="node-Postgres" role="group" aria-label="MindMap: PostgreSQL">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">PostgreSQL</text>
+      </g>
+      
+
+      <g transform="translate(624, 952)" id="node-Node" role="group" aria-label="MindMap: Node.js">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Node.js</text>
+      </g>
+      
+
+      <g transform="translate(406, 840)" id="node-Frontend" role="group" aria-label="MindMap: Frontend">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Frontend</text>
+      </g>
+      
+
+      <g transform="translate(624, 896)" id="node-Tailwind" role="group" aria-label="MindMap: Tailwind">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Tailwind</text>
+      </g>
+      
+
+      <g transform="translate(624, 840)" id="node-TypeScript" role="group" aria-label="MindMap: TypeScript">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">TypeScript</text>
+      </g>
+      
+
+      <g transform="translate(624, 784)" id="node-React" role="group" aria-label="MindMap: React">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">React</text>
+      </g>
+      
+
+      <g transform="translate(173, 532)" id="node-Features" role="group" aria-label="MindMap: Core Features">
+        <rect width="173" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="86.5" y="20" style="fill: #333; font-weight: bold;">Core Features</text>
+      </g>
+      
+
+      <g transform="translate(406, 672)" id="node-Settings" role="group" aria-label="MindMap: Settings">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Settings</text>
+      </g>
+      
+
+      <g transform="translate(624, 728)" id="node-Security" role="group" aria-label="MindMap: Security">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Security</text>
+      </g>
+      
+
+      <g transform="translate(624, 672)" id="node-Preferences" role="group" aria-label="MindMap: Preferences">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Preferences</text>
+      </g>
+      
+
+      <g transform="translate(624, 616)" id="node-Profile" role="group" aria-label="MindMap: Profile">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Profile</text>
+      </g>
+      
+
+      <g transform="translate(406, 532)" id="node-Dashboard" role="group" aria-label="MindMap: Dashboard">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Dashboard</text>
+      </g>
+      
+
+      <g transform="translate(624, 560)" id="node-Reports" role="group" aria-label="MindMap: Reports">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Reports</text>
+      </g>
+      
+
+      <g transform="translate(624, 504)" id="node-Analytics" role="group" aria-label="MindMap: Analytics">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Analytics</text>
+      </g>
+      
+
+      <g transform="translate(406, 392)" id="node-Auth" role="group" aria-label="MindMap: Authentication">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Authentication</text>
+      </g>
+      
+
+      <g transform="translate(624, 448)" id="node-MFA" role="group" aria-label="MindMap: Two-Factor">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Two-Factor</text>
+      </g>
+      
+
+      <g transform="translate(624, 392)" id="node-OAuth" role="group" aria-label="MindMap: Social Login">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Social Login</text>
+      </g>
+      
+
+      <g transform="translate(624, 336)" id="node-Login" role="group" aria-label="MindMap: Email/Password">
+        <rect width="135" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="67.5" y="20" style="fill: #333; font-weight: bold;">Email/Password</text>
+      </g>
+      
+
+      <g transform="translate(173, 224)" id="node-Users" role="group" aria-label="MindMap: Target Users">
+        <rect width="173" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="86.5" y="20" style="fill: #333; font-weight: bold;">Target Users</text>
+      </g>
+      
+
+      <g transform="translate(406, 280)" id="node-Admin" role="group" aria-label="MindMap: Administrators">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Administrators</text>
+      </g>
+      
+
+      <g transform="translate(406, 224)" id="node-Secondary" role="group" aria-label="MindMap: Secondary Users">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Secondary Users</text>
+      </g>
+      
+
+      <g transform="translate(406, 168)" id="node-Primary" role="group" aria-label="MindMap: Primary Users">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Primary Users</text>
+      </g>
+      
+
+      <g transform="translate(173, 56)" id="node-Vision" role="group" aria-label="MindMap: Product Vision">
+        <rect width="173" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="86.5" y="20" style="fill: #333; font-weight: bold;">Product Vision</text>
+      </g>
+      
+
+      <g transform="translate(406, 112)" id="node-Goals" role="group" aria-label="MindMap: Primary Goals">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Primary Goals</text>
+      </g>
+      
+
+      <g transform="translate(406, 56)" id="node-Values" role="group" aria-label="MindMap: Core Values">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Core Values</text>
+      </g>
+      
+
+      <g transform="translate(406, 0)" id="node-Mission" role="group" aria-label="MindMap: Mission Statement">
+        <rect width="158" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="79" y="20" style="fill: #333; font-weight: bold;">Mission Statement</text>
+      </g>
+      
+        
+        
+    <g role="group" aria-label="Connection from Vision to Mission" class="">
+ <path class="edge-path" id="edge-Vision-Mission-0" d="M 346 76 L 406 20" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Vision to Values" class="">
+ <path class="edge-path" id="edge-Vision-Values-1" d="M 346 76 L 406 76" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Vision to Goals" class="">
+ <path class="edge-path" id="edge-Vision-Goals-2" d="M 346 76 L 406 132" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Users to Primary" class="">
+ <path class="edge-path" id="edge-Users-Primary-3" d="M 346 244 L 406 188" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Users to Secondary" class="">
+ <path class="edge-path" id="edge-Users-Secondary-4" d="M 346 244 L 406 244" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Users to Admin" class="">
+ <path class="edge-path" id="edge-Users-Admin-5" d="M 346 244 L 406 300" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Auth to Login" class="">
+ <path class="edge-path" id="edge-Auth-Login-6" d="M 564 412 L 624 356" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Auth to OAuth" class="">
+ <path class="edge-path" id="edge-Auth-OAuth-7" d="M 564 412 L 624 412" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Auth to MFA" class="">
+ <path class="edge-path" id="edge-Auth-MFA-8" d="M 564 412 L 624 468" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Dashboard to Analytics" class="">
+ <path class="edge-path" id="edge-Dashboard-Analytics-9" d="M 564 552 L 624 524" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Dashboard to Reports" class="">
+ <path class="edge-path" id="edge-Dashboard-Reports-10" d="M 564 552 L 624 580" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Settings to Profile" class="">
+ <path class="edge-path" id="edge-Settings-Profile-11" d="M 564 692 L 624 636" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Settings to Preferences" class="">
+ <path class="edge-path" id="edge-Settings-Preferences-12" d="M 564 692 L 624 692" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Settings to Security" class="">
+ <path class="edge-path" id="edge-Settings-Security-13" d="M 564 692 L 624 748" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Features to Auth" class="">
+ <path class="edge-path" id="edge-Features-Auth-14" d="M 346 552 L 406 412" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Features to Dashboard" class="">
+ <path class="edge-path" id="edge-Features-Dashboard-15" d="M 346 552 L 406 552" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Features to Settings" class="">
+ <path class="edge-path" id="edge-Features-Settings-16" d="M 346 552 L 406 692" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Frontend to React" class="">
+ <path class="edge-path" id="edge-Frontend-React-17" d="M 564 860 L 624 804" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Frontend to TypeScript" class="">
+ <path class="edge-path" id="edge-Frontend-TypeScript-18" d="M 564 860 L 624 860" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Frontend to Tailwind" class="">
+ <path class="edge-path" id="edge-Frontend-Tailwind-19" d="M 564 860 L 624 916" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Backend to Node" class="">
+ <path class="edge-path" id="edge-Backend-Node-20" d="M 564 1028 L 624 972" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Backend to Postgres" class="">
+ <path class="edge-path" id="edge-Backend-Postgres-21" d="M 564 1028 L 624 1028" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Backend to Redis" class="">
+ <path class="edge-path" id="edge-Backend-Redis-22" d="M 564 1028 L 624 1084" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Infra to AWS" class="">
+ <path class="edge-path" id="edge-Infra-AWS-23" d="M 564 1196 L 624 1140" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Infra to Docker" class="">
+ <path class="edge-path" id="edge-Infra-Docker-24" d="M 564 1196 L 624 1196" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Infra to K8s" class="">
+ <path class="edge-path" id="edge-Infra-K8s-25" d="M 564 1196 L 624 1252" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Technical to Frontend" class="">
+ <path class="edge-path" id="edge-Technical-Frontend-26" d="M 346 1028 L 406 860" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Technical to Backend" class="">
+ <path class="edge-path" id="edge-Technical-Backend-27" d="M 346 1028 L 406 1028" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Technical to Infra" class="">
+ <path class="edge-path" id="edge-Technical-Infra-28" d="M 346 1028 L 406 1196" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Timeline to Phase1" class="">
+ <path class="edge-path" id="edge-Timeline-Phase1-29" d="M 346 1364 L 406 1308" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Timeline to Phase2" class="">
+ <path class="edge-path" id="edge-Timeline-Phase2-30" d="M 346 1364 L 406 1364" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Timeline to Phase3" class="">
+ <path class="edge-path" id="edge-Timeline-Phase3-31" d="M 346 1364 L 406 1420" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Root to Vision" class="">
+ <path class="edge-path" id="edge-Root-Vision-32" d="M 113 720 L 173 76" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Root to Users" class="">
+ <path class="edge-path" id="edge-Root-Users-33" d="M 113 720 L 173 244" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Root to Features" class="">
+ <path class="edge-path" id="edge-Root-Features-34" d="M 113 720 L 173 552" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Root to Technical" class="">
+ <path class="edge-path" id="edge-Root-Technical-35" d="M 113 720 L 173 1028" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Root to Timeline" class="">
+ <path class="edge-path" id="edge-Root-Timeline-36" d="M 113 720 L 173 1364" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+        
+      </g>
+    </svg>

@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1237" height="580" viewBox="-20 -20 1237 580" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A sequence diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+    <g transform="translate(0, 0)" id="node-caller" data-id="caller" class="draggable " role="group" aria-label="Node: Caller">
+      <line class="lifeline" x1="68.5" y1="40" x2="68.5" y2="540" />
+      <rect class="node-rect" width="137" height="40" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="68.5" y="20">Caller</text>
+    </g>
+    
+
+    <g transform="translate(235, 0)" id="node-CheckoutService" data-id="CheckoutService" class="draggable " role="group" aria-label="Node: CheckoutService">
+      <line class="lifeline" x1="68.5" y1="40" x2="68.5" y2="540" />
+      <rect class="node-rect" width="137" height="40" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="68.5" y="20">CheckoutService</text>
+    </g>
+    
+
+    <g transform="translate(470, 0)" id="node-OrderRepository" data-id="OrderRepository" class="draggable " role="group" aria-label="Node: OrderRepository">
+      <line class="lifeline" x1="68.5" y1="40" x2="68.5" y2="540" />
+      <rect class="node-rect" width="137" height="40" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="68.5" y="20">OrderRepository</text>
+    </g>
+    
+
+    <g transform="translate(705, 0)" id="node-PaymentGateway" data-id="PaymentGateway" class="draggable " role="group" aria-label="Node: PaymentGateway">
+      <line class="lifeline" x1="68.5" y1="40" x2="68.5" y2="540" />
+      <rect class="node-rect" width="137" height="40" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="68.5" y="20">PaymentGateway</text>
+    </g>
+    
+
+    <g transform="translate(940, 0)" id="node-Entity" data-id="Entity" class="draggable " role="group" aria-label="Node: Entity">
+      <line class="lifeline" x1="68.5" y1="40" x2="68.5" y2="540" />
+      <rect class="node-rect" width="137" height="40" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="68.5" y="20">Entity</text>
+    </g>
+    
+        
+    <rect class="activation-rect" id="act-OrderRepository-0" x="533.5" y="140" width="10" height="0" />
+  
+
+    <rect class="activation-rect" id="act-PaymentGateway-1" x="768.5" y="240" width="10" height="0" />
+  
+
+    <rect class="activation-rect" id="act-Entity-2" x="1003.5" y="390" width="10" height="0" />
+  
+
+    <rect class="activation-rect" id="act-OrderRepository-3" x="533.5" y="340" width="10" height="100" />
+  
+
+    <rect class="activation-rect" id="act-CheckoutService-4" x="298.5" y="90" width="10" height="350" />
+  
+        
+    <g role="group" aria-label="Connection from caller to CheckoutService: checkout()" class="">
+ <path class="edge-path" id="edge-caller-CheckoutService-0" d="M 68.5 90 L 303.5 90" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="186" y="80">checkout()</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from CheckoutService to OrderRepository: findById(…)" class="">
+ <path class="edge-path" id="edge-CheckoutService-OrderRepository-1" d="M 303.5 140 L 538.5 140" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="421" y="130">findById(…)</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from OrderRepository to CheckoutService: Promise&lt;Order | undefined&gt;" class="">
+ <path class="edge-path" id="edge-OrderRepository-CheckoutService-2" d="M 538.5 190 L 303.5 190" style="stroke: #999999; stroke-dasharray: 5,5; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="421" y="180">Promise&lt;Order | undefined&gt;</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from CheckoutService to PaymentGateway: charge(…)" class="">
+ <path class="edge-path" id="edge-CheckoutService-PaymentGateway-3" d="M 303.5 240 L 773.5 240" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="538.5" y="230">charge(…)</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from PaymentGateway to CheckoutService: boolean" class="">
+ <path class="edge-path" id="edge-PaymentGateway-CheckoutService-4" d="M 773.5 290 L 303.5 290" style="stroke: #999999; stroke-dasharray: 5,5; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="538.5" y="280">boolean</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from CheckoutService to OrderRepository: save(…)" class="">
+ <path class="edge-path" id="edge-CheckoutService-OrderRepository-5" d="M 303.5 340 L 538.5 340" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="421" y="330">save(…)</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from OrderRepository to Entity: getId()" class="">
+ <path class="edge-path" id="edge-OrderRepository-Entity-6" d="M 538.5 390 L 1008.5 390" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="773.5" y="380">getId()</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Entity to OrderRepository: string" class="">
+ <path class="edge-path" id="edge-Entity-OrderRepository-7" d="M 1008.5 440 L 538.5 440" style="stroke: #999999; stroke-dasharray: 5,5; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="773.5" y="430">string</text>
+    </g>
+    
+        
+      </g>
+    </svg>

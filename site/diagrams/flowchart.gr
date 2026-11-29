@@ -1,0 +1,9 @@
+flowchart {
+  start "Request" [shape: stadium]
+  check "Valid token?" {}
+  db "Postgres" [( )]
+  start -> check
+  check -> handle "Handle request" : "yes"
+  check -> reject "401 Unauthorized" : "no"
+  handle -> db : "SQL"
+}

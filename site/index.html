@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraphiteDL: diagrams as plain text</title>
+  <meta name="description" content="GraphiteDL is a text-to-diagram language and toolchain. Write flowcharts, sequence diagrams, ERDs, class, state, C4, Gantt, mind map and network diagrams as text, and render them to SVG, PNG, PDF, draw.io or the terminal.">
+  <meta property="og:title" content="GraphiteDL: diagrams as plain text">
+  <meta property="og:description" content="Nine diagram types, one small language. Render to SVG, PNG, PDF, draw.io, Canvas or the terminal from the CLI, CI, Markdown, VS Code or the browser.">
+<!-- include:head -->
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="./assets/style.css">
+<!-- /include -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- include:header -->
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11.2 20.2 13.6v4.8L16 20.8l-4.2-2.4v-4.8Z" fill="currentColor"/></svg>
+      <span>Graphite<span class="dl">DL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="./docs/" data-section="docs">Docs</a>
+      <a href="./docs/syntax.html">Syntax</a>
+      <a href="./examples.html">Examples</a>
+      <a href="./docs/cli.html">CLI</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /include -->
+
+<main id="main">
+
+  <!-- ================= Hero ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Write the diagram. <span class="line2">Commit the text.</span></h1>
+    <div class="hero-intro">
+      <p>GraphiteDL is a small language for <strong>nine kinds of diagram</strong> and a toolchain that renders them to SVG, PNG, PDF, draw.io, Canvas or your terminal. Diagrams live in <code>.gr</code> files next to your code, show up in diffs, and are rebuilt by CI when they change.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="docs/">Get started</a>
+        <a class="btn btn-ghost" href="docs/syntax.html">Learn the syntax</a>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="board-tabs" role="tablist" aria-label="Diagram type">
+        <button role="tab" id="t-flowchart" aria-controls="p-flowchart" aria-selected="true" data-file="flowchart.gr">flowchart</button>
+        <button role="tab" id="t-sequence" aria-controls="p-sequence" aria-selected="false" tabindex="-1" data-file="sequence.gr">sequence</button>
+        <button role="tab" id="t-erd" aria-controls="p-erd" aria-selected="false" tabindex="-1" data-file="erd.gr">erd</button>
+        <button role="tab" id="t-class" aria-controls="p-class" aria-selected="false" tabindex="-1" data-file="class.gr">class</button>
+        <button role="tab" id="t-state" aria-controls="p-state" aria-selected="false" tabindex="-1" data-file="state.gr">state</button>
+        <button role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false" tabindex="-1" data-file="c4.gr">c4</button>
+        <button role="tab" id="t-gantt" aria-controls="p-gantt" aria-selected="false" tabindex="-1" data-file="gantt.gr">gantt</button>
+        <button role="tab" id="t-mindmap" aria-controls="p-mindmap" aria-selected="false" tabindex="-1" data-file="mindmap.gr">mindmap</button>
+        <button role="tab" id="t-net" aria-controls="p-net" aria-selected="false" tabindex="-1" data-file="net.gr">net</button>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-flowchart" aria-labelledby="t-flowchart">
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/flowchart.gr">flowchart {
+  start "Request" [shape: stadium]
+  check "Valid token?" {}
+  db "Postgres" [( )]
+  start -&gt; check
+  check -&gt; handle "Handle request" : "yes"
+  check -&gt; reject "401 Unauthorized" : "no"
+  handle -&gt; db : "SQL"
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/flowchart.svg" alt="Flowchart: a request goes to a 'Valid token?' decision, which leads to 'Handle request' and then Postgres on yes, or '401 Unauthorized' on no.">
+            <img class="on-dark" src="diagrams/flowchart-dark.svg" alt="Flowchart: a request goes to a 'Valid token?' decision, which leads to 'Handle request' and then Postgres on yes, or '401 Unauthorized' on no.">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-sequence" aria-labelledby="t-sequence" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/sequence.gr">sequence {
+  client "Client"
+  api "API"
+  auth "Auth"
+  client -&gt; api : "POST /login"
+  activate api
+  api -&gt; auth : "verify(user, pass)"
+  auth --&gt; api : "JWT"
+  api --&gt; client : "200 OK"
+  deactivate api
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/sequence.svg" alt="Sequence diagram of a login: Client posts to API, API verifies with Auth, Auth returns a JWT and the API replies 200 OK." loading="lazy">
+            <img class="on-dark" src="diagrams/sequence-dark.svg" alt="Sequence diagram of a login: Client posts to API, API verifies with Auth, Auth returns a JWT and the API replies 200 OK." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-erd" aria-labelledby="t-erd" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/erd.gr">erd {
+  users {
+    pk id: integer
+    email: string
+  }
+  posts {
+    pk id: integer
+    author_id: integer
+    title: string
+  }
+  tags {
+    pk id: integer
+    name: string
+  }
+  users ||--o{ posts : "writes"
+  posts }o--o{ tags : "tagged"
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/erd.svg" alt="Entity-relationship diagram: users write many posts; posts and tags are many-to-many." loading="lazy">
+            <img class="on-dark" src="diagrams/erd-dark.svg" alt="Entity-relationship diagram: users write many posts; posts and tags are many-to-many." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-class" aria-labelledby="t-class" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/class.gr">class {
+  interface Repository {
+    + find(id: string): Entity
+  }
+  abstract class Entity {
+    # id: string
+  }
+  class User {
+    - email: string
+    + login(password): boolean
+  }
+  User --|&gt; Entity
+  UserRepository ..|&gt; Repository
+  UserRepository --&gt; User : "loads"
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/class.svg" alt="UML class diagram: UserRepository implements the Repository interface and loads User; User extends the abstract Entity." loading="lazy">
+            <img class="on-dark" src="diagrams/class-dark.svg" alt="UML class diagram: UserRepository implements the Repository interface and loads User; User extends the abstract Entity." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-state" aria-labelledby="t-state" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/state.gr">state {
+  [*] -&gt; Idle
+  Idle -&gt; Working : start
+  state Working {
+    Fetch -&gt; Process
+  }
+  Working -&gt; Failed : error
+  Failed -&gt; Idle : retry
+  Working -&gt; [*] : done
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/state.svg" alt="State machine: Idle moves to a composite Working state (Fetch then Process), which can fail and retry back to Idle, or finish." loading="lazy">
+            <img class="on-dark" src="diagrams/state-dark.svg" alt="State machine: Idle moves to a composite Working state (Fetch then Process), which can fail and retry back to Idle, or finish." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/c4.gr">c4 {
+  person customer "Customer" [description: "Uses the web shop"]
+  boundary shop "Web Shop" {
+    container spa "Storefront" [technology: "React"]
+    container api "Orders API" [technology: "Go"]
+    container db "Orders DB" [technology: "PostgreSQL"]
+  }
+  system pay "Payments" [technology: "Stripe"]
+  customer -&gt; spa : "HTTPS"
+  spa -&gt; api : "JSON"
+  api -&gt; db : "SQL"
+  api -&gt; pay : "charge"
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/c4.svg" alt="C4 container diagram: a customer uses the Storefront, which calls the Orders API, which uses the Orders DB and an external Payments system." loading="lazy">
+            <img class="on-dark" src="diagrams/c4-dark.svg" alt="C4 container diagram: a customer uses the Storefront, which calls the Orders API, which uses the Orders DB and an external Payments system." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-gantt" aria-labelledby="t-gantt" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/gantt.gr">gantt {
+  task design "Design" [start: 0, duration: 5]
+  task build "Build" [duration: 2w, dependsOn: design]
+  task docs "Docs" [start: 8, duration: 6]
+  task qa "QA" [duration: 4, dependsOn: build]
+  milestone beta "Beta" : build
+  milestone launch "Launch" : 24
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/gantt.svg" alt="Gantt chart: Design, then a two-week Build, then QA; Docs runs in parallel; Beta and Launch milestones." loading="lazy">
+            <img class="on-dark" src="diagrams/gantt-dark.svg" alt="Gantt chart: Design, then a two-week Build, then QA; Docs runs in parallel; Beta and Launch milestones." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-mindmap" aria-labelledby="t-mindmap" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/mindmap.gr">mindmap {
+  Root "Launch plan" {
+    Product "Product" {
+      Pricing "Pricing"
+      Onboarding "Onboarding"
+    }
+    Marketing "Marketing" {
+      Blog "Blog post"
+      Social "Social"
+    }
+    Support "Support" {
+      Docs "Docs"
+      FAQ "FAQ"
+    }
+  }
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/mindmap.svg" alt="Mind map of a launch plan with Product, Marketing and Support branches." loading="lazy">
+            <img class="on-dark" src="diagrams/mindmap-dark.svg" alt="Mind map of a launch plan with Product, Marketing and Support branches." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-net" aria-labelledby="t-net" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/net.gr">net {
+  node internet "Internet" [icon: "cloud"]
+  node fw "Firewall" [icon: "net.firewall"]
+  boundary dmz "App tier" {
+    node web1 "Web 1" [icon: "net.server"]
+    node web2 "Web 2" [icon: "net.server"]
+  }
+  node db "Database" [icon: "net.db"]
+  internet -&gt; fw
+  fw -&gt; web1
+  fw -&gt; web2
+  web1 -&gt; db
+  web2 -&gt; db
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/net.svg" alt="Network diagram: Internet through a firewall to two web servers in an app tier, both connected to a database." loading="lazy">
+            <img class="on-dark" src="diagrams/net-dark.svg" alt="Network diagram: Internet through a firewall to two web servers in an app tier, both connected to a database." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-foot">
+        <code id="board-cmd"><span class="prompt">$ </span>graphite render flowchart.gr</code>
+        <span id="board-stats">Rendered by GraphiteDL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Pipeline ================= -->
+  <section class="section" aria-labelledby="pipeline-title">
+    <div class="section-head">
+      <h2 id="pipeline-title">One source file, every output you need</h2>
+      <p>A <code>.gr</code> file is parsed into a typed diagram, laid out once, and handed to whichever renderer you ask for. The same text becomes a crisp SVG for docs, a PNG for a slide, a PDF for print, or an editable draw.io file for the people who prefer to drag boxes around.</p>
+    </div>
+    <figure class="figure">
+      <div class="fig-img">
+        <img class="on-light" src="diagrams/pipeline.svg" alt="Pipeline: diagram.gr is parsed and validated, laid out by ELK.js or the Rust/WASM engine for large graphs, then rendered to SVG, PNG, PDF, draw.io, Canvas or the terminal." loading="lazy">
+        <img class="on-dark" src="diagrams/pipeline-dark.svg" alt="Pipeline: diagram.gr is parsed and validated, laid out by ELK.js or the Rust/WASM engine for large graphs, then rendered to SVG, PNG, PDF, draw.io, Canvas or the terminal." loading="lazy">
+      </div>
+      <figcaption>This diagram was drawn by GraphiteDL from <a href="diagrams/pipeline.gr">21 lines of text</a> with <code>graphite render pipeline.gr -d RIGHT</code>.</figcaption>
+    </figure>
+    <dl class="formats">
+      <div><dt>SVG</dt><dd>Light and dark themes, icons, LaTeX labels, and accessible titles and descriptions.</dd></div>
+      <div><dt>PNG</dt><dd>Rasterised with resvg at any scale, for slides, tickets and chat.</dd></div>
+      <div><dt>PDF</dt><dd>Built with PDFKit and streamed page by page, so large exports don't sit in memory.</dd></div>
+      <div><dt>draw.io</dt><dd>Editable <code>.drawio</code> files that diagrams.net opens and Lucidchart imports.</dd></div>
+      <div><dt>Canvas</dt><dd>An HTML5 Canvas renderer for graphs with thousands of nodes, where SVG gets slow.</dd></div>
+      <div><dt>Terminal</dt><dd>Box-drawing or plain ASCII, with optional ANSI colour, for READMEs and SSH sessions.</dd></div>
+      <div><dt>JSON</dt><dd>The parsed diagram plus computed coordinates, for building your own renderer.</dd></div>
+    </dl>
+  </section>
+
+  <!-- ================= Integrations ================= -->
+  <section class="section" aria-labelledby="integrations-title">
+    <div class="section-head">
+      <h2 id="integrations-title">Fits where you already write</h2>
+      <p>Render from a shell, check diagrams in pull requests, embed them in Markdown, drop a web component on a page, or preview them live in VS Code. Pick a tool to see how it's wired up.</p>
+    </div>
+
+    <div class="explorer">
+      <div class="explorer-list" role="tablist" aria-label="Integrations" aria-orientation="vertical">
+        <button role="tab" id="it-cli" aria-controls="ip-cli" aria-selected="true">Command line<small>render, build, check, watch</small></button>
+        <button role="tab" id="it-ci" aria-controls="ip-ci" aria-selected="false" tabindex="-1">GitHub Action<small>keep rendered files honest</small></button>
+        <button role="tab" id="it-md" aria-controls="ip-md" aria-selected="false" tabindex="-1">Markdown<small>remark and markdown-it</small></button>
+        <button role="tab" id="it-web" aria-controls="ip-web" aria-selected="false" tabindex="-1">Web component<small>&lt;graphite-diagram&gt;</small></button>
+        <button role="tab" id="it-vscode" aria-controls="ip-vscode" aria-selected="false" tabindex="-1">VS Code<small>language server and live preview</small></button>
+        <button role="tab" id="it-server" aria-controls="ip-server" aria-selected="false" tabindex="-1">Render server<small>diagrams behind a URL</small></button>
+        <button role="tab" id="it-lib" aria-controls="ip-lib" aria-selected="false" tabindex="-1">Library<small>parse, lay out, render</small></button>
+      </div>
+
+      <div class="explorer-panel" role="tabpanel" id="ip-cli" aria-labelledby="it-cli">
+        <h3>The <code>graphite</code> command</h3>
+        <p>Render one file, rebuild a whole docs folder, or fail the build when a committed image no longer matches its source. Syntax errors come back as <code>file:line:column</code>.</p>
+<pre><code class="lang-bash">graphite render diagram.gr                      # → diagram.svg
+graphite render diagram.gr -r png -t dark       # PNG, dark theme
+graphite render diagram.gr --watch              # re-render on save
+graphite build docs --format svg,png            # every .gr file under docs/
+graphite build docs --check                     # exit 1 if outputs are stale
+graphite check docs                             # syntax check only</code></pre>
+        <a class="more" href="docs/cli.html">CLI reference</a>
+      </div>
+
+      <div class="explorer-panel" role="tabpanel" id="ip-ci" aria-labelledby="it-ci" hidden>
+        <h3>Diagrams that can't drift</h3>
+        <p>The bundled action renders <code>.gr</code> files in CI. In <code>check</code> mode it compares fresh output byte-for-byte with what's committed and annotates the pull request; in <code>commit</code> mode it pushes the regenerated files for you.</p>
+<pre><code class="lang-yaml">on: pull_request
+jobs:
+  diagrams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: berkormanli/GraphiteDL@main
+        with:
+          paths: docs
+          formats: svg,png
+          mode: check        # or render / commit</code></pre>
+        <a class="more" href="docs/integrations.html#github-action">GitHub Action inputs and outputs</a>
+      </div>
+
+      <div class="explorer-panel" role="tabpanel" id="ip-md" aria-labelledby="it-md" hidden>
+        <h3>Fenced blocks become diagrams</h3>
+        <p>Write a <code>graphite</code> code fence in any Markdown file. The remark and markdown-it plugins replace it with inline SVG, a web component, or an image URL from your render server.</p>
+<pre><code class="lang-ts">import MarkdownIt from 'markdown-it';
+import markdownItGraphite, { renderMarkdown } from '@graphite/markdown-it-graphite';
+
+const md = new MarkdownIt().use(markdownItGraphite);
+const html = await renderMarkdown(md, '```graphite\na "Request" -> b "Response"\n```');</code></pre>
+        <a class="more" href="docs/integrations.html#markdown">Markdown plugins</a>
+      </div>
+
+      <div class="explorer-panel" role="tabpanel" id="ip-web" aria-labelledby="it-web" hidden>
+        <h3>One element, no build step</h3>
+        <p><code>&lt;graphite-diagram&gt;</code> renders its <code>src</code> attribute in the browser and re-renders when <code>src</code>, <code>theme</code> or <code>activeElementId</code> change. DOM updates are morphed, so CSS transitions animate the change.</p>
+<pre><code class="lang-html">&lt;script type="module"&gt;
+  import '@graphite/web-component';
+&lt;/script&gt;
+
+&lt;graphite-diagram theme="light"
+  src='api "API" -&gt; db "Database"'&gt;&lt;/graphite-diagram&gt;</code></pre>
+        <a class="more" href="docs/integrations.html#web-component">Web component events and attributes</a>
+      </div>
+
+      <div class="explorer-panel" role="tabpanel" id="ip-vscode" aria-labelledby="it-vscode" hidden>
+        <h3>An editor that knows the language</h3>
+        <p>The extension runs the Graphite language server: diagnostics as you type, completion for ids, keywords and properties, hover cards, go-to-definition, find references and an outline. The live preview follows your editor theme, and dragging a node writes its position back into the source.</p>
+<pre><code class="lang-graphite">flowchart {
+  api "API"
+  db "Postgres" [shape: cylinder, x: 240, y: 120]  // pinned in the preview
+  api -> db : "SQL"
+}</code></pre>
+        <a class="more" href="docs/integrations.html#vs-code">VS Code features</a>
+      </div>
+
+      <div class="explorer-panel" role="tabpanel" id="ip-server" aria-labelledby="it-server" hidden>
+        <h3>Permanent image URLs</h3>
+        <p>The render server turns source into SVG, PNG, PDF, draw.io or JSON over HTTP. Compressed URLs carry the whole diagram in the path, so responses can be cached forever and embedded anywhere an image works.</p>
+<pre><code class="lang-bash">pnpm server                                     # http://localhost:3001
+
+curl 'localhost:3001/svg?code=a%20-%3E%20b&amp;theme=dark'
+curl -X POST localhost:3001/png -H 'content-type: application/json' \
+     -d '{ "code": "a -> b", "scale": 2 }' -o diagram.png</code></pre>
+        <a class="more" href="docs/integrations.html#render-server">Render server endpoints</a>
+      </div>
+
+      <div class="explorer-panel" role="tabpanel" id="ip-lib" aria-labelledby="it-lib" hidden>
+        <h3>Three calls from text to SVG</h3>
+        <p>Every tool above is built from the same packages. Parse with positions for error reporting, lay out with ELK.js or WebAssembly, then render with whichever output you need.</p>
+<pre><code class="lang-ts">import { parseGraphiteOrThrow } from '@graphite/core';
+import { layoutDiagram } from '@graphite/layout';
+import { renderSVG } from '@graphite/renderer-svg';
+
+const diagram = parseGraphiteOrThrow(source);
+const layout = await layoutDiagram(diagram, { direction: 'RIGHT' });
+const svg = renderSVG(diagram, layout, { theme: 'dark' });</code></pre>
+        <a class="more" href="docs/api.html">JavaScript API</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Terminal ================= -->
+  <section class="section" aria-labelledby="terminal-title">
+    <div class="split">
+      <div class="copy">
+        <h2 id="terminal-title">Readable even without pixels</h2>
+        <p>The terminal renderer draws the same layout with box-drawing characters, so a diagram can sit in a code comment, a commit message or an SSH session.</p>
+        <p class="small">Choose <code>box</code>, <code>double</code> or plain <code>ascii</code> borders, and add <code>--ansi</code> for colour.</p>
+      </div>
+      <div class="terminal" role="img" aria-label="Terminal showing a flowchart rendered with box-drawing characters: Request leads to 'Valid token?', which leads to Handle on yes and 401 on no.">
+        <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+<pre aria-hidden="true"><span class="t-prompt">$</span> <span class="t-cmd">graphite render check.gr -r terminal -d RIGHT</span>
+
+  ┌──────────────┐      ┌──────────────┐       [yes]     ┌──────────────┐
+  │   Request    │      │ Valid token? │ ───────────────→│    Handle    │
+  └──────────────┘ ────→└──────────────┘──┐              └──────────────┘
+                                          │
+                                          │
+                                          │              ┌──────────────┐
+                                          └─────────────→│     401      │
+                                               [no]      └──────────────┘
+</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Scale ================= -->
+  <section class="section" aria-labelledby="scale-title">
+    <div class="section-head">
+      <h2 id="scale-title">Large graphs stay fast</h2>
+      <p>ELK.js gives careful layouts for everyday diagrams. For big, flat graphs GraphiteDL switches to a layered layout engine written in Rust and compiled to WebAssembly.</p>
+    </div>
+    <div class="split top">
+      <div class="bench">
+        <h3>Laying out a 1,000-node graph</h3>
+        <p>Time to compute node positions and edge routes.</p>
+        <div class="bar-row">
+          <span class="name">ELK.js</span>
+          <span class="bar-track"><span class="bar" style="width:100%"></span></span>
+          <span class="val">385 ms</span>
+        </div>
+        <div class="bar-row">
+          <span class="name">Rust / WASM</span>
+          <span class="bar-track"><span class="bar fast" style="width:3.4%"></span></span>
+          <span class="val">13 ms</span>
+        </div>
+        <p class="foot">About 30× faster. With <code>engine: 'auto'</code> the switch happens above 500 nodes; nested groups always use ELK.js.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>Canvas renderer</strong>Draws thousands of nodes to a single <code>&lt;canvas&gt;</code> instead of thousands of DOM elements.</li>
+        <li><strong>Streaming exports</strong>The render server streams PDFs straight from PDFKit and sends other formats in chunks, with caps on source size and PNG pixels.</li>
+        <li><strong>Pinned positions</strong>Nodes with <code>x</code> and <code>y</code> keep their place after layout, so hand-tuned diagrams stay put.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= Generators ================= -->
+  <section class="section" aria-labelledby="gen-title">
+    <div class="section-head">
+      <h2 id="gen-title">Start from a sketch, a sentence or your code</h2>
+      <p>Not every diagram has to be typed from scratch. GraphiteDL can draft one for you, and every draft is checked by the real parser before you see it.</p>
+    </div>
+    <div class="duo">
+      <article>
+        <h3>From a description or a photo</h3>
+        <p>Describe a flow, or point it at a whiteboard photo or a screenshot. Any OpenAI-compatible model works; if the output doesn't parse, the errors are sent back and the model repairs it.</p>
+<pre><code class="lang-bash">export GRAPHITE_AI_API_KEY=…
+graphite ai "checkout flow with payment retry"
+graphite from-image whiteboard.jpg -o flow.gr</code></pre>
+        <a href="docs/ai-and-autodoc.html">AI generation</a>
+      </article>
+      <article>
+        <h3>From TypeScript, Python and Go</h3>
+        <p>Generate class diagrams from source files, or trace a TypeScript method into a sequence diagram. Re-run it in CI and the architecture docs follow the code.</p>
+<pre><code class="lang-bash">graphite-autodoc-ts src/**/*.ts &gt; model.gr
+graphite-autodoc-ts src/*.ts --sequence CheckoutService.checkout
+graphite-autodoc-py app/models.py &gt; models.gr
+graphite-autodoc-go internal/store/*.go &gt; store.gr</code></pre>
+        <a href="docs/ai-and-autodoc.html#auto-doc">Auto-doc</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= Packages ================= -->
+  <section class="section" aria-labelledby="pkg-title">
+    <div class="section-head">
+      <h2 id="pkg-title">Small packages, used together or alone</h2>
+      <p>GraphiteDL is a TypeScript monorepo. Take only the parser, or only the SVG renderer, or the whole toolchain.</p>
+    </div>
+    <div class="pkg-groups">
+      <div>
+        <h3>Language and layout</h3>
+        <ul>
+          <li><span class="pkg">@graphite/core</span>Lexer, parser, AST and error positions</li>
+          <li><span class="pkg">@graphite/layout</span>ELK.js plus sequence, Gantt and mind map layouts</li>
+          <li><span class="pkg">@graphite/layout-wasm</span>Rust layered layout compiled to WebAssembly</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Renderers</h3>
+        <ul>
+          <li><span class="pkg">@graphite/renderer-svg</span>Themes, shapes, icons, LaTeX, accessibility</li>
+          <li><span class="pkg">@graphite/renderer-png, -pdf</span>Raster images and streamed print output</li>
+          <li><span class="pkg">@graphite/renderer-drawio</span>Editable files for diagrams.net and Lucidchart</li>
+          <li><span class="pkg">@graphite/renderer-canvas, -terminal, -json</span>Very large graphs, plain text and raw data</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><span class="pkg">@graphite/cli</span>render, build, check, ai, from-image</li>
+          <li><span class="pkg">@graphite/language-server</span>LSP for any editor</li>
+          <li><span class="pkg">graphite-vscode</span>Highlighting, LSP, preview and exports</li>
+          <li><span class="pkg">action.yml</span>GitHub Action for CI</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Integrations</h3>
+        <ul>
+          <li><span class="pkg">@graphite/remark-graphite</span>remark plugin</li>
+          <li><span class="pkg">@graphite/markdown-it-graphite</span>markdown-it plugin</li>
+          <li><span class="pkg">@graphite/web-component</span>The &lt;graphite-diagram&gt; element</li>
+          <li><span class="pkg">@graphite/server</span>HTTP render server with compressed URLs</li>
+          <li><span class="pkg">@graphite/cloud-api</span>Save, version and share diagrams</li>
+          <li><span class="pkg">@graphite/playground</span>Browser editor with live collaboration</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Generators</h3>
+        <ul>
+          <li><span class="pkg">@graphite/ai</span>Text-to-diagram and image-to-diagram</li>
+          <li><span class="pkg">@graphite/autodoc-typescript</span>Class and traced sequence diagrams</li>
+          <li><span class="pkg">@graphite/autodoc-python, -go</span>Class diagrams from Python and Go</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:28px"><a href="docs/api.html#packages">Package reference</a></p>
+  </section>
+
+  <!-- ================= Quick start ================= -->
+  <section class="section" aria-labelledby="start-title">
+    <div class="section-head">
+      <h2 id="start-title">Your first diagram in three steps</h2>
+      <p>You need Node.js 20 and pnpm. Rust, Go and Python are only needed for the WASM engine and the Go and Python auto-doc tools.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Build the toolchain</h3>
+        <p>Clone the repository, build every package and put the CLI on your path.</p>
+<pre><code class="lang-bash">git clone https://github.com/berkormanli/GraphiteDL
+cd GraphiteDL
+pnpm install &amp;&amp; pnpm build
+alias graphite="node $PWD/packages/cli/dist/index.js"</code></pre>
+      </li>
+      <li>
+        <h3>Write a <code>.gr</code> file</h3>
+        <p>Any text editor works. The keyword picks the diagram type.</p>
+<pre><code class="lang-graphite">flowchart {
+  idea "Idea" -> draft "Draft"
+  draft -> ship "Ship" : "looks good"
+}</code></pre>
+      </li>
+      <li>
+        <h3>Render it</h3>
+        <p>Write <code>hello.svg</code> next to the source, or pick another format.</p>
+<pre><code class="lang-bash">graphite render hello.gr
+graphite render hello.gr -r png -t dark</code></pre>
+      </li>
+    </ol>
+    <div class="hero-actions" style="margin-top:40px">
+      <a class="btn btn-primary" href="docs/">Read the docs</a>
+      <a class="btn btn-ghost" href="examples.html">Browse examples</a>
+    </div>
+  </section>
+</main>
+
+<!-- include:footer -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>GraphiteDL is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="./docs/">Docs</a>
+      <a href="./docs/syntax.html">Syntax</a>
+      <a href="./docs/diagram-types.html">Diagram types</a>
+      <a href="./docs/api.html">API</a>
+      <a href="./examples.html">Examples</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<!-- /include -->
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="1180" viewBox="-20 -20 490 1180" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A state diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#ffffff" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#666666" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#666666" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#666666" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#666666" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #333333; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #666666; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #eeeeee; stroke: #333333; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #fff5ad; stroke: #e6db74; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #333333; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #cccccc; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+        <g transform="translate(368, 12)" id="node-__start__" role="group" aria-label="Start State">
+          <circle cx="10" cy="10" r="10" style="fill: #333333;" />
+        </g>
+        
+
+    <g transform="translate(318, 82)" id="node-Created" data-id="Created" class="draggable " role="group" aria-label="Node: Created">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="60" y="30">Created</text>
+    </g>
+    
+
+    <g transform="translate(298, 256)" id="node-Pending" data-id="Pending" class="draggable " role="group" aria-label="Node: Pending">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="60" y="30">Pending</text>
+    </g>
+    
+
+    <g transform="translate(110, 430)" id="node-Processing" data-id="Processing" class="draggable " role="group" aria-label="Node: Processing">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="60" y="30">Processing</text>
+    </g>
+    
+
+    <g transform="translate(90, 604)" id="node-Shipped" data-id="Shipped" class="draggable " role="group" aria-label="Node: Shipped">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="60" y="30">Shipped</text>
+    </g>
+    
+
+    <g transform="translate(181, 888)" id="node-Delivered" data-id="Delivered" class="draggable " role="group" aria-label="Node: Delivered">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="60" y="30">Delivered</text>
+    </g>
+    
+
+        <g transform="translate(123.33333333333334, 1108)" id="node-__end__" role="group" aria-label="End State">
+          <circle cx="10" cy="10" r="10" style="fill: none; stroke: #333333; stroke-width: 2;" />
+          <circle cx="10" cy="10" r="5" style="fill: #333333;" />
+        </g>
+        
+
+    <g transform="translate(260, 604)" id="node-Cancelled" data-id="Cancelled" class="draggable " role="group" aria-label="Node: Cancelled">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="60" y="30">Cancelled</text>
+    </g>
+    
+
+    <g transform="translate(70, 778)" id="node-Returned" data-id="Returned" class="draggable " role="group" aria-label="Node: Returned">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="60" y="30">Returned</text>
+    </g>
+    
+
+    <g transform="translate(70, 998)" id="node-Refunded" data-id="Refunded" class="draggable " role="group" aria-label="Node: Refunded">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="60" y="30">Refunded</text>
+    </g>
+    
+
+    <g transform="translate(29, 256)" id="node-Failed" data-id="Failed" class="draggable " role="group" aria-label="Node: Failed">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="60" y="30">Failed</text>
+    </g>
+    
+        
+        
+    <g role="group" aria-label="Connection from __start__ to Created" class="">
+ <path class="edge-path" id="edge-__start__-Created-0" d="M 378 32 L 378 82" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Created to Pending: submit" class="">
+ <path class="edge-path" id="edge-Created-Pending-1" d="M 358 142 L 358 256" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="333.5" y="203">submit</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Pending to Processing: startProcessing" class="">
+ <path class="edge-path" id="edge-Pending-Processing-2" d="M 338 316 L 338 390 L 200 390 L 200 430" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="279.5" y="377">startProcessing</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Processing to Shipped: ship" class="">
+ <path class="edge-path" id="edge-Processing-Shipped-3" d="M 150 490 L 150 604" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="133" y="551">ship</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Shipped to Delivered: deliver" class="">
+ <path class="edge-path" id="edge-Shipped-Delivered-4" d="M 170 664 L 170 674 L 241 674 L 241 888" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="270.5" y="725">deliver</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Delivered to __end__" class="">
+ <path class="edge-path" id="edge-Delivered-__end__-5" d="M 241 948 L 241 1068 L 136.66666666666669 1068 L 136.66666666666669 1108" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Processing to Cancelled: cancel" class="">
+ <path class="edge-path" id="edge-Processing-Cancelled-6" d="M 190 490 L 190 500 L 308 500 L 308 604" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="283.5" y="551">cancel</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Pending to Cancelled: cancel" class="">
+ <path class="edge-path" id="edge-Pending-Cancelled-7" d="M 378 316 L 378 564 L 332 564 L 332 604" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="353.5" y="464">cancel</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Created to Cancelled: cancel" class="">
+ <path class="edge-path" id="edge-Created-Cancelled-8" d="M 398 142 L 398 152 L 436 152 L 436 574 L 356 574 L 356 604" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="411.5" y="377">cancel</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Shipped to Returned: return" class="">
+ <path class="edge-path" id="edge-Shipped-Returned-9" d="M 130 664 L 130 778" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="105.5" y="725">return</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Returned to Refunded: refund" class="">
+ <path class="edge-path" id="edge-Returned-Refunded-10" d="M 130 838 L 130 998" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="105.5" y="922">refund</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Refunded to __end__" class="">
+ <path class="edge-path" id="edge-Refunded-__end__-11" d="M 130 1058 L 130 1108" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Processing to Failed: fail" class="">
+ <path class="edge-path" id="edge-Processing-Failed-12" d="M 170 430 L 170 326 L 119 326 L 119 316" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="188" y="377">fail</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Failed to Processing: retry" class="">
+ <path class="edge-path" id="edge-Failed-Processing-13" d="M 89 316 L 89 326 L 110 326 L 110 390 L 140 390 L 140 430" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="89" y="377">retry</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Failed to Cancelled: giveUp" class="">
+ <path class="edge-path" id="edge-Failed-Cancelled-14" d="M 59 316 L 59 500 L 161 500 L 161 564 L 284 564 L 284 604" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="34.5" y="464">giveUp</text>
+    </g>
+    
+        
+      </g>
+    </svg>

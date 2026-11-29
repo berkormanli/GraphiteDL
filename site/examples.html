@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examples | GraphiteDL</title>
+  <meta name="description" content="A complete GraphiteDL example of every diagram type, with the source next to the rendered SVG.">
+<!-- include:head -->
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="./assets/style.css">
+<!-- /include -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- include:header -->
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11.2 20.2 13.6v4.8L16 20.8l-4.2-2.4v-4.8Z" fill="currentColor"/></svg>
+      <span>Graphite<span class="dl">DL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="./docs/" data-section="docs">Docs</a>
+      <a href="./docs/syntax.html">Syntax</a>
+      <a href="./examples.html">Examples</a>
+      <a href="./docs/cli.html">CLI</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /include -->
+
+<main id="main">
+  <div class="page-head">
+    <h1>Examples</h1>
+    <p>One complete diagram of every type. Each source is a file in the repository's <code>examples/</code> folder, rendered here by GraphiteDL. Select a diagram to open it at full size.</p>
+    <nav class="jump" aria-label="Diagram types">
+      <a href="#flowchart">flowchart</a>
+      <a href="#sequence">sequence</a>
+      <a href="#erd">erd</a>
+      <a href="#class">class</a>
+      <a href="#state">state</a>
+      <a href="#c4">c4</a>
+      <a href="#gantt">gantt</a>
+      <a href="#mindmap">mindmap</a>
+      <a href="#net">net</a>
+    </nav>
+  </div>
+  <div class="gallery-wrap">
+  <div class="gallery">
+    <article class="gallery-item" id="flowchart">
+      <div class="src">
+        <header>
+          <h2>Flowchart: input validation</h2>
+          <p>A decision point with yes and no branches that meet again at the end.</p>
+        </header>
+<pre><code class="lang-graphite" data-src="../examples/01-basic-flowchart.gr">// Basic Flowchart Example
+// This is a simple flowchart showing a decision process
+
+flowchart {
+  start "Start"
+  decision "Valid input?"
+  process "Process data"
+  save "Save to DB"
+  error "Log error"
+  end "End"
+  
+  start -&gt; decision
+  decision -&gt; process : "Yes"
+  decision -&gt; error : "No"
+  process -&gt; save
+  save -&gt; end
+  error -&gt; end
+}</code></pre>
+      </div>
+      <div class="shot">
+        <a href="assets/diagrams/01-basic-flowchart.svg" class="on-light" aria-label="Open the full-size Flowchart: input validation diagram"><img src="assets/diagrams/01-basic-flowchart.svg" alt="Flowchart that validates input, processes and saves it on yes, logs an error on no, and ends." loading="lazy"></a>
+        <a href="assets/diagrams/01-basic-flowchart-dark.svg" class="on-dark" aria-label="Open the full-size Flowchart: input validation diagram"><img src="assets/diagrams/01-basic-flowchart-dark.svg" alt="Flowchart that validates input, processes and saves it on yes, logs an error on no, and ends." loading="lazy"></a>
+      </div>
+    </article>
+    <article class="gallery-item" id="sequence">
+      <div class="src">
+        <header>
+          <h2>Sequence: API login</h2>
+          <p>A login request through an API gateway, an auth service and a user database, with activation bars.</p>
+        </header>
+<pre><code class="lang-graphite" data-src="../examples/02-sequence-auth.gr">// Sequence Diagram Example
+// Shows a typical API authentication flow
+
+sequence {
+  client "Client App"
+  gateway "API Gateway"
+  auth "Auth Service"
+  users "User Database"
+  
+  client -&gt; gateway : "POST /login"
+  activate gateway
+  
+  gateway -&gt; auth : "validate(user, pass)"
+  activate auth
+  
+  auth -&gt; users : "SELECT * FROM users WHERE..."
+  activate users
+  
+  users &lt;-- auth : "user record"
+  deactivate users
+  
+  auth &lt;-- gateway : "JWT token"
+  deactivate auth
+  
+  gateway &lt;-- client : "200 OK + JWT"
+  deactivate gateway
+}</code></pre>
+      </div>
+      <div class="shot">
+        <a href="assets/diagrams/02-sequence-auth.svg" class="on-light" aria-label="Open the full-size Sequence: API login diagram"><img src="assets/diagrams/02-sequence-auth.svg" alt="Sequence diagram of a login across Client App, API Gateway, Auth Service and User Database." loading="lazy"></a>
+        <a href="assets/diagrams/02-sequence-auth-dark.svg" class="on-dark" aria-label="Open the full-size Sequence: API login diagram"><img src="assets/diagrams/02-sequence-auth-dark.svg" alt="Sequence diagram of a login across Client App, API Gateway, Auth Service and User Database." loading="lazy"></a>
+      </div>
+    </article>
+    <article class="gallery-item" id="erd">
+      <div class="src">
+        <header>
+          <h2>ERD: e-commerce schema</h2>
+          <p>Customers, orders, order items, products and categories, with one-to-many and many-to-many relationships.</p>
+        </header>
+<pre><code class="lang-graphite" data-src="../examples/03-erd-ecommerce.gr">// ERD Example - E-commerce Database Schema
+// Shows products, orders, customers and their relationships
+
+erd {
+  customers {
+    pk id: integer
+    name: string
+    email: string
+    created_at: timestamp
+  }
+  
+  products {
+    pk id: integer
+    name: string
+    price: decimal
+    stock: integer
+  }
+  
+  orders {
+    pk id: integer
+    customer_id: integer
+    status: string
+    total: decimal
+    created_at: timestamp
+  }
+  
+  order_items {
+    pk id: integer
+    order_id: integer
+    product_id: integer
+    quantity: integer
+    price: decimal
+  }
+  
+  categories {
+    pk id: integer
+    name: string
+    description: text
+  }
+  
+  product_categories {
+    product_id: integer
+    category_id: integer
+  }
+  
+  customers ||--o{ orders : "places"
+  orders ||--o{ order_items : "contains"
+  products ||--o{ order_items : "ordered in"
+  products }o--o{ categories : "categorized as"
+}</code></pre>
+      </div>
+      <div class="shot">
+        <a href="assets/diagrams/03-erd-ecommerce.svg" class="on-light" aria-label="Open the full-size ERD: e-commerce schema diagram"><img src="assets/diagrams/03-erd-ecommerce.svg" alt="Entity-relationship diagram of an e-commerce database." loading="lazy"></a>
+        <a href="assets/diagrams/03-erd-ecommerce-dark.svg" class="on-dark" aria-label="Open the full-size ERD: e-commerce schema diagram"><img src="assets/diagrams/03-erd-ecommerce-dark.svg" alt="Entity-relationship diagram of an e-commerce database." loading="lazy"></a>
+      </div>
+    </article>
+    <article class="gallery-item" id="class">
+      <div class="src">
+        <header>
+          <h2>Class: domain model</h2>
+          <p>Entities with fields and methods, inheritance from a base entity, composition and a repository interface.</p>
+        </header>
+<pre><code class="lang-graphite" data-src="../examples/04-class-architecture.gr">// Class Diagram Example
+// Shows a typical layered architecture with domain models
+
+class {
+  class Entity {
+    - id: integer
+    + getId(): integer
+  }
+  
+  class User {
+    - id: integer
+    - email: string
+    - passwordHash: string
+    + login(username, password): boolean
+    + logout(): void
+    + updateProfile(data): boolean
+  }
+  
+  class Order {
+    - id: integer
+    - status: string
+    - total: decimal
+    + calculateTotal(): decimal
+    + addItem(product, qty): void
+    + removeItem(product): void
+  }
+  
+  class Product {
+    - id: integer
+    - name: string
+    - price: decimal
+    - stock: integer
+    + isAvailable(): boolean
+    + reduceStock(quantity): void
+  }
+  
+  class Payment {
+    - id: integer
+    - amount: decimal
+    - method: string
+    - status: string
+    + process(): boolean
+    + refund(): boolean
+  }
+  
+  class Repository {
+    + findById(id): Entity
+    + findAll(): Entity[]
+    + save(entity): void
+    + delete(id): void
+  }
+  
+  class UserRepository {
+    + findByEmail(email): User
+    + findActive(): User[]
+  }
+  
+  User --|&gt; Entity
+  Order --|&gt; Entity
+  Product --|&gt; Entity
+  Payment --|&gt; Entity
+  
+  Order *-- OrderItem : contains
+  Order ||--|| Payment : pays with
+  User ||--o{ Order : places
+  Product ||--o{ OrderItem : ordered in
+  
+  UserRepository ..|&gt; Repository
+}</code></pre>
+      </div>
+      <div class="shot">
+        <a href="assets/diagrams/04-class-architecture.svg" class="on-light" aria-label="Open the full-size Class: domain model diagram"><img src="assets/diagrams/04-class-architecture.svg" alt="UML class diagram of users, orders, products, payments and repositories." loading="lazy"></a>
+        <a href="assets/diagrams/04-class-architecture-dark.svg" class="on-dark" aria-label="Open the full-size Class: domain model diagram"><img src="assets/diagrams/04-class-architecture-dark.svg" alt="UML class diagram of users, orders, products, payments and repositories." loading="lazy"></a>
+      </div>
+    </article>
+    <article class="gallery-item" id="state">
+      <div class="src">
+        <header>
+          <h2>State: order lifecycle</h2>
+          <p>An order from creation to delivery, with cancellation, returns, refunds and a retry loop for failures.</p>
+        </header>
+<pre><code class="lang-graphite" data-src="../examples/05-state-order.gr">// State Diagram Example
+// Order lifecycle from creation to fulfillment
+
+state {
+  [*] -&gt; Created
+  Created -&gt; Pending : submit
+  Pending -&gt; Processing : startProcessing
+  Processing -&gt; Shipped : ship
+  Shipped -&gt; Delivered : deliver
+  Delivered -&gt; [*]
+  
+  Processing -&gt; Cancelled : cancel
+  Pending -&gt; Cancelled : cancel
+  Created -&gt; Cancelled : cancel
+  
+  Shipped -&gt; Returned : return
+  Returned -&gt; Refunded : refund
+  Refunded -&gt; [*]
+  
+  Processing -&gt; Failed : fail
+  Failed -&gt; Processing : retry
+  Failed -&gt; Cancelled : giveUp
+}</code></pre>
+      </div>
+      <div class="shot">
+        <a href="assets/diagrams/05-state-order.svg" class="on-light" aria-label="Open the full-size State: order lifecycle diagram"><img src="assets/diagrams/05-state-order.svg" alt="State machine for an order lifecycle." loading="lazy"></a>
+        <a href="assets/diagrams/05-state-order-dark.svg" class="on-dark" aria-label="Open the full-size State: order lifecycle diagram"><img src="assets/diagrams/05-state-order-dark.svg" alt="State machine for an order lifecycle." loading="lazy"></a>
+      </div>
+    </article>
+    <article class="gallery-item" id="c4">
+      <div class="src">
+        <header>
+          <h2>C4: banking platform</h2>
+          <p>A container view of a web banking platform across web, API and data tiers.</p>
+        </header>
+<pre><code class="lang-graphite" data-src="../examples/06-c4-banking.gr">// C4 Model Example
+// Container diagram for a typical web application
+
+c4 {
+  person customer "Customer" [description: "User of the banking portal"]
+  
+  boundary web "Web Tier" {
+    container spa "Single Page App" [technology: "React 18", description: "Customer interface"]
+    container nginx "Nginx" [technology: "Reverse Proxy", description: "SSL termination"]
+  }
+  
+  boundary api "API Tier" {
+    container gateway "API Gateway" [technology: "Kong", description: "Routing &amp; Rate limiting"]
+    container userSvc "User Service" [technology: "Java/Spring", description: "User management"]
+    container accountSvc "Account Service" [technology: "Go", description: "Account operations"]
+    container transSvc "Transaction Service" [technology: "Python/FastAPI", description: "Transfers &amp; payments"]
+  }
+  
+  boundary data "Data Tier" {
+    container postgres "PostgreSQL" [technology: "PostgreSQL 15", description: "Primary database"]
+    container redis "Redis" [technology: "Redis 7", description: "Session cache"]
+    container kafka "Kafka" [technology: "Apache Kafka", description: "Event streaming"]
+  }
+  
+  customer -&gt; spa : "HTTPS"
+  spa -&gt; nginx : "Proxy"
+  nginx -&gt; gateway : "Route"
+  
+  gateway -&gt; userSvc : "/users"
+  gateway -&gt; accountSvc : "/accounts"
+  gateway -&gt; transSvc : "/transactions"
+  
+  userSvc -&gt; postgres : "Users"
+  userSvc -&gt; redis : "Sessions"
+  
+  accountSvc -&gt; postgres : "Accounts"
+  accountSvc -&gt; kafka : "Events"
+  
+  transSvc -&gt; kafka : "Events"
+  transSvc -&gt; postgres : "Transactions"
+}</code></pre>
+      </div>
+      <div class="shot">
+        <a href="assets/diagrams/06-c4-banking.svg" class="on-light" aria-label="Open the full-size C4: banking platform diagram"><img src="assets/diagrams/06-c4-banking.svg" alt="C4 container diagram with web, API and data tier boundaries." loading="lazy"></a>
+        <a href="assets/diagrams/06-c4-banking-dark.svg" class="on-dark" aria-label="Open the full-size C4: banking platform diagram"><img src="assets/diagrams/06-c4-banking-dark.svg" alt="C4 container diagram with web, API and data tier boundaries." loading="lazy"></a>
+      </div>
+    </article>
+    <article class="gallery-item" id="gantt">
+      <div class="src">
+        <header>
+          <h2>Gantt: software release</h2>
+          <p>A release plan with parallel tracks, dependencies and three milestones.</p>
+        </header>
+<pre><code class="lang-graphite" data-src="../examples/07-gantt-release.gr">// Gantt Chart Example
+// Software release project plan with milestones
+
+gantt {
+  task planning "Project Planning" [start: 0, duration: 2]
+  task design "System Design" [start: 2, duration: 3, dependsOn: planning]
+  task ui "UI/UX Design" [start: 5, duration: 2, dependsOn: design]
+  
+  task backend "Backend Development" [start: 5, duration: 10, dependsOn: design]
+  task frontend "Frontend Development" [start: 7, duration: 8, dependsOn: ui]
+  
+  task api "API Integration" [start: 15, duration: 3, dependsOn: backend, frontend]
+  
+  task testing "QA Testing" [start: 18, duration: 4, dependsOn: api]
+  task security "Security Audit" [start: 18, duration: 3, dependsOn: api]
+  
+  task docs "Documentation" [start: 18, duration: 4, dependsOn: backend, frontend]
+  task training "Training Materials" [start: 20, duration: 2, dependsOn: docs]
+  
+  task uat "User Acceptance Testing" [start: 22, duration: 2, dependsOn: testing]
+  task deploy "Production Deployment" [start: 24, duration: 1, dependsOn: uat, security, training]
+  
+  milestone designReview "Design Review" : 5
+  milestone beta "Beta Release" : 18
+  milestone launch "Production Launch" : 25
+}</code></pre>
+      </div>
+      <div class="shot">
+        <a href="assets/diagrams/07-gantt-release.svg" class="on-light" aria-label="Open the full-size Gantt: software release diagram"><img src="assets/diagrams/07-gantt-release.svg" alt="Gantt chart of a software release plan." loading="lazy"></a>
+        <a href="assets/diagrams/07-gantt-release-dark.svg" class="on-dark" aria-label="Open the full-size Gantt: software release diagram"><img src="assets/diagrams/07-gantt-release-dark.svg" alt="Gantt chart of a software release plan." loading="lazy"></a>
+      </div>
+    </article>
+    <article class="gallery-item" id="mindmap">
+      <div class="src">
+        <header>
+          <h2>Mind map: product planning</h2>
+          <p>Vision, users, features, technical decisions and timeline for a new product.</p>
+        </header>
+<pre><code class="lang-graphite" data-src="../examples/08-mindmap-product.gr">// Mind Map Example
+// Product requirements and features breakdown
+
+mindmap {
+  Root "New Product" {
+    Vision "Product Vision" {
+      Mission "Mission Statement"
+      Values "Core Values"
+      Goals "Primary Goals"
+    }
+    
+    Users "Target Users" {
+      Primary "Primary Users"
+      Secondary "Secondary Users"
+      Admin "Administrators"
+    }
+    
+    Features "Core Features" {
+      Auth "Authentication" {
+        Login "Email/Password"
+        OAuth "Social Login"
+        MFA "Two-Factor"
+      }
+      Dashboard "Dashboard" {
+        Analytics "Analytics"
+        Reports "Reports"
+      }
+      Settings "Settings" {
+        Profile "Profile"
+        Preferences "Preferences"
+        Security "Security"
+      }
+    }
+    
+    Technical "Technical Decisions" {
+      Frontend "Frontend" {
+        React "React"
+        TypeScript "TypeScript"
+        Tailwind "Tailwind"
+      }
+      Backend "Backend" {
+        Node "Node.js"
+        Postgres "PostgreSQL"
+        Redis "Redis"
+      }
+      Infra "Infrastructure" {
+        AWS "AWS"
+        Docker "Docker"
+        K8s "Kubernetes"
+      }
+    }
+    
+    Timeline "Timeline" {
+      Phase1 "MVP - 8 weeks"
+      Phase2 "V1 - 12 weeks"
+      Phase3 "V2 - 16 weeks"
+    }
+  }
+}</code></pre>
+      </div>
+      <div class="shot">
+        <a href="assets/diagrams/08-mindmap-product.svg" class="on-light" aria-label="Open the full-size Mind map: product planning diagram"><img src="assets/diagrams/08-mindmap-product.svg" alt="Mind map of a product plan." loading="lazy"></a>
+        <a href="assets/diagrams/08-mindmap-product-dark.svg" class="on-dark" aria-label="Open the full-size Mind map: product planning diagram"><img src="assets/diagrams/08-mindmap-product-dark.svg" alt="Mind map of a product plan." loading="lazy"></a>
+      </div>
+    </article>
+    <article class="gallery-item" id="net">
+      <div class="src">
+        <header>
+          <h2>Network: three-tier infrastructure</h2>
+          <p>Security, web, application and data tiers with a WAF, load balancer, replicated database and cache.</p>
+        </header>
+<pre><code class="lang-graphite" data-src="../examples/09-network-architecture.gr">// Network Diagram Example
+// Three-tier web application infrastructure
+
+net {
+  node internet "Internet" [icon: "cloud", fill: "#e0f0ff"]
+  
+  boundary security "Security Layer" {
+    node waf "WAF" [icon: "net.firewall", fill: "#ffe0e0"]
+    node lb "Load Balancer" [icon: "net.switch", fill: "#ffe0e0"]
+  }
+  
+  boundary web "Web Tier" {
+    node web1 "Web Server 1" [icon: "net.server", fill: "#e0ffe0"]
+    node web2 "Web Server 2" [icon: "net.server", fill: "#e0ffe0"]
+  }
+  
+  boundary app "Application Tier" {
+    node api1 "API Server 1" [icon: "net.server", fill: "#e0e0ff"]
+    node api2 "API Server 2" [icon: "net.server", fill: "#e0e0ff"]
+  }
+  
+  boundary data "Data Tier" {
+    node db1 "Primary DB" [icon: "net.db", fill: "#ffffe0"]
+    node db2 "Replica DB" [icon: "net.db", fill: "#ffffe0"]
+    node cache "Redis Cache" [icon: "net.server", fill: "#ffe0ff"]
+  }
+  
+  internet -&gt; waf
+  waf -&gt; lb
+  lb -&gt; web1
+  lb -&gt; web2
+  
+  web1 -&gt; api1
+  web2 -&gt; api1
+  web1 -&gt; api2
+  web2 -&gt; api2
+  
+  api1 -&gt; db1
+  api2 -&gt; db1
+  api1 -&gt; cache
+  api2 -&gt; cache
+  
+  db1 -&gt; db2 : "Replication"
+}</code></pre>
+      </div>
+      <div class="shot">
+        <a href="assets/diagrams/09-network-architecture.svg" class="on-light" aria-label="Open the full-size Network: three-tier infrastructure diagram"><img src="assets/diagrams/09-network-architecture.svg" alt="Network diagram of a three-tier web application." loading="lazy"></a>
+        <a href="assets/diagrams/09-network-architecture-dark.svg" class="on-dark" aria-label="Open the full-size Network: three-tier infrastructure diagram"><img src="assets/diagrams/09-network-architecture-dark.svg" alt="Network diagram of a three-tier web application." loading="lazy"></a>
+      </div>
+    </article>
+  </div>
+  <p style="margin-top:48px">More snippets for every type are in the <code>README.md</code> of each folder under <code>examples/</code>, and the full syntax is in <a href="docs/diagram-types.html">Diagram types</a>.</p>
+  </div>
+</main>
+
+<!-- include:footer -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>GraphiteDL is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="./docs/">Docs</a>
+      <a href="./docs/syntax.html">Syntax</a>
+      <a href="./docs/diagram-types.html">Diagram types</a>
+      <a href="./docs/api.html">API</a>
+      <a href="./examples.html">Examples</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<!-- /include -->
+<script src="assets/site.js"></script>
+</body>
+</html>
