@@ -1,0 +1,35 @@
+class {
+  interface Repository {
+    + findById(id: string): "Promise<T | undefined>"
+    + save(entity: T): "Promise<void>"
+  }
+  abstract class Entity {
+    # id: string
+    + getId(): string
+  }
+  class Order {
+    + items: string[]
+    - total: number
+    - secret: number
+    + addItem(sku: string, qty: number): void
+  }
+  class OrderRepository {
+    - store: "Map<string, Order>"
+    + findById(id: string): "Promise<Order | undefined>"
+    + save(entity: Order): "Promise<void>"
+  }
+  class PaymentGateway {
+    + charge(amount: number): boolean
+  }
+  class CheckoutService {
+    - orders: OrderRepository
+    + payments: PaymentGateway
+    + checkout(orderId: string): "Promise<boolean>"
+  }
+  Order --|> Entity
+  OrderRepository --> Order : "store"
+  OrderRepository ..|> Repository
+  CheckoutService --> OrderRepository : "orders"
+  CheckoutService --> PaymentGateway : "payments"
+}
+

@@ -1,0 +1,8 @@
+gantt {
+  task design "Design" [start: 0, duration: 5]
+  task build "Build" [duration: 2w, dependsOn: design]
+  task docs "Docs" [start: 8, duration: 6]
+  task qa "QA" [duration: 4, dependsOn: build]
+  milestone beta "Beta" : build
+  milestone launch "Launch" : 24
+}

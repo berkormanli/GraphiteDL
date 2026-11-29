@@ -1,0 +1,16 @@
+mindmap {
+  Root "Launch plan" {
+    Product "Product" {
+      Pricing "Pricing"
+      Onboarding "Onboarding"
+    }
+    Marketing "Marketing" {
+      Blog "Blog post"
+      Social "Social"
+    }
+    Support "Support" {
+      Docs "Docs"
+      FAQ "FAQ"
+    }
+  }
+}

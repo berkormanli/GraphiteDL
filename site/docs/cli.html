@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command line | GraphiteDL docs</title>
+  <meta name="description" content="Reference for the graphite command: render, build, check, ai and from-image.">
+<!-- include:head -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- /include -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- include:header -->
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11.2 20.2 13.6v4.8L16 20.8l-4.2-2.4v-4.8Z" fill="currentColor"/></svg>
+      <span>Graphite<span class="dl">DL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../docs/" data-section="docs">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../examples.html">Examples</a>
+      <a href="../docs/cli.html">CLI</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /include -->
+
+<div class="docs">
+<!-- include:docs-sidebar -->
+<aside class="docs-sidebar" aria-label="Documentation">
+  <details open>
+    <summary>Documentation menu</summary>
+    <div>
+      <h2>Start here</h2>
+      <ul>
+        <li><a href="../docs/">Introduction</a></li>
+        <li><a href="../docs/installation.html">Installation</a></li>
+      </ul>
+      <h2>The language</h2>
+      <ul>
+        <li><a href="../docs/syntax.html">Syntax basics</a></li>
+        <li><a href="../docs/diagram-types.html">Diagram types</a></li>
+        <li><a href="../docs/styling.html">Styling and reuse</a></li>
+      </ul>
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="../docs/cli.html">Command line</a></li>
+        <li><a href="../docs/integrations.html">Integrations</a></li>
+        <li><a href="../docs/ai-and-autodoc.html">AI and auto-doc</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../docs/api.html">JavaScript API</a></li>
+        <li><a href="../examples.html">Examples gallery</a></li>
+      </ul>
+    </div>
+  </details>
+</aside>
+<!-- /include -->
+
+<main id="main" class="docs-main">
+  <p class="crumb"><a href="./">Docs</a> / Tools</p>
+  <h1>Command line</h1>
+  <p class="lede">The <code>graphite</code> command renders single files, rebuilds whole folders, checks syntax, and drafts diagrams with AI. It's built from <code>@graphite/cli</code>; see <a href="installation.html">Installation</a> to put it on your path.</p>
+
+  <table>
+    <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#render"><code>render &lt;file&gt;</code></a></td><td>Render one file to one format, optionally re-rendering on every save</td></tr>
+      <tr><td><a href="#build"><code>build [paths…]</code></a></td><td>Render many files to one or more formats, or check that committed outputs are current</td></tr>
+      <tr><td><a href="#check"><code>check [paths…]</code></a></td><td>Validate syntax without rendering</td></tr>
+      <tr><td><a href="#ai"><code>ai &lt;prompt…&gt;</code></a></td><td>Generate a diagram from a description</td></tr>
+      <tr><td><a href="#from-image"><code>from-image &lt;image&gt;</code></a></td><td>Turn a photo, sketch or screenshot into GraphiteDL source</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="render">graphite render</h2>
+  <p>Renders one file. By default the output is written next to the source with the renderer's extension: <code>flow.gr</code> becomes <code>flow.svg</code>.</p>
+<pre><code class="lang-bash">graphite render flow.gr                       # flow.svg
+graphite render flow.gr -o docs/flow.svg      # choose the output path
+graphite render flow.gr -r png -t dark        # flow.png, dark theme
+graphite render flow.gr -r pdf
+graphite render flow.gr -r drawio             # open in diagrams.net or import into Lucidchart
+graphite render flow.gr -r json -o -          # print diagram + layout as JSON
+graphite render flow.gr -r terminal --ansi    # draw it in the terminal, in colour
+graphite render flow.gr -d RIGHT --watch      # left to right, re-render on save</code></pre>
+  <table>
+    <thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>-o, --output &lt;file&gt;</code></td><td>next to source</td><td>Output path. Use <code>-</code> to write to stdout.</td></tr>
+      <tr><td><code>-r, --renderer &lt;name&gt;</code></td><td><code>svg</code></td><td><code>svg</code>, <code>png</code>, <code>pdf</code>, <code>drawio</code>, <code>json</code> or <code>terminal</code></td></tr>
+      <tr><td><code>-t, --theme &lt;theme&gt;</code></td><td><code>light</code></td><td><code>light</code> or <code>dark</code></td></tr>
+      <tr><td><code>-d, --direction &lt;dir&gt;</code></td><td><code>DOWN</code></td><td><code>DOWN</code>, <code>RIGHT</code>, <code>UP</code> or <code>LEFT</code>, for graph-shaped diagrams</td></tr>
+      <tr><td><code>-e, --engine &lt;engine&gt;</code></td><td><code>elk</code></td><td><code>elk</code>, <code>wasm</code> or <code>auto</code>. See <a href="api.html#layout-engines">layout engines</a>.</td></tr>
+      <tr><td><code>-s, --style &lt;style&gt;</code></td><td><code>box</code></td><td>Terminal borders: <code>box</code>, <code>double</code> or <code>ascii</code></td></tr>
+      <tr><td><code>-a, --ansi</code></td><td>off</td><td>Colour terminal output with ANSI escapes</td></tr>
+      <tr><td><code>-w, --watch</code></td><td>off</td><td>Keep running and re-render whenever the file changes</td></tr>
+    </tbody>
+  </table>
+  <p><code>@import</code> lines are resolved relative to the file being rendered.</p>
+
+  <h2 id="build">graphite build</h2>
+  <p>Renders every <code>.gr</code> file it finds. Paths can be files, directories (searched recursively) or globs. Files whose output is already byte-for-byte identical are left untouched, so timestamps and git status stay clean.</p>
+<pre><code class="lang-bash">graphite build docs                           # docs/**/*.gr → .svg next to each file
+graphite build "docs/**/*.gr" --format svg,png
+graphite build docs --out-dir public/diagrams # mirror the source tree into another folder
+graphite build docs --check                    # CI: fail if anything is missing or stale
+graphite build docs --report build.json       # machine-readable summary</code></pre>
+  <table>
+    <thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>-f, --format &lt;list&gt;</code></td><td><code>svg</code></td><td>Comma-separated: <code>svg</code>, <code>png</code>, <code>pdf</code>, <code>drawio</code>, <code>json</code></td></tr>
+      <tr><td><code>-o, --out-dir &lt;dir&gt;</code></td><td>next to sources</td><td>Write outputs into this directory, mirroring the source tree</td></tr>
+      <tr><td><code>-t, --theme &lt;theme&gt;</code></td><td><code>light</code></td><td><code>light</code> or <code>dark</code></td></tr>
+      <tr><td><code>-e, --engine &lt;engine&gt;</code></td><td><code>elk</code></td><td><code>elk</code>, <code>wasm</code> or <code>auto</code></td></tr>
+      <tr><td><code>--check</code></td><td>off</td><td>Write nothing. Exit with code 1 if any output is missing or differs from a fresh render.</td></tr>
+      <tr><td><code>--report &lt;file&gt;</code></td><td></td><td>Write a JSON summary of the run</td></tr>
+    </tbody>
+  </table>
+  <h3 id="build-check">Keeping committed diagrams honest</h3>
+  <p>Commit the rendered SVGs next to their sources so they show up on GitHub and in your docs site, then run <code>graphite build --check</code> in CI. A pull request that edits a <code>.gr</code> file but forgets to re-render it fails with a list of stale files. SVG, PNG, draw.io and JSON output is deterministic, so the comparison is exact; PDFs are only checked for existence. The <a href="integrations.html#github-action">GitHub Action</a> wraps this for you.</p>
+  <h3 id="report">Report format</h3>
+<pre><code class="lang-json">{
+  "sources": ["docs/flow.gr", "docs/schema.gr"],
+  "written": ["docs/flow.svg"],
+  "unchanged": ["docs/schema.svg"],
+  "outdated": [],
+  "failed": [{ "file": "docs/broken.gr", "error": "Parsing error (line 3, column 9): …" }]
+}</code></pre>
+
+  <h2 id="check">graphite check</h2>
+  <p>Parses files without rendering them and prints every error as <code>file:line:column</code>, the format most editors and CI systems turn into clickable links. Exits with code 1 if any file has an error.</p>
+<pre><code class="lang-bash">graphite check docs
+# docs/broken.gr:3:9: error Redundant input, expecting EOF but found: -&gt;</code></pre>
+
+  <h2 id="ai">graphite ai</h2>
+  <p>Generates GraphiteDL source from a plain-language description and prints it, or writes it to a file. The result is parsed before it's returned; if it doesn't parse, the parser errors are sent back to the model to fix, up to two times.</p>
+<pre><code class="lang-bash">export GRAPHITE_AI_API_KEY=sk-…
+graphite ai "checkout flow with payment retry and a fraud check"
+graphite ai "orders, customers and line items" --type erd -o schema.gr</code></pre>
+
+  <h2 id="from-image">graphite from-image</h2>
+  <p>Transcribes a picture of a diagram into GraphiteDL source using a vision-capable model. The image can be a local file, an <code>https:</code> URL or a <code>data:</code> URL. Output is validated and repaired the same way as <code>graphite ai</code>.</p>
+<pre><code class="lang-bash">graphite from-image whiteboard.jpg -o flow.gr
+graphite from-image screenshot.png --type sequence --hint "login flow from our old wiki"</code></pre>
+
+  <h3 id="ai-options">Options for ai and from-image</h3>
+  <table>
+    <thead><tr><th>Option</th><th>Environment variable</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>-o, --output &lt;file&gt;</code></td><td></td><td>Write the source to a file instead of stdout</td></tr>
+      <tr><td><code>--type &lt;type&gt;</code></td><td></td><td>Force a diagram type instead of letting the model choose</td></tr>
+      <tr><td><code>--api-key &lt;key&gt;</code></td><td><code>GRAPHITE_AI_API_KEY</code> or <code>OPENAI_API_KEY</code></td><td>API key</td></tr>
+      <tr><td><code>--base-url &lt;url&gt;</code></td><td><code>GRAPHITE_AI_BASE_URL</code></td><td>Any OpenAI-compatible endpoint, including local servers</td></tr>
+      <tr><td><code>--model &lt;model&gt;</code></td><td><code>GRAPHITE_AI_MODEL</code></td><td>Model for generation and repair</td></tr>
+      <tr><td><code>--vision-model &lt;model&gt;</code></td><td><code>GRAPHITE_AI_VISION_MODEL</code></td><td>Model for <code>from-image</code>; defaults to the text model</td></tr>
+      <tr><td><code>--hint &lt;text&gt;</code></td><td></td><td>Extra context about the picture (<code>from-image</code> only)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="exit-codes">Exit codes</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>0</code></td><td>Success; with <code>--check</code>, every output is up to date</td></tr>
+      <tr><td><code>1</code></td><td>A syntax error, a failed render, an outdated output in check mode, or an AI request that failed</td></tr>
+    </tbody>
+  </table>
+
+  <nav class="pager" aria-label="Pagination">
+    <a href="styling.html"><small>Previous</small>Styling and reuse</a>
+    <a class="next" href="integrations.html"><small>Next</small>Integrations</a>
+  </nav>
+</main>
+
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul></ul></nav>
+</div>
+
+<!-- include:footer -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>GraphiteDL is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="../docs/">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../docs/diagram-types.html">Diagram types</a>
+      <a href="../docs/api.html">API</a>
+      <a href="../examples.html">Examples</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<!-- /include -->
+<script src="../assets/site.js"></script>
+</body>
+</html>

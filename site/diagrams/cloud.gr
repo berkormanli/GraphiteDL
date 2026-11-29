@@ -1,0 +1,19 @@
+flowchart {
+  set aws_orange = "#FF9900"
+  set paper = "#FFFAF0"
+
+  mixin aws_node {
+    stroke: aws_orange,
+    fill: paper
+  }
+
+  api "API" [mixin: aws_node, icon: "aws.ec2"]
+  fn "Resize" [mixin: aws_node, icon: "aws.lambda"]
+  bucket "Images" [mixin: aws_node, icon: "aws.s3"]
+  db "Metadata" [mixin: aws_node, icon: "aws.rds"]
+
+  api -> fn : "invoke"
+  fn -> bucket : "upload"
+  fn -> db : "record"
+  style db { strokeWidth: 3 }
+}

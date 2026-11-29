@@ -1,0 +1,15 @@
+class {
+  interface Repository {
+    + find(id: string): Entity
+  }
+  abstract class Entity {
+    # id: string
+  }
+  class User {
+    - email: string
+    + login(password): boolean
+  }
+  User --|> Entity
+  UserRepository ..|> Repository
+  UserRepository --> User : "loads"
+}

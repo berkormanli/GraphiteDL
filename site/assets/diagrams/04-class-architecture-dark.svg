@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="835.5833333333333" height="1108" viewBox="-20 -20 835.5833333333333 1108" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A class diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+      <g transform="translate(341.625, 956)" id="node-Entity" role="group" aria-label="Class: Entity">
+        <rect width="180" height="100" style="fill: #1e1e1e; stroke: #bbbbbb; stroke-width: 2px;" />
+        <rect width="180" height="30" style="fill: #2d2d2d; stroke: #bbbbbb; stroke-width: 1px;" />
+        <text class="node-label" x="90" y="15">Entity</text>
+
+        <line x1="0" y1="55" x2="180" y2="55" style="stroke: #bbbbbb; stroke-width: 1px;" />
+        
+        
+        <text x="10" y="40" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Entity-field-0">
+          -id: integer
+        </text>
+      
+        
+        <text x="10" y="70" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Entity-method-0">
+          +getId(): integer
+        </text>
+      
+      </g>
+      
+
+      <g transform="translate(290.23333333333335, 12)" id="node-User" role="group" aria-label="Class: User">
+        <rect width="253.54999999999998" height="180" style="fill: #1e1e1e; stroke: #bbbbbb; stroke-width: 2px;" />
+        <rect width="253.54999999999998" height="30" style="fill: #2d2d2d; stroke: #bbbbbb; stroke-width: 1px;" />
+        <text class="node-label" x="126.77499999999999" y="15">User</text>
+
+        <line x1="0" y1="95" x2="253.54999999999998" y2="95" style="stroke: #bbbbbb; stroke-width: 1px;" />
+        
+        
+        <text x="10" y="40" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-User-field-0">
+          -id: integer
+        </text>
+      
+
+        <text x="10" y="60" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-User-field-1">
+          -email: string
+        </text>
+      
+
+        <text x="10" y="80" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-User-field-2">
+          -passwordHash: string
+        </text>
+      
+        
+        <text x="10" y="110" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-User-method-0">
+          +login(username, password): boolean
+        </text>
+      
+
+        <text x="10" y="130" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-User-method-1">
+          +logout(): void
+        </text>
+      
+
+        <text x="10" y="150" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-User-method-2">
+          +updateProfile(data): boolean
+        </text>
+      
+      </g>
+      
+
+      <g transform="translate(270.5, 432)" id="node-Order" role="group" aria-label="Class: Order">
+        <rect width="208.5" height="180" style="fill: #1e1e1e; stroke: #bbbbbb; stroke-width: 2px;" />
+        <rect width="208.5" height="30" style="fill: #2d2d2d; stroke: #bbbbbb; stroke-width: 1px;" />
+        <text class="node-label" x="104.25" y="15">Order</text>
+
+        <line x1="0" y1="95" x2="208.5" y2="95" style="stroke: #bbbbbb; stroke-width: 1px;" />
+        
+        
+        <text x="10" y="40" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Order-field-0">
+          -id: integer
+        </text>
+      
+
+        <text x="10" y="60" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Order-field-1">
+          -status: string
+        </text>
+      
+
+        <text x="10" y="80" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Order-field-2">
+          -total: decimal
+        </text>
+      
+        
+        <text x="10" y="110" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Order-method-0">
+          +calculateTotal(): decimal
+        </text>
+      
+
+        <text x="10" y="130" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Order-method-1">
+          +addItem(product, qty): void
+        </text>
+      
+
+        <text x="10" y="150" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Order-method-2">
+          +removeItem(product): void
+        </text>
+      
+      </g>
+      
+
+      <g transform="translate(12, 432)" id="node-Product" role="group" aria-label="Class: Product">
+        <rect width="208.5" height="180" style="fill: #1e1e1e; stroke: #bbbbbb; stroke-width: 2px;" />
+        <rect width="208.5" height="30" style="fill: #2d2d2d; stroke: #bbbbbb; stroke-width: 1px;" />
+        <text class="node-label" x="104.25" y="15">Product</text>
+
+        <line x1="0" y1="115" x2="208.5" y2="115" style="stroke: #bbbbbb; stroke-width: 1px;" />
+        
+        
+        <text x="10" y="40" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Product-field-0">
+          -id: integer
+        </text>
+      
+
+        <text x="10" y="60" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Product-field-1">
+          -name: string
+        </text>
+      
+
+        <text x="10" y="80" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Product-field-2">
+          -price: decimal
+        </text>
+      
+
+        <text x="10" y="100" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Product-field-3">
+          -stock: integer
+        </text>
+      
+        
+        <text x="10" y="130" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Product-method-0">
+          +isAvailable(): boolean
+        </text>
+      
+
+        <text x="10" y="150" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Product-method-1">
+          +reduceStock(quantity): void
+        </text>
+      
+      </g>
+      
+
+      <g transform="translate(323.625, 726)" id="node-Payment" role="group" aria-label="Class: Payment">
+        <rect width="180" height="180" style="fill: #1e1e1e; stroke: #bbbbbb; stroke-width: 2px;" />
+        <rect width="180" height="30" style="fill: #2d2d2d; stroke: #bbbbbb; stroke-width: 1px;" />
+        <text class="node-label" x="90" y="15">Payment</text>
+
+        <line x1="0" y1="115" x2="180" y2="115" style="stroke: #bbbbbb; stroke-width: 1px;" />
+        
+        
+        <text x="10" y="40" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Payment-field-0">
+          -id: integer
+        </text>
+      
+
+        <text x="10" y="60" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Payment-field-1">
+          -amount: decimal
+        </text>
+      
+
+        <text x="10" y="80" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Payment-field-2">
+          -method: string
+        </text>
+      
+
+        <text x="10" y="100" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Payment-field-3">
+          -status: string
+        </text>
+      
+        
+        <text x="10" y="130" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Payment-method-0">
+          +process(): boolean
+        </text>
+      
+
+        <text x="10" y="150" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Payment-method-1">
+          +refund(): boolean
+        </text>
+      
+      </g>
+      
+
+      <g transform="translate(598.6833333333333, 242)" id="node-Repository" role="group" aria-label="Class: Repository">
+        <rect width="180" height="140" style="fill: #1e1e1e; stroke: #bbbbbb; stroke-width: 2px;" />
+        <rect width="180" height="30" style="fill: #2d2d2d; stroke: #bbbbbb; stroke-width: 1px;" />
+        <text class="node-label" x="90" y="15">Repository</text>
+
+        <line x1="0" y1="35" x2="180" y2="35" style="stroke: #bbbbbb; stroke-width: 1px;" />
+        
+        
+        
+        <text x="10" y="50" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Repository-method-0">
+          +findById(id): Entity
+        </text>
+      
+
+        <text x="10" y="70" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Repository-method-1">
+          +findAll(): Entity[]
+        </text>
+      
+
+        <text x="10" y="90" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Repository-method-2">
+          +save(entity): void
+        </text>
+      
+
+        <text x="10" y="110" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-Repository-method-3">
+          +delete(id): void
+        </text>
+      
+      </g>
+      
+
+      <g transform="translate(593.7833333333333, 92)" id="node-UserRepository" role="group" aria-label="Class: UserRepository">
+        <rect width="189.79999999999998" height="100" style="fill: #1e1e1e; stroke: #bbbbbb; stroke-width: 2px;" />
+        <rect width="189.79999999999998" height="30" style="fill: #2d2d2d; stroke: #bbbbbb; stroke-width: 1px;" />
+        <text class="node-label" x="94.89999999999999" y="15">UserRepository</text>
+
+        <line x1="0" y1="35" x2="189.79999999999998" y2="35" style="stroke: #bbbbbb; stroke-width: 1px;" />
+        
+        
+        
+        <text x="10" y="50" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-UserRepository-method-0">
+          +findByEmail(email): User
+        </text>
+      
+
+        <text x="10" y="70" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #eeeeee;" id="node-UserRepository-method-1">
+          +findActive(): User[]
+        </text>
+      
+      </g>
+      
+
+    <g transform="translate(129.5, 726)" id="node-OrderItem" data-id="OrderItem" class="draggable " role="group" aria-label="Node: OrderItem">
+      
+      <rect class="node-rect" width="120" height="60" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="60" y="30">OrderItem</text>
+    </g>
+    
+        
+        
+    <g role="group" aria-label="Connection from User to Entity" class="">
+ <path class="edge-path" id="edge-User-Entity-0" d="M 459.26666666666665 192 L 459.26666666666665 202 L 534.625 202 L 534.625 926 L 485.625 926 L 485.625 956" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#inheritance);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Order to Entity" class="">
+ <path class="edge-path" id="edge-Order-Entity-1" d="M 426.875 612 L 426.875 622 L 513.625 622 L 513.625 916 L 449.625 916 L 449.625 956" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#inheritance);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Product to Entity" class="">
+ <path class="edge-path" id="edge-Product-Entity-2" d="M 81.5 612 L 81.5 916 L 377.625 916 L 377.625 956" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#inheritance);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Payment to Entity" class="">
+ <path class="edge-path" id="edge-Payment-Entity-3" d="M 413.625 906 L 413.625 956" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#inheritance);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Order to OrderItem: contains" class="">
+ <path class="edge-path" id="edge-Order-OrderItem-4" d="M 322.625 612 L 322.625 686 L 209.5 686 L 209.5 726" style="stroke: #999999; stroke-dasharray: none; marker-start: url(#composition); marker-end: none;" />
+      <text class="edge-label" x="290.625" y="673">contains</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Order to Payment: pays with" class="">
+ <path class="edge-path" id="edge-Order-Payment-5" d="M 374.75 612 L 374.75 622 L 413.625 622 L 413.625 726" style="stroke: #999999; stroke-dasharray: none; marker-start: url(#one); marker-end: url(#one-end);" />
+      <text class="edge-label" x="377.625" y="673">pays with</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from User to Order: places" class="">
+ <path class="edge-path" id="edge-User-Order-6" d="M 374.75 192 L 374.75 432" style="stroke: #999999; stroke-dasharray: none; marker-start: url(#one); marker-end: url(#many);" />
+      <text class="edge-label" x="350.25" y="316">places</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Product to OrderItem: ordered in" class="">
+ <path class="edge-path" id="edge-Product-OrderItem-7" d="M 151 612 L 151 622 L 169.5 622 L 169.5 726" style="stroke: #999999; stroke-dasharray: none; marker-start: url(#one); marker-end: url(#many);" />
+      <text class="edge-label" x="130" y="673">ordered in</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from UserRepository to Repository" class="">
+ <path class="edge-path" id="edge-UserRepository-Repository-8" d="M 688.6833333333333 192 L 688.6833333333333 242" style="stroke: #999999; stroke-dasharray: 5,5; marker-start: none; marker-end: url(#inheritance);" />
+      
+    </g>
+    
+        
+      </g>
+    </svg>

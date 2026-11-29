@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="522" viewBox="-20 -20 252 522" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A erd diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#ffffff" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#666666" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#666666" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#666666" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#666666" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #333333; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #666666; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #eeeeee; stroke: #333333; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #fff5ad; stroke: #e6db74; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #333333; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #cccccc; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+      <g transform="translate(31, 12)" id="node-users" role="group" aria-label="Entity: users" class="">
+        <rect class="node-rect" width="150" height="30" style="fill: #f9f9f9; stroke: #333333;" />
+        <text class="node-label" x="75" y="15">users</text>
+        
+        <g transform="translate(0, 30)" id="node-users-attr-0">
+          <rect width="150" height="20" style="fill: #ffffff; stroke: #cccccc;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333; font-weight: bold;">
+            🔑 id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 50)" id="node-users-attr-1">
+          <rect width="150" height="20" style="fill: #ffffff; stroke: #cccccc;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333; ">
+            email: string
+          </text>
+        </g>
+      
+        <rect width="150" height="70" style="fill: none; stroke: #333333; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(12, 196)" id="node-posts" role="group" aria-label="Entity: posts" class="">
+        <rect class="node-rect" width="188" height="30" style="fill: #f9f9f9; stroke: #333333;" />
+        <text class="node-label" x="94" y="15">posts</text>
+        
+        <g transform="translate(0, 30)" id="node-posts-attr-0">
+          <rect width="188" height="20" style="fill: #ffffff; stroke: #cccccc;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333; font-weight: bold;">
+            🔑 id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 50)" id="node-posts-attr-1">
+          <rect width="188" height="20" style="fill: #ffffff; stroke: #cccccc;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333; ">
+            author_id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 70)" id="node-posts-attr-2">
+          <rect width="188" height="20" style="fill: #ffffff; stroke: #cccccc;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333; ">
+            title: string
+          </text>
+        </g>
+      
+        <rect width="188" height="90" style="fill: none; stroke: #333333; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(31, 400)" id="node-tags" role="group" aria-label="Entity: tags" class="">
+        <rect class="node-rect" width="150" height="30" style="fill: #f9f9f9; stroke: #333333;" />
+        <text class="node-label" x="75" y="15">tags</text>
+        
+        <g transform="translate(0, 30)" id="node-tags-attr-0">
+          <rect width="150" height="20" style="fill: #ffffff; stroke: #cccccc;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333; font-weight: bold;">
+            🔑 id: integer
+          </text>
+        </g>
+      
+
+        <g transform="translate(0, 50)" id="node-tags-attr-1">
+          <rect width="150" height="20" style="fill: #ffffff; stroke: #cccccc;" />
+          <text x="10" y="10" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333; ">
+            name: string
+          </text>
+        </g>
+      
+        <rect width="150" height="70" style="fill: none; stroke: #333333; stroke-width: 2px;" />
+      </g>
+      
+        
+        
+    <g role="group" aria-label="Connection from users to posts: writes" class="">
+ <path class="edge-path" id="edge-users-posts-0" d="M 106 82 L 106 196" style="stroke: #666666; stroke-dasharray: none; marker-start: url(#one); marker-end: url(#many);" />
+      <text class="edge-label" x="81.5" y="143">writes</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from posts to tags: tagged" class="">
+ <path class="edge-path" id="edge-posts-tags-1" d="M 106 286 L 106 400" style="stroke: #666666; stroke-dasharray: none; marker-start: url(#many-start); marker-end: url(#many);" />
+      <text class="edge-label" x="81.5" y="347">tagged</text>
+    </g>
+    
+        
+      </g>
+    </svg>

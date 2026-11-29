@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="478" height="360" viewBox="-20 -20 478 360" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A mindmap diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+      <g transform="translate(0, 140)" id="node-Root" role="group" aria-label="MindMap: Launch plan">
+        <rect width="113" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="56.5" y="20" style="fill: #333; font-weight: bold;">Launch plan</text>
+      </g>
+      
+
+      <g transform="translate(173, 252)" id="node-Support" role="group" aria-label="MindMap: Support">
+        <rect width="100" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="50" y="20" style="fill: #333; font-weight: bold;">Support</text>
+      </g>
+      
+
+      <g transform="translate(333, 280)" id="node-FAQ" role="group" aria-label="MindMap: FAQ">
+        <rect width="105" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="52.5" y="20" style="fill: #333; font-weight: bold;">FAQ</text>
+      </g>
+      
+
+      <g transform="translate(333, 224)" id="node-Docs" role="group" aria-label="MindMap: Docs">
+        <rect width="105" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="52.5" y="20" style="fill: #333; font-weight: bold;">Docs</text>
+      </g>
+      
+
+      <g transform="translate(173, 140)" id="node-Marketing" role="group" aria-label="MindMap: Marketing">
+        <rect width="100" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="50" y="20" style="fill: #333; font-weight: bold;">Marketing</text>
+      </g>
+      
+
+      <g transform="translate(333, 168)" id="node-Social" role="group" aria-label="MindMap: Social">
+        <rect width="105" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="52.5" y="20" style="fill: #333; font-weight: bold;">Social</text>
+      </g>
+      
+
+      <g transform="translate(333, 112)" id="node-Blog" role="group" aria-label="MindMap: Blog post">
+        <rect width="105" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="52.5" y="20" style="fill: #333; font-weight: bold;">Blog post</text>
+      </g>
+      
+
+      <g transform="translate(173, 28)" id="node-Product" role="group" aria-label="MindMap: Product">
+        <rect width="100" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="50" y="20" style="fill: #333; font-weight: bold;">Product</text>
+      </g>
+      
+
+      <g transform="translate(333, 56)" id="node-Onboarding" role="group" aria-label="MindMap: Onboarding">
+        <rect width="105" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="52.5" y="20" style="fill: #333; font-weight: bold;">Onboarding</text>
+      </g>
+      
+
+      <g transform="translate(333, 0)" id="node-Pricing" role="group" aria-label="MindMap: Pricing">
+        <rect width="105" height="40" rx="20" ry="20" style="fill: #eee; stroke: #333; stroke-width: 2px;" />
+        <text class="node-label" x="52.5" y="20" style="fill: #333; font-weight: bold;">Pricing</text>
+      </g>
+      
+        
+        
+    <g role="group" aria-label="Connection from Product to Pricing" class="">
+ <path class="edge-path" id="edge-Product-Pricing-0" d="M 273 48 L 333 20" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Product to Onboarding" class="">
+ <path class="edge-path" id="edge-Product-Onboarding-1" d="M 273 48 L 333 76" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Marketing to Blog" class="">
+ <path class="edge-path" id="edge-Marketing-Blog-2" d="M 273 160 L 333 132" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Marketing to Social" class="">
+ <path class="edge-path" id="edge-Marketing-Social-3" d="M 273 160 L 333 188" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Support to Docs" class="">
+ <path class="edge-path" id="edge-Support-Docs-4" d="M 273 272 L 333 244" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Support to FAQ" class="">
+ <path class="edge-path" id="edge-Support-FAQ-5" d="M 273 272 L 333 300" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Root to Product" class="">
+ <path class="edge-path" id="edge-Root-Product-6" d="M 113 160 L 173 48" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Root to Marketing" class="">
+ <path class="edge-path" id="edge-Root-Marketing-7" d="M 113 160 L 173 160" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Root to Support" class="">
+ <path class="edge-path" id="edge-Root-Support-8" d="M 113 160 L 173 272" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: none;" />
+      
+    </g>
+    
+        
+      </g>
+    </svg>

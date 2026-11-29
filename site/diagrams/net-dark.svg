@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536.8667831193158" height="617.2918012132543" viewBox="-20 -20 536.8667831193158 617.2918012132543" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A net diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+    <g transform="translate(326.86678311931576, 97.29180121325427)" id="node-internet" data-id="internet" class="draggable " role="group" aria-label="Node: Internet">
+      
+      <rect class="node-rect" width="120" height="100" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="60" y="50">Internet</text>
+    </g>
+    
+
+    <g transform="translate(50, 50)" id="node-fw" data-id="fw" class="draggable " role="group" aria-label="Node: Firewall">
+      
+      <rect class="node-rect" width="120" height="100" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+        <g transform="translate(40, 10) scale(1)" style="color: #bbbbbb;">
+          <svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 12h32M4 20h32M4 28h32M12 4v8M24 4v8M16 12v8M28 12v8M12 20v8M24 20v8M16 28v32" stroke="currentColor" stroke-width="2"/></svg>
+        </g>
+      
+      <text class="node-label" x="60" y="80">Firewall</text>
+    </g>
+    
+
+      <g transform="translate(220, 247.29180121325425)" id="node-dmz" role="group" aria-label="Boundary: App tier">
+        <rect width="160" height="280" style="fill: none; stroke: #ccc; stroke-width: 2px; stroke-dasharray: 10,5;" />
+        <text x="10" y="20" style="font-family: sans-serif; font-size: 12px; font-weight: bold; fill: #666;">App tier</text>
+      </g>
+      
+
+    <g transform="translate(240, 287.29180121325425)" id="node-web1" data-id="web1" class="draggable " role="group" aria-label="Node: Web 1">
+      
+      <rect class="node-rect" width="120" height="100" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+        <g transform="translate(40, 10) scale(1)" style="color: #bbbbbb;">
+          <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="4" width="24" height="32" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h24M8 20h24M8 28h24M14 8h2M14 16h2M14 24h2" stroke="currentColor" stroke-width="2"/></svg>
+        </g>
+      
+      <text class="node-label" x="60" y="80">Web 1</text>
+    </g>
+    
+
+    <g transform="translate(240, 407.29180121325425)" id="node-web2" data-id="web2" class="draggable " role="group" aria-label="Node: Web 2">
+      
+      <rect class="node-rect" width="120" height="100" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+        <g transform="translate(40, 10) scale(1)" style="color: #bbbbbb;">
+          <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="4" width="24" height="32" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h24M8 20h24M8 28h24M14 8h2M14 16h2M14 24h2" stroke="currentColor" stroke-width="2"/></svg>
+        </g>
+      
+      <text class="node-label" x="60" y="80">Web 2</text>
+    </g>
+    
+
+    <g transform="translate(50, 247.2918012132543)" id="node-db" data-id="db" class="draggable " role="group" aria-label="Node: Database">
+      
+      <rect class="node-rect" width="120" height="100" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+        <g transform="translate(40, 10) scale(1)" style="color: #bbbbbb;">
+          <svg width="40" height="40" viewBox="0 0 40 40"><path d="M8 12c0-4.4 5.4-8 12-8s12 3.6 12 8v16c0 4.4-5.4 8-12 8s-12-3.6-12-8V12z" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="12" rx="12" ry="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </g>
+      
+      <text class="node-label" x="60" y="80">Database</text>
+    </g>
+    
+        
+        
+    <g role="group" aria-label="Connection from internet to fw" class="">
+ <path class="edge-path" id="edge-internet-fw-0" d="M 326.86678311931576 137.04316090752127 L 170 110.248640305733" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+
+
+
+        
+      </g>
+    </svg>

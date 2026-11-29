@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1173" height="700" viewBox="-20 -20 1173 700" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A gantt diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        <g class="gantt-grid" role="presentation"><line x1="193" y1="32" x2="193" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="193" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">0</text><line x1="229" y1="32" x2="229" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="229" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">1</text><line x1="265" y1="32" x2="265" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="265" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">2</text><line x1="301" y1="32" x2="301" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="301" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">3</text><line x1="337" y1="32" x2="337" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="337" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">4</text><line x1="373" y1="32" x2="373" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="373" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">5</text><line x1="409" y1="32" x2="409" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="409" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">6</text><line x1="445" y1="32" x2="445" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="445" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">7</text><line x1="481" y1="32" x2="481" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="481" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">8</text><line x1="517" y1="32" x2="517" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="517" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">9</text><line x1="553" y1="32" x2="553" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="553" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">10</text><line x1="589" y1="32" x2="589" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="589" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">11</text><line x1="625" y1="32" x2="625" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="625" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">12</text><line x1="661" y1="32" x2="661" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="661" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">13</text><line x1="697" y1="32" x2="697" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="697" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">14</text><line x1="733" y1="32" x2="733" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="733" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">15</text><line x1="769" y1="32" x2="769" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="769" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">16</text><line x1="805" y1="32" x2="805" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="805" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">17</text><line x1="841" y1="32" x2="841" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="841" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">18</text><line x1="877" y1="32" x2="877" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="877" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">19</text><line x1="913" y1="32" x2="913" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="913" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">20</text><line x1="949" y1="32" x2="949" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="949" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">21</text><line x1="985" y1="32" x2="985" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="985" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">22</text><line x1="1021" y1="32" x2="1021" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="1021" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">23</text><line x1="1057" y1="32" x2="1057" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="1057" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">24</text><line x1="1093" y1="32" x2="1093" y2="660" style="stroke: #444444; stroke-width: 0.5px;" /><text x="1093" y="26" style="font-family: sans-serif; font-size: 10px; text-anchor: middle; fill: #999999;">25</text><text x="8" y="55" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Project Planning</text><text x="8" y="95" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">System Design</text><text x="8" y="135" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">UI/UX Design</text><text x="8" y="175" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Backend Development</text><text x="8" y="215" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Frontend Development</text><text x="8" y="255" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">API Integration</text><text x="8" y="295" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">QA Testing</text><text x="8" y="335" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Security Audit</text><text x="8" y="375" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Documentation</text><text x="8" y="415" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Training Materials</text><text x="8" y="455" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">User Acceptance Testing</text><text x="8" y="495" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Production Deployment</text><text x="8" y="535" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Design Review</text><text x="8" y="575" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Beta Release</text><text x="8" y="615" style="font-family: sans-serif; font-size: 12px; dominant-baseline: middle; fill: #eeeeee;">Production Launch</text></g>
+        
+      <g transform="translate(193, 40)" id="node-planning" role="group" aria-label="Task: Project Planning">
+        <rect width="72" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(265, 80)" id="node-design" role="group" aria-label="Task: System Design">
+        <rect width="108" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(373, 120)" id="node-ui" role="group" aria-label="Task: UI/UX Design">
+        <rect width="72" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(373, 160)" id="node-backend" role="group" aria-label="Task: Backend Development">
+        <rect width="360" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(445, 200)" id="node-frontend" role="group" aria-label="Task: Frontend Development">
+        <rect width="288" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(733, 240)" id="node-api" role="group" aria-label="Task: API Integration">
+        <rect width="108" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(841, 280)" id="node-testing" role="group" aria-label="Task: QA Testing">
+        <rect width="144" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(841, 320)" id="node-security" role="group" aria-label="Task: Security Audit">
+        <rect width="108" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(841, 360)" id="node-docs" role="group" aria-label="Task: Documentation">
+        <rect width="144" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(913, 400)" id="node-training" role="group" aria-label="Task: Training Materials">
+        <rect width="72" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(985, 440)" id="node-uat" role="group" aria-label="Task: User Acceptance Testing">
+        <rect width="72" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(1057, 480)" id="node-deploy" role="group" aria-label="Task: Production Deployment">
+        <rect width="36" height="30" rx="4" ry="4" style="fill: #438dd5; stroke: #0b4884; stroke-width: 1px;" />
+        <text class="node-label" x="10" y="15" style="fill: white; text-anchor: start; font-size: 12px;"></text>
+      </g>
+      
+
+      <g transform="translate(363, 525)" id="node-designReview" role="group" aria-label="Milestone: Design Review">
+        <polygon points="10,0 20,10 10,20 0,10" style="fill: #e8a33d; stroke: #9a6512; stroke-width: 1px;" />
+      </g>
+      
+
+      <g transform="translate(831, 565)" id="node-beta" role="group" aria-label="Milestone: Beta Release">
+        <polygon points="10,0 20,10 10,20 0,10" style="fill: #e8a33d; stroke: #9a6512; stroke-width: 1px;" />
+      </g>
+      
+
+      <g transform="translate(1083, 605)" id="node-launch" role="group" aria-label="Milestone: Production Launch">
+        <polygon points="10,0 20,10 10,20 0,10" style="fill: #e8a33d; stroke: #9a6512; stroke-width: 1px;" />
+      </g>
+      
+        
+        
+    <g role="group" aria-label="Connection from planning to design" class="">
+ <path class="edge-path" id="edge-planning-design-0" d="M 265 55 L 273 55 L 273 80" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from design to ui" class="">
+ <path class="edge-path" id="edge-design-ui-1" d="M 373 95 L 381 95 L 381 120" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from design to backend" class="">
+ <path class="edge-path" id="edge-design-backend-2" d="M 373 95 L 381 95 L 381 160" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from ui to frontend" class="">
+ <path class="edge-path" id="edge-ui-frontend-3" d="M 445 135 L 453 135 L 453 200" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from backend to api" class="">
+ <path class="edge-path" id="edge-backend-api-4" d="M 733 175 L 741 175 L 741 240" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from frontend to api" class="">
+ <path class="edge-path" id="edge-frontend-api-5" d="M 733 215 L 741 215 L 741 240" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from api to testing" class="">
+ <path class="edge-path" id="edge-api-testing-6" d="M 841 255 L 849 255 L 849 280" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from api to security" class="">
+ <path class="edge-path" id="edge-api-security-7" d="M 841 255 L 849 255 L 849 320" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from backend to docs" class="">
+ <path class="edge-path" id="edge-backend-docs-8" d="M 733 175 L 849 175 L 849 360" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from frontend to docs" class="">
+ <path class="edge-path" id="edge-frontend-docs-9" d="M 733 215 L 849 215 L 849 360" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from docs to training" class="">
+ <path class="edge-path" id="edge-docs-training-10" d="M 985 375 L 921 375 L 921 400" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from testing to uat" class="">
+ <path class="edge-path" id="edge-testing-uat-11" d="M 985 295 L 993 295 L 993 440" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from uat to deploy" class="">
+ <path class="edge-path" id="edge-uat-deploy-12" d="M 1057 455 L 1065 455 L 1065 480" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from security to deploy" class="">
+ <path class="edge-path" id="edge-security-deploy-13" d="M 949 335 L 1065 335 L 1065 480" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from training to deploy" class="">
+ <path class="edge-path" id="edge-training-deploy-14" d="M 985 415 L 1065 415 L 1065 480" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+        
+      </g>
+    </svg>

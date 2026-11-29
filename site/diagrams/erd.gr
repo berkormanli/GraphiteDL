@@ -1,0 +1,17 @@
+erd {
+  users {
+    pk id: integer
+    email: string
+  }
+  posts {
+    pk id: integer
+    author_id: integer
+    title: string
+  }
+  tags {
+    pk id: integer
+    name: string
+  }
+  users ||--o{ posts : "writes"
+  posts }o--o{ tags : "tagged"
+}

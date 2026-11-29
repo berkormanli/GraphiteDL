@@ -1,0 +1,14 @@
+net {
+  node internet "Internet" [icon: "cloud"]
+  node fw "Firewall" [icon: "net.firewall"]
+  boundary dmz "App tier" {
+    node web1 "Web 1" [icon: "net.server"]
+    node web2 "Web 2" [icon: "net.server"]
+  }
+  node db "Database" [icon: "net.db"]
+  internet -> fw
+  fw -> web1
+  fw -> web2
+  web1 -> db
+  web2 -> db
+}

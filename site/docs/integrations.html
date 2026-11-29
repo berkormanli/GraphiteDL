@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrations | GraphiteDL docs</title>
+  <meta name="description" content="Use GraphiteDL in Markdown, web pages, VS Code, GitHub Actions, the render server, the cloud API and the playground.">
+<!-- include:head -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- /include -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- include:header -->
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11.2 20.2 13.6v4.8L16 20.8l-4.2-2.4v-4.8Z" fill="currentColor"/></svg>
+      <span>Graphite<span class="dl">DL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../docs/" data-section="docs">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../examples.html">Examples</a>
+      <a href="../docs/cli.html">CLI</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /include -->
+
+<div class="docs">
+<!-- include:docs-sidebar -->
+<aside class="docs-sidebar" aria-label="Documentation">
+  <details open>
+    <summary>Documentation menu</summary>
+    <div>
+      <h2>Start here</h2>
+      <ul>
+        <li><a href="../docs/">Introduction</a></li>
+        <li><a href="../docs/installation.html">Installation</a></li>
+      </ul>
+      <h2>The language</h2>
+      <ul>
+        <li><a href="../docs/syntax.html">Syntax basics</a></li>
+        <li><a href="../docs/diagram-types.html">Diagram types</a></li>
+        <li><a href="../docs/styling.html">Styling and reuse</a></li>
+      </ul>
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="../docs/cli.html">Command line</a></li>
+        <li><a href="../docs/integrations.html">Integrations</a></li>
+        <li><a href="../docs/ai-and-autodoc.html">AI and auto-doc</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../docs/api.html">JavaScript API</a></li>
+        <li><a href="../examples.html">Examples gallery</a></li>
+      </ul>
+    </div>
+  </details>
+</aside>
+<!-- /include -->
+
+<main id="main" class="docs-main">
+  <p class="crumb"><a href="./">Docs</a> / Tools</p>
+  <h1>Integrations</h1>
+  <p class="lede">GraphiteDL is built to sit inside the tools you already use for writing and reviewing: Markdown, web pages, your editor and your CI. Each integration below is a package in the monorepo.</p>
+
+  <!-- ===== Markdown ===== -->
+  <h2 id="markdown">Markdown</h2>
+  <p>Both plugins look for fenced code blocks tagged <code>graphite</code> and replace them with a diagram.</p>
+<pre><code>```graphite
+sequence {
+  browser -&gt; api : "GET /orders"
+  api --&gt; browser : "200 OK"
+}
+```</code></pre>
+
+  <h3 id="remark">remark</h3>
+  <p><code>@graphite/remark-graphite</code> renders each block to inline SVG while the Markdown is processed. Blocks that fail to parse are replaced with a visible error box, so a typo doesn't break the whole page.</p>
+<pre><code class="lang-ts">import { remark } from 'remark';
+import remarkHtml from 'remark-html';
+import remarkGraphite from '@graphite/remark-graphite';
+
+const html = String(
+  await remark()
+    .use(remarkGraphite, { theme: 'light' })
+    .use(remarkHtml, { sanitize: false })
+    .process(markdown),
+);</code></pre>
+  <p>Rendered diagrams are wrapped in <code>&lt;div class="graphite-diagram"&gt;</code> for styling.</p>
+
+  <h3 id="markdown-it">markdown-it</h3>
+  <p>markdown-it renders synchronously, so <code>@graphite/markdown-it-graphite</code> offers a mode for each situation:</p>
+  <table>
+    <thead><tr><th>Mode</th><th>Output</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td><code>placeholder</code> (default)</td><td>A placeholder that <code>renderMarkdown</code> replaces with inline SVG</td><td>Static site generators and build scripts</td></tr>
+      <tr><td><code>component</code></td><td>A <code>&lt;graphite-diagram&gt;</code> element that renders in the browser</td><td>Pages that already load the web component</td></tr>
+      <tr><td><code>image</code></td><td>An <code>&lt;img&gt;</code> pointing at your render server</td><td>READMEs, wikis and anywhere scripts aren't allowed</td></tr>
+    </tbody>
+  </table>
+<pre><code class="lang-ts">import MarkdownIt from 'markdown-it';
+import markdownItGraphite, { renderMarkdown } from '@graphite/markdown-it-graphite';
+
+// Inline SVG: render, then await the diagrams
+const md = new MarkdownIt().use(markdownItGraphite, { theme: 'dark' });
+const html = await renderMarkdown(md, markdown);
+
+// Stay synchronous
+new MarkdownIt().use(markdownItGraphite, { mode: 'component' });
+new MarkdownIt().use(markdownItGraphite, { mode: 'image', serverUrl: 'https://diagrams.example.com', format: 'png' });</code></pre>
+
+  <!-- ===== Web component ===== -->
+  <h2 id="web-component">Web component</h2>
+  <p><code>@graphite/web-component</code> defines <code>&lt;graphite-diagram&gt;</code>. It parses, lays out and renders in the browser, with no server involved.</p>
+<pre><code class="lang-html">&lt;script type="module"&gt;
+  import '@graphite/web-component';
+&lt;/script&gt;
+
+&lt;graphite-diagram theme="dark" src='
+  client "Client" -&gt; api "API" -&gt; db "Database"
+'&gt;&lt;/graphite-diagram&gt;</code></pre>
+  <table>
+    <thead><tr><th>Attribute or property</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>src</code></td><td>GraphiteDL source text</td></tr>
+      <tr><td><code>theme</code></td><td><code>light</code> (default) or <code>dark</code></td></tr>
+      <tr><td><code>activeElementId</code></td><td>Id of a node or edge to highlight</td></tr>
+    </tbody>
+  </table>
+  <p>The element re-renders when any of these change. Updates are morphed into the existing SVG rather than replacing it, so CSS transitions animate moved nodes and changed colours.</p>
+  <table>
+    <thead><tr><th>Event</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td><code>graphite-rendered</code></td><td>After every successful render</td></tr>
+      <tr><td><code>graphite-error</code></td><td>When the source can't be rendered; <code>event.detail.message</code> has the reason</td></tr>
+    </tbody>
+  </table>
+  <p>For diagrams with thousands of nodes, render to a <code>&lt;canvas&gt;</code> instead; see <a href="api.html#canvas">Canvas renderer</a>.</p>
+
+  <!-- ===== VS Code ===== -->
+  <h2 id="vs-code">VS Code</h2>
+  <p>The <code>graphite-vscode</code> extension in <code>packages/vscode-extension</code> turns VS Code into a GraphiteDL editor.</p>
+  <ul>
+    <li><strong>Highlighting</strong> for <code>.gr</code> files, with bracket matching and comment toggling.</li>
+    <li><strong>Diagnostics</strong> as you type, from the same parser the CLI uses.</li>
+    <li><strong>Completion</strong> for node ids, keywords, property names and property values.</li>
+    <li><strong>Hover cards</strong> showing an element's details, attributes or members, its connections, and the contents of groups.</li>
+    <li><strong>Go to definition</strong>, <strong>find references</strong> and an <strong>outline</strong>, including nested states and classes.</li>
+    <li><strong>Graphite: Show Preview</strong> opens a live preview beside the editor that follows your colour theme. Drag a node to pin it: the extension writes <code>[x: …, y: …]</code> into the source.</li>
+    <li><strong>Graphite: Export SVG</strong> and <strong>Graphite: Export draw.io</strong> save the current diagram.</li>
+  </ul>
+  <p>The language features come from <code>@graphite/language-server</code>, a standard LSP server you can wire into any editor that speaks the protocol.</p>
+
+  <!-- ===== GitHub Action ===== -->
+  <h2 id="github-action">GitHub Action</h2>
+  <p>The action defined in <code>action.yml</code> at the repository root builds the CLI, runs <code>graphite build</code>, writes a job summary, and annotates failing files in pull requests.</p>
+  <h3 id="action-check">Fail pull requests with stale diagrams</h3>
+<pre><code class="lang-yaml">name: Diagrams
+on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: berkormanli/GraphiteDL@main
+        with:
+          paths: docs
+          formats: svg
+          mode: check</code></pre>
+  <h3 id="action-commit">Re-render and commit on push</h3>
+<pre><code class="lang-yaml">name: Diagrams
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.gr']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: berkormanli/GraphiteDL@main
+        with:
+          paths: docs
+          formats: svg,png
+          mode: commit</code></pre>
+  <div class="callout">
+    <p>Pin the action to a commit SHA or a release tag in production workflows rather than <code>@main</code>.</p>
+  </div>
+  <h3 id="action-inputs">Inputs</h3>
+  <table>
+    <thead><tr><th>Input</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>paths</code></td><td><code>.</code></td><td>Files, directories or globs, separated by spaces or newlines</td></tr>
+      <tr><td><code>formats</code></td><td><code>svg</code></td><td>Comma-separated: <code>svg</code>, <code>png</code>, <code>pdf</code>, <code>drawio</code>, <code>json</code></td></tr>
+      <tr><td><code>out-dir</code></td><td>next to sources</td><td>Directory for outputs, mirroring the source tree</td></tr>
+      <tr><td><code>theme</code></td><td><code>light</code></td><td><code>light</code> or <code>dark</code></td></tr>
+      <tr><td><code>mode</code></td><td><code>render</code></td><td><code>render</code> writes outputs in the workspace; <code>check</code> fails when outputs are missing or out of date; <code>commit</code> renders and pushes changed outputs (needs <code>contents: write</code>)</td></tr>
+      <tr><td><code>commit-message</code></td><td><code>docs: re-render Graphite diagrams</code></td><td>Message used in <code>commit</code> mode</td></tr>
+      <tr><td><code>artifact-name</code></td><td></td><td>If set, upload the rendered files as a workflow artifact</td></tr>
+      <tr><td><code>node-version</code></td><td><code>20</code></td><td>Node.js version used to run GraphiteDL</td></tr>
+    </tbody>
+  </table>
+  <h3 id="action-outputs">Outputs</h3>
+  <table>
+    <thead><tr><th>Output</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>written</code></td><td>Newline-separated list of files that were written</td></tr>
+      <tr><td><code>outdated</code></td><td>Newline-separated list of outdated outputs (<code>check</code> mode)</td></tr>
+      <tr><td><code>changed</code></td><td><code>"true"</code> if anything was written or is out of date</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===== Render server ===== -->
+  <h2 id="render-server">Render server</h2>
+  <p><code>@graphite/server</code> is a small <a href="https://hono.dev">Hono</a> app that renders source over HTTP. Start it with <code>pnpm server</code>; it listens on port 3001, or on <code>PORT</code>.</p>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET /svg?code=…&amp;theme=dark</code></td><td>Render source passed in the query string</td></tr>
+      <tr><td><code>GET /png?code=…&amp;scale=2</code></td><td>PNG at a given scale. <code>/pdf</code>, <code>/drawio</code> and <code>/json</code> work the same way.</td></tr>
+      <tr><td><code>POST /&lt;format&gt;</code></td><td>The same, with a JSON body: <code>{ "code": "…", "theme": "dark", "scale": 2 }</code></td></tr>
+      <tr><td><code>GET /render/&lt;compressed&gt;?format=png</code></td><td>Source compressed with zlib and base64url-encoded into the path. Responses can be cached forever.</td></tr>
+      <tr><td><code>GET /health</code></td><td>Status and the list of supported formats</td></tr>
+    </tbody>
+  </table>
+  <p>Syntax errors return <code>400</code> with <code>{ "error": "Parsing error (line 3, column 5): …" }</code>. PDFs are streamed straight from PDFKit, other formats are sent in chunks, and requests are capped at 256 K characters of source and 40 million PNG pixels.</p>
+  <h3 id="compressed-urls">Compressed URLs</h3>
+  <p>Because the whole diagram is in the URL, an image link never goes stale and needs no database. Build one with <code>encodeSource</code>:</p>
+<pre><code class="lang-ts">import { encodeSource } from '@graphite/markdown-it-graphite';
+
+const url = `https://diagrams.example.com/render/${encodeSource(source)}?format=svg`;
+// ![Architecture](https://diagrams.example.com/render/eJxLT…)</code></pre>
+
+  <!-- ===== Cloud API ===== -->
+  <h2 id="cloud-api">Cloud API</h2>
+  <p><code>@graphite/cloud-api</code> saves, versions and shares diagrams behind short, permanent links. Start it with <code>pnpm cloud</code> on port 3002. Diagrams are kept in memory unless <code>GRAPHITE_CLOUD_DATA</code> points at a JSON file.</p>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>POST /diagrams</code></td><td>Create from <code>{ source, title? }</code>. Returns <code>{ id, url, version: 1, editToken }</code>.</td></tr>
+      <tr><td><code>GET /diagrams/:id</code></td><td>The latest version</td></tr>
+      <tr><td><code>PUT /diagrams/:id</code></td><td>Publish a new version from <code>{ source, message? }</code>. Needs <code>Authorization: Bearer &lt;editToken&gt;</code>.</td></tr>
+      <tr><td><code>GET /diagrams/:id/versions</code></td><td>Version history</td></tr>
+      <tr><td><code>GET /diagrams/:id/versions/:n</code></td><td>One specific version</td></tr>
+      <tr><td><code>GET /diagrams/:id/raw?version=n</code></td><td>Plain-text source</td></tr>
+    </tbody>
+  </table>
+  <p>The edit token is returned once, when the diagram is created. Anyone with the link can read; only the token holder can publish new versions.</p>
+<pre><code class="lang-bash">curl -X POST localhost:3002/diagrams \
+     -H 'content-type: application/json' \
+     -d '{ "title": "Login", "source": "a -&gt; b" }'</code></pre>
+
+  <!-- ===== Playground ===== -->
+  <h2 id="playground">Playground</h2>
+  <p>The playground is a browser editor with a live preview. Start it with <code>pnpm playground</code> and open <code>http://localhost:3000</code>.</p>
+  <ul>
+    <li>Switch between light and dark themes, and between the SVG and the faster Canvas renderer.</li>
+    <li>Step through sequence and state diagrams one element at a time with Previous, Next and Auto-play.</li>
+    <li>Export SVG, PNG, draw.io or the <code>.gr</code> source.</li>
+    <li>Share a link through the cloud API. Re-sharing a diagram you created publishes a new version, because the playground keeps your edit token in local storage.</li>
+    <li>Edit together in real time: shared diagrams sync between browsers through Yjs over WebRTC.</li>
+    <li>Ask AI to draft a diagram, or import one with From image.</li>
+  </ul>
+
+  <nav class="pager" aria-label="Pagination">
+    <a href="cli.html"><small>Previous</small>Command line</a>
+    <a class="next" href="ai-and-autodoc.html"><small>Next</small>AI and auto-doc</a>
+  </nav>
+</main>
+
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul></ul></nav>
+</div>
+
+<!-- include:footer -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>GraphiteDL is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="../docs/">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../docs/diagram-types.html">Diagram types</a>
+      <a href="../docs/api.html">API</a>
+      <a href="../examples.html">Examples</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<!-- /include -->
+<script src="../assets/site.js"></script>
+</body>
+</html>

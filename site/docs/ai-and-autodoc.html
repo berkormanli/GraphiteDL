@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI and auto-doc | GraphiteDL docs</title>
+  <meta name="description" content="Generate GraphiteDL diagrams from descriptions, images, and TypeScript, Python or Go source code.">
+<!-- include:head -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- /include -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- include:header -->
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11.2 20.2 13.6v4.8L16 20.8l-4.2-2.4v-4.8Z" fill="currentColor"/></svg>
+      <span>Graphite<span class="dl">DL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../docs/" data-section="docs">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../examples.html">Examples</a>
+      <a href="../docs/cli.html">CLI</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /include -->
+
+<div class="docs">
+<!-- include:docs-sidebar -->
+<aside class="docs-sidebar" aria-label="Documentation">
+  <details open>
+    <summary>Documentation menu</summary>
+    <div>
+      <h2>Start here</h2>
+      <ul>
+        <li><a href="../docs/">Introduction</a></li>
+        <li><a href="../docs/installation.html">Installation</a></li>
+      </ul>
+      <h2>The language</h2>
+      <ul>
+        <li><a href="../docs/syntax.html">Syntax basics</a></li>
+        <li><a href="../docs/diagram-types.html">Diagram types</a></li>
+        <li><a href="../docs/styling.html">Styling and reuse</a></li>
+      </ul>
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="../docs/cli.html">Command line</a></li>
+        <li><a href="../docs/integrations.html">Integrations</a></li>
+        <li><a href="../docs/ai-and-autodoc.html">AI and auto-doc</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../docs/api.html">JavaScript API</a></li>
+        <li><a href="../examples.html">Examples gallery</a></li>
+      </ul>
+    </div>
+  </details>
+</aside>
+<!-- /include -->
+
+<main id="main" class="docs-main">
+  <p class="crumb"><a href="./">Docs</a> / Tools</p>
+  <h1>AI and auto-doc</h1>
+  <p class="lede">Two ways to get a first draft without typing it: ask a language model, or extract the structure from your source code. Both produce ordinary <code>.gr</code> text that you can edit, review and commit.</p>
+
+  <h2 id="ai">Generate from a description</h2>
+  <p><code>@graphite/ai</code> sends your description to any OpenAI-compatible chat API with a system prompt that teaches the model GraphiteDL. The reply is cleaned of Markdown fences and chatter, then parsed. If it doesn't parse, the parser's errors are sent back and the model is asked to fix them, up to two times by default.</p>
+<pre><code class="lang-bash">export GRAPHITE_AI_API_KEY=sk-…
+graphite ai "user signup with email verification and a welcome email" -o signup.gr
+graphite render signup.gr</code></pre>
+  <p>Point it at another provider or a local model with <code>GRAPHITE_AI_BASE_URL</code> and <code>GRAPHITE_AI_MODEL</code>. The <a href="cli.html#ai-options">CLI reference</a> lists every option.</p>
+
+  <h2 id="from-image">Transcribe an image</h2>
+  <p>Photograph a whiteboard, or screenshot a diagram from an old wiki, and <code>from-image</code> turns it into editable source. It uses a vision-capable model, then validates and repairs the result the same way.</p>
+<pre><code class="lang-bash">graphite from-image whiteboard.jpg --hint "our checkout flow" -o checkout.gr</code></pre>
+  <p>The playground has the same feature under <strong>From image…</strong>, next to <strong>Ask AI</strong>.</p>
+
+  <h3 id="ai-library">From code</h3>
+<pre><code class="lang-ts">import { GraphiteAI } from '@graphite/ai';
+
+const ai = new GraphiteAI({
+  apiKey: process.env.GRAPHITE_AI_API_KEY!,
+  baseURL: 'https://api.openai.com/v1',   // any OpenAI-compatible endpoint
+  model: 'gpt-4o',
+  maxRepairAttempts: 2,
+});
+
+const result = await ai.generate('orders, customers and line items', { diagramType: 'erd' });
+// { source: 'erd { … }', valid: true, errors: [], repairs: 0 }
+
+const sketch = await ai.imageToDiagram(imageBytes, { hint: 'whiteboard sketch of the deploy pipeline' });</code></pre>
+  <p><code>valid</code> tells you whether the final source parses, <code>errors</code> lists what's still wrong if it doesn't, and <code>repairs</code> counts the round trips it took.</p>
+  <div class="callout">
+    <p>Generated diagrams are drafts. Read them before committing, the same way you'd review generated code.</p>
+  </div>
+
+  <h2 id="auto-doc">Auto-doc from source code</h2>
+  <p>Auto-doc reads your code and writes a diagram of it. Run it in CI next to <code>graphite build --check</code> and architecture diagrams stop going out of date.</p>
+  <table>
+    <thead><tr><th>Language</th><th>Command</th><th>Produces</th></tr></thead>
+    <tbody>
+      <tr><td>TypeScript</td><td><code>graphite-autodoc-ts</code></td><td>Class diagrams, and sequence diagrams traced from a method</td></tr>
+      <tr><td>Python</td><td><code>graphite-autodoc-py</code></td><td>Class diagrams (needs Python 3)</td></tr>
+      <tr><td>Go</td><td><code>graphite-autodoc-go</code></td><td>Class diagrams of structs and interfaces (needs Go)</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="typescript">TypeScript</h3>
+  <p>Given this file:</p>
+  <p class="code-label">shop.ts</p>
+<pre><code class="lang-ts">export interface Repository&lt;T&gt; {
+  findById(id: string): Promise&lt;T | undefined&gt;;
+  save(entity: T): Promise&lt;void&gt;;
+}
+
+export abstract class Entity {
+  protected readonly id: string = '';
+  getId(): string { return this.id; }
+}
+
+export class OrderRepository implements Repository&lt;Order&gt; {
+  private store = new Map&lt;string, Order&gt;();
+  async findById(id: string) { return this.store.get(id); }
+  async save(entity: Order) { this.store.set(entity.getId(), entity); }
+}
+
+export class CheckoutService {
+  constructor(private orders: OrderRepository, public payments: PaymentGateway) {}
+
+  async checkout(orderId: string): Promise&lt;boolean&gt; {
+    const order = await this.orders.findById(orderId);
+    if (!order) return false;
+    const ok = this.payments.charge(10);
+    await this.orders.save(order);
+    return ok;
+  }
+}</code></pre>
+  <p>…a class diagram comes out with interfaces, abstract classes, visibility, inferred return types, inheritance, implementations and associations:</p>
+<pre><code class="lang-bash">graphite-autodoc-ts shop.ts &gt; model.gr</code></pre>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/autodoc-class.gr">class {
+  interface Repository {
+    + findById(id: string): "Promise&lt;T | undefined&gt;"
+    + save(entity: T): "Promise&lt;void&gt;"
+  }
+  abstract class Entity {
+    # id: string
+    + getId(): string
+  }
+  class Order {
+    + items: string[]
+    - total: number
+    - secret: number
+    + addItem(sku: string, qty: number): void
+  }
+  class OrderRepository {
+    - store: "Map&lt;string, Order&gt;"
+    + findById(id: string): "Promise&lt;Order | undefined&gt;"
+    + save(entity: Order): "Promise&lt;void&gt;"
+  }
+  class PaymentGateway {
+    + charge(amount: number): boolean
+  }
+  class CheckoutService {
+    - orders: OrderRepository
+    + payments: PaymentGateway
+    + checkout(orderId: string): "Promise&lt;boolean&gt;"
+  }
+  Order --|&gt; Entity
+  OrderRepository --&gt; Order : "store"
+  OrderRepository ..|&gt; Repository
+  CheckoutService --&gt; OrderRepository : "orders"
+  CheckoutService --&gt; PaymentGateway : "payments"
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/autodoc-class.svg" alt="Class diagram generated from shop.ts." loading="lazy">
+      <img class="on-dark" src="../diagrams/autodoc-class-dark.svg" alt="Class diagram generated from shop.ts." loading="lazy">
+    </div>
+  </div>
+  <p>Add <code>--sequence Class.method</code> to trace calls from a method through the classes it uses, four levels deep by default:</p>
+<pre><code class="lang-bash">graphite-autodoc-ts shop.ts --sequence CheckoutService.checkout &gt; checkout.gr</code></pre>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/autodoc-sequence.gr">sequence {
+  caller "Caller"
+  CheckoutService "CheckoutService"
+  OrderRepository "OrderRepository"
+  PaymentGateway "PaymentGateway"
+  Entity "Entity"
+
+  caller -&gt; CheckoutService : "checkout()"
+  activate CheckoutService
+  CheckoutService -&gt; OrderRepository : "findById(…)"
+  activate OrderRepository
+  deactivate OrderRepository
+  OrderRepository --&gt; CheckoutService : "Promise&lt;Order | undefined&gt;"
+  CheckoutService -&gt; PaymentGateway : "charge(…)"
+  activate PaymentGateway
+  deactivate PaymentGateway
+  PaymentGateway --&gt; CheckoutService : "boolean"
+  CheckoutService -&gt; OrderRepository : "save(…)"
+  activate OrderRepository
+  OrderRepository -&gt; Entity : "getId()"
+  activate Entity
+  deactivate Entity
+  Entity --&gt; OrderRepository : "string"
+  deactivate OrderRepository
+  deactivate CheckoutService
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/autodoc-sequence.svg" alt="Sequence diagram traced from CheckoutService.checkout." loading="lazy">
+      <img class="on-dark" src="../diagrams/autodoc-sequence-dark.svg" alt="Sequence diagram traced from CheckoutService.checkout." loading="lazy">
+    </div>
+  </div>
+
+  <h3 id="python">Python</h3>
+<pre><code class="lang-bash">graphite-autodoc-py app/models.py app/services.py &gt; models.gr</code></pre>
+  <p>Classes, base classes, typed attributes and methods are read with Python's own <code>ast</code> module. <code>_protected</code> and <code>__private</code> members are included; dunder methods other than <code>__init__</code> are left out.</p>
+
+  <h3 id="go">Go</h3>
+<pre><code class="lang-bash">graphite-autodoc-go internal/store/*.go &gt; store.gr</code></pre>
+  <p>Structs and interfaces become classes. When a struct's method set satisfies an interface, a realization arrow (<code>..|&gt;</code>) is drawn for it, the way Go itself treats implementation.</p>
+
+  <h3 id="autodoc-library">From code</h3>
+<pre><code class="lang-ts">import { generateClassDiagram, generateSequenceDiagram } from '@graphite/autodoc-typescript';
+import { generateGraphiteFromPython } from '@graphite/autodoc-python';
+import { generateGraphiteFromGo } from '@graphite/autodoc-go';
+
+generateClassDiagram(['src/shop.ts'], { includePrivate: false, associations: true });
+generateSequenceDiagram(['src/shop.ts'], 'CheckoutService.checkout', { maxDepth: 3 });
+generateGraphiteFromPython(['app/models.py'], { includeDunder: true });
+generateGraphiteFromGo(['store.go'], { inferImplementations: true });</code></pre>
+
+  <nav class="pager" aria-label="Pagination">
+    <a href="integrations.html"><small>Previous</small>Integrations</a>
+    <a class="next" href="api.html"><small>Next</small>JavaScript API</a>
+  </nav>
+</main>
+
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul></ul></nav>
+</div>
+
+<!-- include:footer -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>GraphiteDL is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="../docs/">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../docs/diagram-types.html">Diagram types</a>
+      <a href="../docs/api.html">API</a>
+      <a href="../examples.html">Examples</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<!-- /include -->
+<script src="../assets/site.js"></script>
+</body>
+</html>

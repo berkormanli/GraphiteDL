@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="367" height="618" viewBox="-20 -20 367 618" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A state diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+      <g transform="translate(84, 12)" id="node-Working" data-id="Working" class="container" role="group" aria-label="Group: Working">
+        <rect class="container-rect" width="160" height="200" rx="12" ry="12" style="fill: none; stroke: #bbbbbb; stroke-width: 1.5px;" />
+        <text class="node-label" x="12" y="22" style="text-anchor: start; font-weight: bold;">Working</text>
+      </g>
+      
+
+    <g transform="translate(104, 52)" id="node-Fetch" data-id="Fetch" class="draggable " role="group" aria-label="Node: Fetch">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="60" y="30">Fetch</text>
+    </g>
+    
+
+    <g transform="translate(104, 132)" id="node-Process" data-id="Process" class="draggable " role="group" aria-label="Node: Process">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="60" y="30">Process</text>
+    </g>
+    
+
+        <g transform="translate(285, 436)" id="node-__start__" role="group" aria-label="Start State">
+          <circle cx="10" cy="10" r="10" style="fill: #bbbbbb;" />
+        </g>
+        
+
+    <g transform="translate(134, 506)" id="node-Idle" data-id="Idle" class="draggable " role="group" aria-label="Node: Idle">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="60" y="30">Idle</text>
+    </g>
+    
+
+    <g transform="translate(104, 326)" id="node-Failed" data-id="Failed" class="draggable " role="group" aria-label="Node: Failed">
+      
+      <rect class="node-rect" width="120" height="60" rx="20" ry="20" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="60" y="30">Failed</text>
+    </g>
+    
+
+        <g transform="translate(34, 326)" id="node-__end__" role="group" aria-label="End State">
+          <circle cx="10" cy="10" r="10" style="fill: none; stroke: #bbbbbb; stroke-width: 2;" />
+          <circle cx="10" cy="10" r="5" style="fill: #bbbbbb;" />
+        </g>
+        
+        
+        
+    <g role="group" aria-label="Connection from __start__ to Idle" class="">
+ <path class="edge-path" id="edge-__start__-Idle-0" d="M 295 456 L 295 476 L 224 476 L 224 506" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Idle to Working: start" class="">
+ <path class="edge-path" id="edge-Idle-Working-1" d="M 194 506 L 194 466 L 274 466 L 274 222 L 204 222 L 204 212" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="296" y="360">start</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Working to Failed: error" class="">
+ <path class="edge-path" id="edge-Working-Failed-2" d="M 164 212 L 164 326" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="143" y="273">error</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Failed to Idle: retry" class="">
+ <path class="edge-path" id="edge-Failed-Idle-3" d="M 164 386 L 164 506" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="143" y="450">retry</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Working to __end__: done" class="">
+ <path class="edge-path" id="edge-Working-__end__-4" d="M 124 212 L 124 222 L 44 222 L 44 326" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="27" y="273">done</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from Fetch to Process" class="">
+ <path class="edge-path" id="edge-Fetch-Process-5" d="M 164 112 L 164 132" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+        
+      </g>
+    </svg>

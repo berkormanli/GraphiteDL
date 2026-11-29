@@ -1,0 +1,13 @@
+c4 {
+  person customer "Customer" [description: "Uses the web shop"]
+  boundary shop "Web Shop" {
+    container spa "Storefront" [technology: "React"]
+    container api "Orders API" [technology: "Go"]
+    container db "Orders DB" [technology: "PostgreSQL"]
+  }
+  system pay "Payments" [technology: "Stripe"]
+  customer -> spa : "HTTPS"
+  spa -> api : "JSON"
+  api -> db : "SQL"
+  api -> pay : "charge"
+}

@@ -1,0 +1,11 @@
+sequence {
+  client "Client"
+  api "API"
+  auth "Auth"
+  client -> api : "POST /login"
+  activate api
+  api -> auth : "verify(user, pass)"
+  auth --> api : "JWT"
+  api --> client : "200 OK"
+  deactivate api
+}

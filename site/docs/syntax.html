@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syntax basics | GraphiteDL docs</title>
+  <meta name="description" content="The building blocks of the GraphiteDL language: diagram keywords, nodes, labels, shapes, properties, edges, groups and comments.">
+<!-- include:head -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- /include -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- include:header -->
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11.2 20.2 13.6v4.8L16 20.8l-4.2-2.4v-4.8Z" fill="currentColor"/></svg>
+      <span>Graphite<span class="dl">DL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../docs/" data-section="docs">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../examples.html">Examples</a>
+      <a href="../docs/cli.html">CLI</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /include -->
+
+<div class="docs">
+<!-- include:docs-sidebar -->
+<aside class="docs-sidebar" aria-label="Documentation">
+  <details open>
+    <summary>Documentation menu</summary>
+    <div>
+      <h2>Start here</h2>
+      <ul>
+        <li><a href="../docs/">Introduction</a></li>
+        <li><a href="../docs/installation.html">Installation</a></li>
+      </ul>
+      <h2>The language</h2>
+      <ul>
+        <li><a href="../docs/syntax.html">Syntax basics</a></li>
+        <li><a href="../docs/diagram-types.html">Diagram types</a></li>
+        <li><a href="../docs/styling.html">Styling and reuse</a></li>
+      </ul>
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="../docs/cli.html">Command line</a></li>
+        <li><a href="../docs/integrations.html">Integrations</a></li>
+        <li><a href="../docs/ai-and-autodoc.html">AI and auto-doc</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../docs/api.html">JavaScript API</a></li>
+        <li><a href="../examples.html">Examples gallery</a></li>
+      </ul>
+    </div>
+  </details>
+</aside>
+<!-- /include -->
+
+<main id="main" class="docs-main">
+  <p class="crumb"><a href="./">Docs</a> / The language</p>
+  <h1>Syntax basics</h1>
+  <p class="lede">A GraphiteDL file is a diagram keyword followed by a block of statements. Most statements are one line: declare a node, connect two nodes, or set a property. This page covers the pieces every diagram type shares.</p>
+
+  <h2 id="diagram-blocks">Diagram blocks</h2>
+  <p>The keyword before the opening brace picks the diagram type:</p>
+<pre><code class="lang-graphite">flowchart { ... }
+sequence { ... }
+erd { ... }
+class { ... }
+state { ... }
+c4 { ... }
+gantt { ... }
+mindmap { ... }
+net { ... }</code></pre>
+  <p>The keyword and braces are optional for flowcharts. A file that starts straight away with nodes and edges is a flowchart:</p>
+<pre><code class="lang-graphite">a "Request" -> b "Response"
+b -> c "Log"</code></pre>
+
+  <h2 id="comments">Comments</h2>
+  <p>Line comments start with <code>//</code>. Block comments use <code>/* … */</code> and can span lines.</p>
+<pre><code class="lang-graphite">/* Checkout flow,
+   owned by the payments team */
+flowchart {
+  cart -> pay   // card or wallet
+}</code></pre>
+
+  <h2 id="nodes">Nodes and labels</h2>
+  <p>A node is an identifier, optionally followed by a quoted label. The identifier is what you use in edges; the label is what's drawn. Without a label, the identifier is shown.</p>
+<pre><code class="lang-graphite">flowchart {
+  api "Orders API"
+  db "Postgres"
+  worker                 // drawn as "worker"
+}</code></pre>
+  <p>Identifiers are letters, digits, underscores and dots, starting with a letter or underscore. Labels are double-quoted strings and may contain any text, including LaTeX between dollar signs (see <a href="#latex">Maths</a>).</p>
+  <p>You can also write the <code>node</code> keyword in front of a declaration. It's optional in flowcharts and is the usual style in network diagrams:</p>
+<pre><code class="lang-graphite">node api "Orders API" [fill: "#e0f0ff"]</code></pre>
+  <p>Nodes don't have to be declared before they're used. The first time an identifier appears in an edge, the node is created; you can give it a label right there.</p>
+
+  <h2 id="shapes">Shapes</h2>
+  <p>Put a shape marker after the label, or set the <code>shape</code> property. Markers are a shorthand for the most common shapes.</p>
+  <table>
+    <thead><tr><th>Shape</th><th>Marker</th><th>Property</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Rectangle</td><td><code>[]</code></td><td><code>shape: rect</code></td><td>A process step (the default)</td></tr>
+      <tr><td>Rounded</td><td><code>()</code></td><td><code>shape: rounded</code></td><td>A softer step or a service</td></tr>
+      <tr><td>Diamond</td><td><code>{}</code></td><td><code>shape: diamond</code></td><td>A decision</td></tr>
+      <tr><td>Stadium</td><td><code>[[]]</code></td><td><code>shape: stadium</code></td><td>Start and end points</td></tr>
+      <tr><td>Cylinder</td><td><code>[( )]</code></td><td><code>shape: cylinder</code></td><td>A database or store</td></tr>
+      <tr><td>Circle</td><td><code>(())</code></td><td><code>shape: circle</code></td><td>Events and connectors</td></tr>
+      <tr><td>Parallelogram</td><td></td><td><code>shape: parallelogram</code></td><td>Input and output</td></tr>
+      <tr><td>Hexagon</td><td></td><td><code>shape: hexagon</code></td><td>Preparation</td></tr>
+    </tbody>
+  </table>
+<pre><code class="lang-graphite">flowchart {
+  start "Start" [[]]
+  valid "Valid?" {}
+  db "Orders" [( )]
+  input "Read CSV" [shape: parallelogram]
+}</code></pre>
+  <div class="callout">
+    <p>Shape markers belong to a node declaration on its own line. Inside an edge, or together with other properties, use the <code>shape</code> property instead: <code>db "Orders" [shape: cylinder, fill: "#eef"]</code>.</p>
+  </div>
+
+  <h2 id="properties">Properties</h2>
+  <p>Properties go in square brackets as comma-separated <code>key: value</code> pairs. Values can be bare words, numbers, quoted strings or <a href="styling.html#variables">variables</a>.</p>
+<pre><code class="lang-graphite">flowchart {
+  api "API" [fill: "#e0f0ff", stroke: "#336699", strokeWidth: 2]
+}</code></pre>
+  <table>
+    <thead><tr><th>Property</th><th>Example</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td><code>fill</code></td><td><code>fill: "#e0f0ff"</code></td><td>Background colour</td></tr>
+      <tr><td><code>stroke</code></td><td><code>stroke: "#336699"</code></td><td>Border or line colour</td></tr>
+      <tr><td><code>strokeWidth</code></td><td><code>strokeWidth: 3</code></td><td>Border or line width</td></tr>
+      <tr><td><code>shape</code></td><td><code>shape: hexagon</code></td><td>Node shape (see <a href="#shapes">Shapes</a>)</td></tr>
+      <tr><td><code>icon</code></td><td><code>icon: "net.server"</code></td><td>Icon inside the node (see <a href="styling.html#icons">Icons</a>)</td></tr>
+      <tr><td><code>mixin</code></td><td><code>mixin: box</code></td><td>Apply a named set of properties</td></tr>
+      <tr><td><code>x</code>, <code>y</code></td><td><code>x: 120, y: 40</code></td><td>Pin the node at a position after layout</td></tr>
+      <tr><td><code>layout.*</code></td><td><code>layout.direction: RIGHT</code></td><td>Any ELK option, applied to this node's children</td></tr>
+    </tbody>
+  </table>
+  <p>Diagram-specific properties, such as <code>technology</code> in C4 or <code>dependsOn</code> in Gantt charts, are listed with each type in <a href="diagram-types.html">Diagram types</a>.</p>
+
+  <h2 id="edges">Edges</h2>
+  <p>Connect two nodes with an arrow. Add a label after a colon, quoted or not.</p>
+<pre><code class="lang-graphite">flowchart {
+  a -> b
+  b -> c : "quoted label"
+  c -> d : unquoted label
+}</code></pre>
+  <table>
+    <thead><tr><th>Arrow</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>-&gt;</code></td><td>Solid arrow</td></tr>
+      <tr><td><code>--&gt;</code></td><td>Dashed arrow, for replies and weaker dependencies</td></tr>
+      <tr><td><code>&lt;--</code></td><td>Dashed arrow, read as a reply; in sequence diagrams the left side is still the sender</td></tr>
+      <tr><td><code>&lt;-&gt;</code></td><td>Arrowheads on both ends</td></tr>
+      <tr><td><code>--o</code></td><td>Open circle at the end, for events and async messages</td></tr>
+    </tbody>
+  </table>
+  <p>Class diagrams, ERDs and state diagrams add their own relationship arrows, documented in <a href="diagram-types.html">Diagram types</a>.</p>
+
+  <h3 id="edge-properties">Edge properties</h3>
+  <p>Edges take properties too. <code>style</code> switches between solid, dashed and dotted lines, and <code>label</code> is an alternative to the colon form.</p>
+<pre><code class="lang-graphite">flowchart {
+  a -> b [stroke: "#c0392b", label: "retry"]
+  b -> c [style: dashed]
+  c -> d [style: dotted]
+}</code></pre>
+
+  <h3 id="chains">Chains and inline declarations</h3>
+  <p>Edges can be chained, and a node can be declared with its label the first time it appears. A label after the colon belongs to the last edge in the chain.</p>
+<pre><code class="lang-graphite">flowchart {
+  start "Start" -> middle "Middle" -> finish "End" : "last edge"
+}</code></pre>
+
+  <h2 id="groups">Groups</h2>
+  <p>Give a node a block and it becomes a container. Edges can cross group borders freely, and groups nest.</p>
+<pre><code class="lang-graphite">flowchart {
+  backend "Backend" {
+    api "API" -> db "Database"
+  }
+  client "Client" -> api
+}</code></pre>
+  <p>The same idea appears in other types: <code>boundary</code> in C4 and network diagrams, composite <code>state</code> blocks, and nested branches in mind maps.</p>
+
+  <h2 id="layout">Layout direction and hints</h2>
+  <p>Graph diagrams flow top to bottom by default. Change it for a whole render with the CLI's <code>-d</code> flag or the API's <code>direction</code> option:</p>
+<pre><code class="lang-bash">graphite render pipeline.gr -d RIGHT</code></pre>
+  <p>To change the layout of one group, set an ELK option with the <code>layout.</code> prefix on that group. Any <a href="https://eclipse.dev/elk/reference/options.html">ELK layout option</a> works; <code>layout.direction</code> becomes <code>elk.direction</code>.</p>
+<pre><code class="lang-graphite">flowchart {
+  backend "Backend" [layout.direction: RIGHT] {
+    api "API" -> queue "Queue" -> worker "Worker"
+  }
+  client "Client" -> api
+}</code></pre>
+
+  <h3 id="pinning">Pinning nodes</h3>
+  <p>Nodes with <code>x</code> and <code>y</code> properties are moved to those coordinates after layout, together with their contents, and the edges touching them are redrawn as straight lines. You rarely type these by hand: dragging a node in the VS Code preview writes them for you.</p>
+<pre><code class="lang-graphite">flowchart {
+  api "API"
+  db "Postgres" [shape: cylinder, x: 240, y: 120]
+  api -> db
+}</code></pre>
+
+  <h2 id="latex">Maths</h2>
+  <p>A label wrapped in dollar signs is typeset as LaTeX in SVG output. This works for node labels and edge labels.</p>
+<pre><code class="lang-graphite">node a "$\sqrt{a^2 + b^2}$"
+node b "$\sum_{i=1}^n x_i$"
+a -> b : "$\Delta x$"</code></pre>
+
+  <h2 id="errors">Errors</h2>
+  <p>Every tool reports syntax errors with a 1-based line and column. The CLI prints them as <code>file:line:column</code>, the language server underlines them in your editor, and the library returns them as data:</p>
+<pre><code class="lang-ts">const { diagram, errors } = parseGraphite(source);
+// errors: [{ kind: 'parsing', message: '…', line: 3, column: 9, … }]</code></pre>
+  <p>Run <code>graphite check</code> over a folder to validate every file without rendering anything.</p>
+
+  <nav class="pager" aria-label="Pagination">
+    <a href="installation.html"><small>Previous</small>Installation</a>
+    <a class="next" href="diagram-types.html"><small>Next</small>Diagram types</a>
+  </nav>
+</main>
+
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul></ul></nav>
+</div>
+
+<!-- include:footer -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>GraphiteDL is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="../docs/">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../docs/diagram-types.html">Diagram types</a>
+      <a href="../docs/api.html">API</a>
+      <a href="../examples.html">Examples</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<!-- /include -->
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styling and reuse | GraphiteDL docs</title>
+  <meta name="description" content="Themes, variables, mixins, style blocks, imports and icons in GraphiteDL.">
+<!-- include:head -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- /include -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- include:header -->
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11.2 20.2 13.6v4.8L16 20.8l-4.2-2.4v-4.8Z" fill="currentColor"/></svg>
+      <span>Graphite<span class="dl">DL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../docs/" data-section="docs">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../examples.html">Examples</a>
+      <a href="../docs/cli.html">CLI</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /include -->
+
+<div class="docs">
+<!-- include:docs-sidebar -->
+<aside class="docs-sidebar" aria-label="Documentation">
+  <details open>
+    <summary>Documentation menu</summary>
+    <div>
+      <h2>Start here</h2>
+      <ul>
+        <li><a href="../docs/">Introduction</a></li>
+        <li><a href="../docs/installation.html">Installation</a></li>
+      </ul>
+      <h2>The language</h2>
+      <ul>
+        <li><a href="../docs/syntax.html">Syntax basics</a></li>
+        <li><a href="../docs/diagram-types.html">Diagram types</a></li>
+        <li><a href="../docs/styling.html">Styling and reuse</a></li>
+      </ul>
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="../docs/cli.html">Command line</a></li>
+        <li><a href="../docs/integrations.html">Integrations</a></li>
+        <li><a href="../docs/ai-and-autodoc.html">AI and auto-doc</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../docs/api.html">JavaScript API</a></li>
+        <li><a href="../examples.html">Examples gallery</a></li>
+      </ul>
+    </div>
+  </details>
+</aside>
+<!-- /include -->
+
+<main id="main" class="docs-main">
+  <p class="crumb"><a href="./">Docs</a> / The language</p>
+  <h1>Styling and reuse</h1>
+  <p class="lede">Diagrams look consistent by default. When you need brand colours or a shared look across many files, use variables, mixins and style blocks, and keep them in one file you import everywhere.</p>
+
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/cloud.gr">flowchart {
+  set aws_orange = "#FF9900"
+  set paper = "#FFFAF0"
+
+  mixin aws_node {
+    stroke: aws_orange,
+    fill: paper
+  }
+
+  api "API" [mixin: aws_node, icon: "aws.ec2"]
+  fn "Resize" [mixin: aws_node, icon: "aws.lambda"]
+  bucket "Images" [mixin: aws_node, icon: "aws.s3"]
+  db "Metadata" [mixin: aws_node, icon: "aws.rds"]
+
+  api -&gt; fn : "invoke"
+  fn -&gt; bucket : "upload"
+  fn -&gt; db : "record"
+  style db { strokeWidth: 3 }
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/cloud.svg" alt="Rendered cloud diagram: API invokes a Resize function, which uploads to an Images bucket and records to a Metadata database. Nodes have orange borders and AWS icons." loading="lazy">
+      <img class="on-dark" src="../diagrams/cloud-dark.svg" alt="Rendered cloud diagram: API invokes a Resize function, which uploads to an Images bucket and records to a Metadata database. Nodes have orange borders and AWS icons." loading="lazy">
+    </div>
+  </div>
+
+  <h2 id="themes">Themes</h2>
+  <p>Every renderer has a <code>light</code> and a <code>dark</code> theme. The theme sets the background, default node fill and stroke, text and edge colours. Colours you set yourself are kept in both themes.</p>
+<pre><code class="lang-bash">graphite render diagram.gr -t dark
+graphite build docs --format svg --theme dark</code></pre>
+  <p>In code, pass <code>{ theme: 'dark' }</code> to any renderer. The web component and the Markdown plugins take a <code>theme</code> option too, and the VS Code preview follows your editor's theme.</p>
+
+  <h2 id="variables">Variables</h2>
+  <p><code>set</code> gives a value a name. Use the name anywhere a property value is expected.</p>
+<pre><code class="lang-graphite">flowchart {
+  set brand = "#336699"
+  set surface = "#f0f5ff"
+  api "API" [stroke: brand, fill: surface]
+}</code></pre>
+
+  <h2 id="mixins">Mixins</h2>
+  <p>A mixin is a named group of properties. Apply it with the <code>mixin</code> property. Properties written on the node itself override the mixin's.</p>
+<pre><code class="lang-graphite">flowchart {
+  set brand = "#336699"
+  mixin box {
+    stroke: brand,
+    fill: "#f0f5ff"
+  }
+  api "API" [mixin: box]
+  db "Database" [mixin: box, fill: "#fff7e0"]   // keeps the stroke, changes the fill
+}</code></pre>
+
+  <h2 id="style-blocks">Style blocks</h2>
+  <p>A <code>style</code> block sets properties on a node from anywhere in the file, which keeps the structure of a diagram separate from how it looks. Several blocks for the same node are merged.</p>
+<pre><code class="lang-graphite">flowchart {
+  api "API" -> db "Database"
+  style db {
+    fill: "#ffe0e0",
+    strokeWidth: 2
+  }
+}</code></pre>
+  <h3 id="precedence">Which value wins</h3>
+  <p>From weakest to strongest:</p>
+  <ol>
+    <li>the theme's defaults,</li>
+    <li><code>style</code> blocks,</li>
+    <li>a mixin applied to the node,</li>
+    <li>properties written on the node itself.</li>
+  </ol>
+  <p>So a style block is a good place for a default that individual nodes can still override.</p>
+
+  <h2 id="imports">Imports</h2>
+  <p><code>@import</code> pulls another file's statements into the current one. Paths are resolved relative to the importing file. Put shared variables and mixins in one file and every diagram in a repository looks the same.</p>
+  <p class="code-label">styles.gr</p>
+<pre><code class="lang-graphite">set brand = "#336699"
+set surface = "#f0f5ff"
+
+mixin box {
+  stroke: brand,
+  fill: surface
+}</code></pre>
+  <p class="code-label">architecture.gr</p>
+<pre><code class="lang-graphite">@import "styles.gr"
+
+node core "Core" [mixin: box]
+node api "API" [mixin: box]
+api -> core : "calls"</code></pre>
+  <div class="callout">
+    <p>Imports are resolved by the CLI, the language server and the VS Code extension, which know where a file lives. When you use the library, load files with <code>loadDiagram(path)</code> from <code>@graphite/cli</code>, which parses a file and follows its imports. <code>parseGraphite</code> works on a string and has no file to resolve paths against.</p>
+  </div>
+
+  <h2 id="icons">Icons</h2>
+  <p>Set <code>icon</code> on a node to draw an icon above its label. Icons are drawn in the node's stroke colour, so they follow your mixins and the theme.</p>
+  <table>
+    <thead><tr><th>Icon</th><th>Draws</th></tr></thead>
+    <tbody>
+      <tr><td><code>cloud</code></td><td>A cloud, for the internet or an external network</td></tr>
+      <tr><td><code>net.server</code></td><td>A server</td></tr>
+      <tr><td><code>net.db</code></td><td>A database</td></tr>
+      <tr><td><code>net.router</code></td><td>A router</td></tr>
+      <tr><td><code>net.switch</code></td><td>A switch or load balancer</td></tr>
+      <tr><td><code>net.firewall</code></td><td>A firewall</td></tr>
+      <tr><td><code>aws.ec2</code>, <code>aws.lambda</code>, <code>aws.s3</code>, <code>aws.rds</code></td><td>AWS compute, functions, object storage and databases</td></tr>
+      <tr><td><code>azure.vm</code></td><td>An Azure virtual machine</td></tr>
+      <tr><td><code>gcp.compute</code></td><td>A Google Cloud compute instance</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="accessibility">Accessible output</h2>
+  <p>SVG output is marked up as an image with a title and a description of the diagram type. Each node is a labelled group and each edge is described as a connection, for example "Connection from api to db: SQL", so screen readers can walk the diagram instead of announcing an empty picture.</p>
+
+  <nav class="pager" aria-label="Pagination">
+    <a href="diagram-types.html"><small>Previous</small>Diagram types</a>
+    <a class="next" href="cli.html"><small>Next</small>Command line</a>
+  </nav>
+</main>
+
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul></ul></nav>
+</div>
+
+<!-- include:footer -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>GraphiteDL is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="../docs/">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../docs/diagram-types.html">Diagram types</a>
+      <a href="../docs/api.html">API</a>
+      <a href="../examples.html">Examples</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<!-- /include -->
+<script src="../assets/site.js"></script>
+</body>
+</html>

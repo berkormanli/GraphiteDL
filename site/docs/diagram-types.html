@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagram types | GraphiteDL docs</title>
+  <meta name="description" content="Syntax and examples for all nine GraphiteDL diagram types: flowchart, sequence, ERD, class, state, C4, Gantt, mind map and network.">
+<!-- include:head -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- /include -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- include:header -->
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11.2 20.2 13.6v4.8L16 20.8l-4.2-2.4v-4.8Z" fill="currentColor"/></svg>
+      <span>Graphite<span class="dl">DL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../docs/" data-section="docs">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../examples.html">Examples</a>
+      <a href="../docs/cli.html">CLI</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /include -->
+
+<div class="docs">
+<!-- include:docs-sidebar -->
+<aside class="docs-sidebar" aria-label="Documentation">
+  <details open>
+    <summary>Documentation menu</summary>
+    <div>
+      <h2>Start here</h2>
+      <ul>
+        <li><a href="../docs/">Introduction</a></li>
+        <li><a href="../docs/installation.html">Installation</a></li>
+      </ul>
+      <h2>The language</h2>
+      <ul>
+        <li><a href="../docs/syntax.html">Syntax basics</a></li>
+        <li><a href="../docs/diagram-types.html">Diagram types</a></li>
+        <li><a href="../docs/styling.html">Styling and reuse</a></li>
+      </ul>
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="../docs/cli.html">Command line</a></li>
+        <li><a href="../docs/integrations.html">Integrations</a></li>
+        <li><a href="../docs/ai-and-autodoc.html">AI and auto-doc</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../docs/api.html">JavaScript API</a></li>
+        <li><a href="../examples.html">Examples gallery</a></li>
+      </ul>
+    </div>
+  </details>
+</aside>
+<!-- /include -->
+
+<main id="main" class="docs-main">
+  <p class="crumb"><a href="./">Docs</a> / The language</p>
+  <h1>Diagram types</h1>
+  <p class="lede">Nine diagram types share one syntax. Each section below shows what's specific to a type, with the source followed by GraphiteDL's own rendering of it.</p>
+
+  <!-- ===== Flowchart ===== -->
+  <h2 id="flowchart">Flowchart</h2>
+  <p>Nodes and edges laid out as a directed graph. Everything in <a href="syntax.html">Syntax basics</a> applies: shapes, properties, edge styles, groups and layout hints. <code>flowchart</code> is also the default when a file has no diagram keyword.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/flowchart.gr">flowchart {
+  start "Request" [shape: stadium]
+  check "Valid token?" {}
+  db "Postgres" [( )]
+  start -&gt; check
+  check -&gt; handle "Handle request" : "yes"
+  check -&gt; reject "401 Unauthorized" : "no"
+  handle -&gt; db : "SQL"
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/flowchart.svg" alt="Rendered flowchart with a decision diamond and a cylinder database." loading="lazy">
+      <img class="on-dark" src="../diagrams/flowchart-dark.svg" alt="Rendered flowchart with a decision diamond and a cylinder database." loading="lazy">
+    </div>
+  </div>
+
+  <!-- ===== Sequence ===== -->
+  <h2 id="sequence">Sequence diagram</h2>
+  <p>Participants are drawn as lifelines, in the order they first appear. Declare them at the top, optionally with a label and fill, to control that order.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/sequence.gr">sequence {
+  client "Client"
+  api "API"
+  auth "Auth"
+  client -&gt; api : "POST /login"
+  activate api
+  api -&gt; auth : "verify(user, pass)"
+  auth --&gt; api : "JWT"
+  api --&gt; client : "200 OK"
+  deactivate api
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/sequence.svg" alt="Rendered sequence diagram of a login between Client, API and Auth." loading="lazy">
+      <img class="on-dark" src="../diagrams/sequence-dark.svg" alt="Rendered sequence diagram of a login between Client, API and Auth." loading="lazy">
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Statement</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>a -&gt; b : "call"</code></td><td>A synchronous message from <code>a</code> to <code>b</code></td></tr>
+      <tr><td><code>b --&gt; a : "result"</code></td><td>A dashed reply. <code>&lt;--</code> also draws a reply; the left side is always the sender.</td></tr>
+      <tr><td><code>a --o b : "event"</code></td><td>An asynchronous message with an open circle</td></tr>
+      <tr><td><code>a -&gt; a : "retry"</code></td><td>A self-call</td></tr>
+      <tr><td><code>activate a</code> / <code>deactivate a</code></td><td>Start and end an activation bar on <code>a</code>'s lifeline</td></tr>
+      <tr><td><code>note a "Text"</code></td><td>A note beside <code>a</code>'s lifeline</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===== ERD ===== -->
+  <h2 id="erd">Entity-relationship diagram</h2>
+  <p>Each entity is a block of <code>name: type</code> attributes. Prefix primary keys with <code>pk</code>. Quote types that contain spaces or punctuation, such as <code>tags: "varchar(32)[]"</code>.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/erd.gr">erd {
+  users {
+    pk id: integer
+    email: string
+  }
+  posts {
+    pk id: integer
+    author_id: integer
+    title: string
+  }
+  tags {
+    pk id: integer
+    name: string
+  }
+  users ||--o{ posts : "writes"
+  posts }o--o{ tags : "tagged"
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/erd.svg" alt="Rendered ERD with users, posts and tags tables and crow's-foot relationships." loading="lazy">
+      <img class="on-dark" src="../diagrams/erd-dark.svg" alt="Rendered ERD with users, posts and tags tables and crow's-foot relationships." loading="lazy">
+    </div>
+  </div>
+  <p>Relationships use crow's-foot notation. The symbol on each side describes how many rows on that side take part.</p>
+  <table>
+    <thead><tr><th>Relationship</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>a ||--o{ b</code></td><td>One <code>a</code> has zero or more <code>b</code></td></tr>
+      <tr><td><code>a o{--|| b</code></td><td>Many <code>a</code> belong to one <code>b</code></td></tr>
+      <tr><td><code>a ||--|| b</code></td><td>Exactly one to exactly one</td></tr>
+      <tr><td><code>a }o--o{ b</code></td><td>Many to many</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===== Class ===== -->
+  <h2 id="class">Class diagram</h2>
+  <p>Classes list fields and methods, each with a visibility marker. Prefix a class with <code>interface</code> or <code>abstract</code> to draw a stereotype; the <code>class</code> keyword in front of a name is optional.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/class.gr">class {
+  interface Repository {
+    + find(id: string): Entity
+  }
+  abstract class Entity {
+    # id: string
+  }
+  class User {
+    - email: string
+    + login(password): boolean
+  }
+  User --|&gt; Entity
+  UserRepository ..|&gt; Repository
+  UserRepository --&gt; User : "loads"
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/class.svg" alt="Rendered class diagram with an interface, an abstract class, inheritance and realization." loading="lazy">
+      <img class="on-dark" src="../diagrams/class-dark.svg" alt="Rendered class diagram with an interface, an abstract class, inheritance and realization." loading="lazy">
+    </div>
+  </div>
+  <h3 id="class-members">Members</h3>
+  <table>
+    <thead><tr><th>Marker</th><th>Visibility</th></tr></thead>
+    <tbody>
+      <tr><td><code>+</code></td><td>Public</td></tr>
+      <tr><td><code>-</code></td><td>Private</td></tr>
+      <tr><td><code>#</code></td><td>Protected</td></tr>
+      <tr><td><code>~</code></td><td>Package or internal</td></tr>
+    </tbody>
+  </table>
+  <p>Methods take parameter lists with optional types. Quote a return type or a parameter list when it contains generics, unions or other punctuation:</p>
+<pre><code class="lang-graphite">class {
+  class Store {
+    + load(key: string) : "Promise&lt;User | undefined&gt;"
+    + parse("raw: Record&lt;string, unknown&gt;") : Config
+  }
+}</code></pre>
+  <h3 id="class-relationships">Relationships</h3>
+  <table>
+    <thead><tr><th>Arrow</th><th>Relationship</th></tr></thead>
+    <tbody>
+      <tr><td><code>A --|&gt; B</code></td><td>Inheritance: A extends B</td></tr>
+      <tr><td><code>A ..|&gt; B</code></td><td>Realization: A implements B</td></tr>
+      <tr><td><code>A *-- B</code></td><td>Composition: A owns B</td></tr>
+      <tr><td><code>A o-- B</code></td><td>Aggregation: A has B</td></tr>
+      <tr><td><code>A --&gt; B</code></td><td>Association</td></tr>
+      <tr><td><code>A ..&gt; B</code></td><td>Dependency</td></tr>
+      <tr><td><code>A ||--o{ B</code></td><td>Crow's-foot cardinality, as in ERDs</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===== State ===== -->
+  <h2 id="state">State diagram</h2>
+  <p>States are created by the transitions that mention them. <code>[*]</code> is the start state when it's on the left of an arrow and the end state when it's on the right. A transition label is the event that triggers it.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/state.gr">state {
+  [*] -&gt; Idle
+  Idle -&gt; Working : start
+  state Working {
+    Fetch -&gt; Process
+  }
+  Working -&gt; Failed : error
+  Failed -&gt; Idle : retry
+  Working -&gt; [*] : done
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/state.svg" alt="Rendered state machine with a composite Working state." loading="lazy">
+      <img class="on-dark" src="../diagrams/state-dark.svg" alt="Rendered state machine with a composite Working state." loading="lazy">
+    </div>
+  </div>
+  <p>A <code>state Name { … }</code> block is a composite state with its own states and transitions, including its own <code>[*]</code>.</p>
+
+  <!-- ===== C4 ===== -->
+  <h2 id="c4">C4 model</h2>
+  <p>Elements of the <a href="https://c4model.com">C4 model</a> are declared with a keyword, an id and a label. <code>description</code> and <code>technology</code> are printed inside the box. Group containers with <code>boundary</code>.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/c4.gr">c4 {
+  person customer "Customer" [description: "Uses the web shop"]
+  boundary shop "Web Shop" {
+    container spa "Storefront" [technology: "React"]
+    container api "Orders API" [technology: "Go"]
+    container db "Orders DB" [technology: "PostgreSQL"]
+  }
+  system pay "Payments" [technology: "Stripe"]
+  customer -&gt; spa : "HTTPS"
+  spa -&gt; api : "JSON"
+  api -&gt; db : "SQL"
+  api -&gt; pay : "charge"
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/c4.svg" alt="Rendered C4 container diagram with a boundary around three containers." loading="lazy">
+      <img class="on-dark" src="../diagrams/c4-dark.svg" alt="Rendered C4 container diagram with a boundary around three containers." loading="lazy">
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Keyword</th><th>Element</th></tr></thead>
+    <tbody>
+      <tr><td><code>person</code></td><td>A user or role</td></tr>
+      <tr><td><code>system</code></td><td>A software system, yours or external</td></tr>
+      <tr><td><code>container</code></td><td>An application or data store inside a system</td></tr>
+      <tr><td><code>component</code></td><td>A component inside a container</td></tr>
+      <tr><td><code>boundary id "Label" { … }</code></td><td>A dashed box grouping the elements inside it</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===== Gantt ===== -->
+  <h2 id="gantt">Gantt chart</h2>
+  <p>Tasks have a start, a duration and optional dependencies. Leave out <code>start</code> and a task begins when all of its dependencies finish. Dependencies are drawn as arrows.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/gantt.gr">gantt {
+  task design "Design" [start: 0, duration: 5]
+  task build "Build" [duration: 2w, dependsOn: design]
+  task docs "Docs" [start: 8, duration: 6]
+  task qa "QA" [duration: 4, dependsOn: build]
+  milestone beta "Beta" : build
+  milestone launch "Launch" : 24
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/gantt.svg" alt="Rendered Gantt chart with four tasks, dependency arrows and two milestones." loading="lazy">
+      <img class="on-dark" src="../diagrams/gantt-dark.svg" alt="Rendered Gantt chart with four tasks, dependency arrows and two milestones." loading="lazy">
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Property</th><th>Value</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>start</code></td><td>A day offset or an ISO date</td><td><code>start: 0</code>, <code>start: "2024-01-15"</code></td></tr>
+      <tr><td><code>duration</code></td><td>Days, or a number with <code>h</code>, <code>d</code>, <code>w</code> or <code>m</code> (months)</td><td><code>duration: 5</code>, <code>duration: 2w</code></td></tr>
+      <tr><td><code>dependsOn</code></td><td>One or more task ids</td><td><code>dependsOn: backend, frontend</code></td></tr>
+    </tbody>
+  </table>
+  <p>A milestone is placed with <code>: at</code>, where <code>at</code> is a day offset, an ISO date, or a task id (meaning the end of that task):</p>
+<pre><code class="lang-graphite">gantt {
+  task build "Build" [start: 0, duration: 10]
+  milestone review "Design review" : 5
+  milestone launch "Launch" : "2024-03-01"
+  milestone freeze "Code freeze" : build
+}</code></pre>
+
+  <!-- ===== Mind map ===== -->
+  <h2 id="mindmap">Mind map</h2>
+  <p>A mind map has one root. Children are nested in braces to any depth, and each level is laid out in its own column, with curved links back to its parent.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/mindmap.gr">mindmap {
+  Root "Launch plan" {
+    Product "Product" {
+      Pricing "Pricing"
+      Onboarding "Onboarding"
+    }
+    Marketing "Marketing" {
+      Blog "Blog post"
+      Social "Social"
+    }
+    Support "Support" {
+      Docs "Docs"
+      FAQ "FAQ"
+    }
+  }
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/mindmap.svg" alt="Rendered mind map with a Launch plan root and three branches." loading="lazy">
+      <img class="on-dark" src="../diagrams/mindmap-dark.svg" alt="Rendered mind map with a Launch plan root and three branches." loading="lazy">
+    </div>
+  </div>
+
+  <!-- ===== Network ===== -->
+  <h2 id="net">Network diagram</h2>
+  <p>Network diagrams use <code>node</code> declarations with icons, and <code>boundary</code> blocks for zones such as a DMZ or a data tier.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/net.gr">net {
+  node internet "Internet" [icon: "cloud"]
+  node fw "Firewall" [icon: "net.firewall"]
+  boundary dmz "App tier" {
+    node web1 "Web 1" [icon: "net.server"]
+    node web2 "Web 2" [icon: "net.server"]
+  }
+  node db "Database" [icon: "net.db"]
+  internet -&gt; fw
+  fw -&gt; web1
+  fw -&gt; web2
+  web1 -&gt; db
+  web2 -&gt; db
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/net.svg" alt="Rendered network diagram with an internet cloud, a firewall, two web servers in a zone and a database." loading="lazy">
+      <img class="on-dark" src="../diagrams/net-dark.svg" alt="Rendered network diagram with an internet cloud, a firewall, two web servers in a zone and a database." loading="lazy">
+    </div>
+  </div>
+  <p>The available icons are listed in <a href="styling.html#icons">Styling and reuse</a>. Icons also work in flowcharts, which is how cloud architecture diagrams are drawn.</p>
+
+  <nav class="pager" aria-label="Pagination">
+    <a href="syntax.html"><small>Previous</small>Syntax basics</a>
+    <a class="next" href="styling.html"><small>Next</small>Styling and reuse</a>
+  </nav>
+</main>
+
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul></ul></nav>
+</div>
+
+<!-- include:footer -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>GraphiteDL is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="../docs/">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../docs/diagram-types.html">Diagram types</a>
+      <a href="../docs/api.html">API</a>
+      <a href="../examples.html">Examples</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<!-- /include -->
+<script src="../assets/site.js"></script>
+</body>
+</html>

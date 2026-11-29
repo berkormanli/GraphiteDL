@@ -1,0 +1,10 @@
+state {
+  [*] -> Idle
+  Idle -> Working : start
+  state Working {
+    Fetch -> Process
+  }
+  Working -> Failed : error
+  Failed -> Idle : retry
+  Working -> [*] : done
+}

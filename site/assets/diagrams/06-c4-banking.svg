@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="719" height="1469" viewBox="-20 -20 719 1469" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A c4 diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#ffffff" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#666666" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#666666" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#666666" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#666666" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #333333; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #666666; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #eeeeee; stroke: #333333; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #fff5ad; stroke: #e6db74; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #333333; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #cccccc; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+      <g transform="translate(87, 12)" id="node-customer" role="group" aria-label="person: Customer">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #08427b; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Customer</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[person]</text>
+        
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">User of the banking portal</text>
+      </g>
+      
+
+      <g transform="translate(67, 251)" id="node-web" role="group" aria-label="Boundary: Web Tier">
+        <rect width="220" height="354" style="fill: none; stroke: #ccc; stroke-width: 2px; stroke-dasharray: 10,5;" />
+        <text x="10" y="20" style="font-family: sans-serif; font-size: 12px; font-weight: bold; fill: #666;">Web Tier</text>
+      </g>
+      
+
+      <g transform="translate(87, 291)" id="node-spa" role="group" aria-label="container: Single Page App">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Single Page App</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[React 18]</text>
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">Customer interface</text>
+      </g>
+      
+
+      <g transform="translate(87, 465)" id="node-nginx" role="group" aria-label="container: Nginx">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Nginx</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[Reverse Proxy]</text>
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">SSL termination</text>
+      </g>
+      
+
+      <g transform="translate(12, 729)" id="node-api" role="group" aria-label="Boundary: API Tier">
+        <rect width="630" height="384" style="fill: none; stroke: #ccc; stroke-width: 2px; stroke-dasharray: 10,5;" />
+        <text x="10" y="20" style="font-family: sans-serif; font-size: 12px; font-weight: bold; fill: #666;">API Tier</text>
+      </g>
+      
+
+      <g transform="translate(87, 769)" id="node-gateway" role="group" aria-label="container: API Gateway">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">API Gateway</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[Kong]</text>
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">Routing &amp; Rate limiting</text>
+      </g>
+      
+
+      <g transform="translate(442, 953)" id="node-userSvc" role="group" aria-label="container: User Service">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">User Service</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[Java/Spring]</text>
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">User management</text>
+      </g>
+      
+
+      <g transform="translate(242, 953)" id="node-accountSvc" role="group" aria-label="container: Account Service">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Account Service</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[Go]</text>
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">Account operations</text>
+      </g>
+      
+
+      <g transform="translate(42, 953)" id="node-transSvc" role="group" aria-label="container: Transaction Service">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Transaction Service</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[Python/FastAPI]</text>
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">Transfers &amp; payments</text>
+      </g>
+      
+
+      <g transform="translate(47, 1237)" id="node-data" role="group" aria-label="Boundary: Data Tier">
+        <rect width="620" height="180" style="fill: none; stroke: #ccc; stroke-width: 2px; stroke-dasharray: 10,5;" />
+        <text x="10" y="20" style="font-family: sans-serif; font-size: 12px; font-weight: bold; fill: #666;">Data Tier</text>
+      </g>
+      
+
+      <g transform="translate(267, 1277)" id="node-postgres" role="group" aria-label="container: PostgreSQL">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">PostgreSQL</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[PostgreSQL 15]</text>
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">Primary database</text>
+      </g>
+      
+
+      <g transform="translate(467, 1277)" id="node-redis" role="group" aria-label="container: Redis">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Redis</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[Redis 7]</text>
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">Session cache</text>
+      </g>
+      
+
+      <g transform="translate(67, 1277)" id="node-kafka" role="group" aria-label="container: Kafka">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Kafka</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[Apache Kafka]</text>
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">Event streaming</text>
+      </g>
+      
+        
+        
+    <g role="group" aria-label="Connection from customer to spa: HTTPS" class="">
+ <path class="edge-path" id="edge-customer-spa-0" d="M 177 132 L 177 291" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="156" y="193">HTTPS</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from spa to nginx: Proxy" class="">
+ <path class="edge-path" id="edge-spa-nginx-1" d="M 177 411 L 177 465" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="156" y="442">Proxy</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from nginx to gateway: Route" class="">
+ <path class="edge-path" id="edge-nginx-gateway-2" d="M 177 585 L 177 769" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="156" y="671">Route</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from gateway to userSvc: /users" class="">
+ <path class="edge-path" id="edge-gateway-userSvc-3" d="M 222 889 L 222 899 L 532 899 L 532 953" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="507.5" y="930">/users</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from gateway to accountSvc: /accounts" class="">
+ <path class="edge-path" id="edge-gateway-accountSvc-4" d="M 177 889 L 177 909 L 332 909 L 332 953" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="296" y="930">/accounts</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from gateway to transSvc: /transactions" class="">
+ <path class="edge-path" id="edge-gateway-transSvc-5" d="M 132 889 L 132 953" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="81" y="930">/transactions</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from userSvc to postgres: Users" class="">
+ <path class="edge-path" id="edge-userSvc-postgres-6" d="M 502 1073 L 502 1128 L 456 1128 L 456 1202 L 402 1202 L 402 1277" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="435" y="1179">Users</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from userSvc to redis: Sessions" class="">
+ <path class="edge-path" id="edge-userSvc-redis-7" d="M 562 1073 L 562 1128 L 557 1128 L 557 1277" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="525" y="1179">Sessions</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from accountSvc to postgres: Accounts" class="">
+ <path class="edge-path" id="edge-accountSvc-postgres-8" d="M 362 1073 L 362 1128 L 395 1128 L 395 1192 L 357 1192 L 357 1277" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="363" y="1179">Accounts</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from accountSvc to kafka: Events" class="">
+ <path class="edge-path" id="edge-accountSvc-kafka-9" d="M 302 1073 L 302 1128 L 195 1128 L 195 1192 L 187 1192 L 187 1277" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="170.5" y="1179">Events</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from transSvc to kafka: Events" class="">
+ <path class="edge-path" id="edge-transSvc-kafka-10" d="M 102 1073 L 102 1128 L 127 1128 L 127 1277" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="102.5" y="1179">Events</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from transSvc to postgres: Transactions" class="">
+ <path class="edge-path" id="edge-transSvc-postgres-11" d="M 162 1073 L 162 1083 L 312 1083 L 312 1277" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="265" y="1179">Transactions</text>
+    </g>
+    
+        
+      </g>
+    </svg>

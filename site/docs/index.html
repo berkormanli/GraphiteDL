@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction | GraphiteDL docs</title>
+  <meta name="description" content="What GraphiteDL is, how a diagram goes from text to SVG, and where to go next in the documentation.">
+<!-- include:head -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- /include -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- include:header -->
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11.2 20.2 13.6v4.8L16 20.8l-4.2-2.4v-4.8Z" fill="currentColor"/></svg>
+      <span>Graphite<span class="dl">DL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../docs/" data-section="docs">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../examples.html">Examples</a>
+      <a href="../docs/cli.html">CLI</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /include -->
+
+<div class="docs">
+<!-- include:docs-sidebar -->
+<aside class="docs-sidebar" aria-label="Documentation">
+  <details open>
+    <summary>Documentation menu</summary>
+    <div>
+      <h2>Start here</h2>
+      <ul>
+        <li><a href="../docs/">Introduction</a></li>
+        <li><a href="../docs/installation.html">Installation</a></li>
+      </ul>
+      <h2>The language</h2>
+      <ul>
+        <li><a href="../docs/syntax.html">Syntax basics</a></li>
+        <li><a href="../docs/diagram-types.html">Diagram types</a></li>
+        <li><a href="../docs/styling.html">Styling and reuse</a></li>
+      </ul>
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="../docs/cli.html">Command line</a></li>
+        <li><a href="../docs/integrations.html">Integrations</a></li>
+        <li><a href="../docs/ai-and-autodoc.html">AI and auto-doc</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../docs/api.html">JavaScript API</a></li>
+        <li><a href="../examples.html">Examples gallery</a></li>
+      </ul>
+    </div>
+  </details>
+</aside>
+<!-- /include -->
+
+<main id="main" class="docs-main">
+  <p class="crumb"><a href="./">Docs</a></p>
+  <h1>Introduction</h1>
+  <p class="lede">GraphiteDL is a text-to-diagram language and a TypeScript toolchain around it. You describe a diagram in a <code>.gr</code> file; GraphiteDL lays it out and renders it to SVG, PNG, PDF, draw.io, Canvas, JSON or the terminal.</p>
+
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/flowchart.gr">flowchart {
+  start "Request" [shape: stadium]
+  check "Valid token?" {}
+  db "Postgres" [( )]
+  start -&gt; check
+  check -&gt; handle "Handle request" : "yes"
+  check -&gt; reject "401 Unauthorized" : "no"
+  handle -&gt; db : "SQL"
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/flowchart.svg" alt="The rendered flowchart: Request, a 'Valid token?' decision, Handle request and Postgres on yes, 401 Unauthorized on no.">
+      <img class="on-dark" src="../diagrams/flowchart-dark.svg" alt="The rendered flowchart: Request, a 'Valid token?' decision, Handle request and Postgres on yes, 401 Unauthorized on no.">
+    </div>
+  </div>
+
+  <h2 id="why">Why text?</h2>
+  <p>Diagrams drawn in a canvas tool drift. Someone renames a service, the picture in the wiki still shows the old name, and nobody notices because a binary file doesn't show up in code review. A GraphiteDL diagram is a few lines of text, so it:</p>
+  <ul>
+    <li>lives in the same repository as the code it describes, and changes in the same pull request;</li>
+    <li>shows a readable diff when someone adds a node or relabels an edge;</li>
+    <li>is rebuilt automatically, and CI can fail when a committed image no longer matches its source;</li>
+    <li>can be generated from code, from a description, or from a photo of a whiteboard.</li>
+  </ul>
+
+  <h2 id="what-you-can-draw">What you can draw</h2>
+  <p>One language covers nine diagram types. The first keyword in the file picks the type; without one, the file is a flowchart.</p>
+  <table>
+    <thead><tr><th>Keyword</th><th>Diagram</th><th>Typical use</th></tr></thead>
+    <tbody>
+      <tr><td><code>flowchart</code></td><td>Flowchart</td><td>Processes, decisions, request handling, architecture sketches</td></tr>
+      <tr><td><code>sequence</code></td><td>Sequence diagram</td><td>API calls, auth flows, message passing between services</td></tr>
+      <tr><td><code>erd</code></td><td>Entity-relationship</td><td>Database schemas with crow's-foot cardinalities</td></tr>
+      <tr><td><code>class</code></td><td>UML class diagram</td><td>Domain models, interfaces, inheritance and composition</td></tr>
+      <tr><td><code>state</code></td><td>State machine</td><td>Order lifecycles, UI states, composite states</td></tr>
+      <tr><td><code>c4</code></td><td>C4 model</td><td>People, systems, containers and components with boundaries</td></tr>
+      <tr><td><code>gantt</code></td><td>Gantt chart</td><td>Project plans with durations, dependencies and milestones</td></tr>
+      <tr><td><code>mindmap</code></td><td>Mind map</td><td>Brainstorms, feature breakdowns, outlines</td></tr>
+      <tr><td><code>net</code></td><td>Network diagram</td><td>Infrastructure with zones and device icons</td></tr>
+    </tbody>
+  </table>
+  <p>Each type is documented with an example in <a href="diagram-types.html">Diagram types</a>.</p>
+
+  <h2 id="how-it-works">How a diagram is rendered</h2>
+  <p>Every tool in GraphiteDL runs the same three steps, and each step is its own package you can use directly.</p>
+  <ol>
+    <li><strong>Parse.</strong> <code>@graphite/core</code> turns source text into a typed diagram. Errors carry a line and column, which is what the CLI, the language server and the playground show you.</li>
+    <li><strong>Lay out.</strong> <code>@graphite/layout</code> computes positions and edge routes. Graph-shaped diagrams use ELK.js, or a Rust/WebAssembly engine for very large flat graphs; sequence, Gantt and mind map diagrams have dedicated layouts.</li>
+    <li><strong>Render.</strong> A renderer turns the diagram and its layout into output: SVG, PNG, PDF, draw.io, Canvas, terminal text or JSON.</li>
+  </ol>
+  <figure class="figure" style="margin-bottom:24px">
+    <div class="fig-img">
+      <img class="on-light" src="../diagrams/pipeline.svg" alt="diagram.gr is parsed and validated, laid out by ELK.js or Rust/WASM, then sent to renderers: SVG, PNG, PDF, draw.io, Canvas and Terminal." loading="lazy">
+      <img class="on-dark" src="../diagrams/pipeline-dark.svg" alt="diagram.gr is parsed and validated, laid out by ELK.js or Rust/WASM, then sent to renderers: SVG, PNG, PDF, draw.io, Canvas and Terminal." loading="lazy">
+    </div>
+    <figcaption>The rendering pipeline, drawn by GraphiteDL.</figcaption>
+  </figure>
+
+  <h2 id="ways-to-use-it">Ways to use it</h2>
+  <table>
+    <thead><tr><th>If you want to…</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>Render files from a shell or a script</td><td><a href="cli.html">The <code>graphite</code> CLI</a></td></tr>
+      <tr><td>Keep committed images in sync in pull requests</td><td><a href="integrations.html#github-action">The GitHub Action</a></td></tr>
+      <tr><td>Put diagrams in Markdown docs</td><td><a href="integrations.html#markdown">remark or markdown-it plugins</a></td></tr>
+      <tr><td>Show a diagram on a web page</td><td><a href="integrations.html#web-component">The <code>&lt;graphite-diagram&gt;</code> element</a></td></tr>
+      <tr><td>Edit with completion, hover and a live preview</td><td><a href="integrations.html#vs-code">The VS Code extension</a></td></tr>
+      <tr><td>Embed diagrams as image URLs</td><td><a href="integrations.html#render-server">The render server</a></td></tr>
+      <tr><td>Sketch in a browser and share a link</td><td><a href="integrations.html#playground">The playground</a> and <a href="integrations.html#cloud-api">cloud API</a></td></tr>
+      <tr><td>Draft diagrams from text, images or code</td><td><a href="ai-and-autodoc.html">AI and auto-doc</a></td></tr>
+      <tr><td>Build your own tooling</td><td><a href="api.html">The JavaScript API</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="next-steps">Next steps</h2>
+  <p>Start with <a href="installation.html">Installation</a> to build the toolchain and render your first file, then read <a href="syntax.html">Syntax basics</a>. If you learn best from examples, the <a href="../examples.html">gallery</a> shows a full diagram of every type next to its source.</p>
+
+  <nav class="pager" aria-label="Pagination">
+    <a class="next" href="installation.html"><small>Next</small>Installation</a>
+  </nav>
+</main>
+
+<nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul></ul></nav>
+</div>
+
+<!-- include:footer -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>GraphiteDL is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="../docs/">Docs</a>
+      <a href="../docs/syntax.html">Syntax</a>
+      <a href="../docs/diagram-types.html">Diagram types</a>
+      <a href="../docs/api.html">API</a>
+      <a href="../examples.html">Examples</a>
+      <a href="https://github.com/berkormanli/GraphiteDL">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<!-- /include -->
+<script src="../assets/site.js"></script>
+</body>
+</html>

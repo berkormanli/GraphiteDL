@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="364" height="1070" viewBox="-20 -20 364 1070" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A c4 diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+      <g transform="translate(62, 12)" id="node-customer" role="group" aria-label="person: Customer">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #08427b; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Customer</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[person]</text>
+        
+        <text class="node-label" x="90" y="90" style="fill: white; font-size: 9px; opacity: 0.8; text-anchor: middle;">Uses the web shop</text>
+      </g>
+      
+
+      <g transform="translate(12, 251)" id="node-shop" role="group" aria-label="Boundary: Web Shop">
+        <rect width="250" height="528" style="fill: none; stroke: #ccc; stroke-width: 2px; stroke-dasharray: 10,5;" />
+        <text x="10" y="20" style="font-family: sans-serif; font-size: 12px; font-weight: bold; fill: #666;">Web Shop</text>
+      </g>
+      
+
+      <g transform="translate(62, 291)" id="node-spa" role="group" aria-label="container: Storefront">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Storefront</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[React]</text>
+        
+      </g>
+      
+
+      <g transform="translate(62, 465)" id="node-api" role="group" aria-label="container: Orders API">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Orders API</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[Go]</text>
+        
+      </g>
+      
+
+      <g transform="translate(32, 639)" id="node-db" role="group" aria-label="container: Orders DB">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #438dd5; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Orders DB</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[container]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[PostgreSQL]</text>
+        
+      </g>
+      
+
+      <g transform="translate(132, 898)" id="node-pay" role="group" aria-label="system: Payments">
+        <rect width="180" height="120" rx="10" ry="10" style="fill: #1168bd; stroke: #0b4884; stroke-width: 2px;" />
+        <text class="node-label" x="90" y="30" style="fill: white; font-weight: bold; text-anchor: middle;">Payments</text>
+        <text class="node-label" x="90" y="50" style="fill: white; font-size: 10px; font-style: italic; text-anchor: middle;">[system]</text>
+        <text class="node-label" x="90" y="70" style="fill: white; font-size: 10px; text-anchor: middle;">[Stripe]</text>
+        
+      </g>
+      
+        
+        
+    <g role="group" aria-label="Connection from customer to spa: HTTPS" class="">
+ <path class="edge-path" id="edge-customer-spa-0" d="M 152 132 L 152 291" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="131" y="193">HTTPS</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from spa to api: JSON" class="">
+ <path class="edge-path" id="edge-spa-api-1" d="M 152 411 L 152 465" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="135" y="442">JSON</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from api to db: SQL" class="">
+ <path class="edge-path" id="edge-api-db-2" d="M 122 585 L 122 639" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="108.5" y="616">SQL</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from api to pay: charge" class="">
+ <path class="edge-path" id="edge-api-pay-3" d="M 182 585 L 182 595 L 222 595 L 222 898" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="197.5" y="845">charge</text>
+    </g>
+    
+        
+      </g>
+    </svg>
