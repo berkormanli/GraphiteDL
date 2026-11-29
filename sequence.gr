@@ -1,0 +1,26 @@
+sequence {
+  user "End User"
+  api "Gateway API"
+  auth "Auth Service"
+  db "Database"
+
+  user -> api : "POST /login"
+  activate api
+  
+  api -> auth : "validate(user, pass)"
+  activate auth
+  
+  auth -> db : "findUser(username)"
+  activate db
+  
+  note db "Looking up user..."
+  
+  db <-- auth : "UserRecord"
+  deactivate db
+  
+  auth <-- api : "JWT Token"
+  deactivate auth
+  
+  api <-- user : "200 OK"
+  deactivate api
+}

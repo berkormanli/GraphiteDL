@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphite Playground</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+    .editor-pane {
+      flex: 1;
+      border-right: 1px solid #ddd;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-pane {
+      flex: 1;
+      background: #f5f5f5;
+      overflow: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      padding: 10px 20px;
+      background: #333;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toolbar {
+      padding: 5px 20px;
+      background: #eee;
+      border-bottom: 1px solid #ddd;
+    }
+    #editor {
+      flex: 1;
+      overflow: auto;
+    }
+    graphite-diagram {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="editor-pane">
+      <div class="header">
+        <strong>Graphite Playground</strong>
+        <span>v0.1.0</span>
+      </div>
+      <div class="toolbar">
+        <select id="theme-select">
+          <option value="light">Light Theme</option>
+          <option value="dark">Dark Theme</option>
+        </select>
+        <select id="renderer-select">
+          <option value="svg">SVG Renderer</option>
+          <option value="canvas">Canvas Renderer (Fast)</option>
+        </select>
+        <button id="debug-prev">Previous</button>
+        <button id="debug-next">Next</button>
+        <button id="debug-auto">Auto-play</button>
+        <select id="export-select" title="Download the current diagram">
+          <option value="">Export…</option>
+          <option value="svg">SVG</option>
+          <option value="png">PNG</option>
+          <option value="drawio">draw.io / Lucidchart</option>
+          <option value="gr">Graphite source (.gr)</option>
+        </select>
+        <button id="share-btn" style="margin-left: auto;">Share</button>
+        <button id="ai-settings-btn">AI Settings</button>
+      </div>
+      
+      <div id="ai-container" style="padding: 10px 20px; background: #f0f0f0; border-bottom: 1px solid #ddd; display: flex; gap: 10px; align-items: center;">
+        <input type="text" id="ai-prompt" placeholder="Describe your diagram (e.g. 'microservices architecture with 3 nodes')..." style="flex: 1; padding: 8px;" />
+        <button id="ai-generate-btn" style="padding: 8px 15px; background: #007acc; color: white; border: none; border-radius: 4px; cursor: pointer;">Ask AI</button>
+        <button id="ai-image-btn" title="Turn a photo, sketch or screenshot of a diagram into Graphite source" style="padding: 8px 15px;">From image…</button>
+        <input type="file" id="ai-image-input" accept="image/png,image/jpeg,image/webp,image/gif" style="display: none;" />
+      </div>
+
+      <div id="ai-settings-modal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border: 1px solid #ccc; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; width: 400px; border-radius: 8px;">
+        <h3>AI Configuration</h3>
+        <div style="margin-bottom: 10px;">
+          <label style="display: block; font-size: 12px;">API Key</label>
+          <input type="password" id="ai-key" style="width: 100%; padding: 5px;" placeholder="sk-..." />
+        </div>
+        <div style="margin-bottom: 10px;">
+          <label style="display: block; font-size: 12px;">Base URL</label>
+          <input type="text" id="ai-base" style="width: 100%; padding: 5px;" value="https://api.openai.com/v1" />
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; font-size: 12px;">Model</label>
+          <input type="text" id="ai-model" style="width: 100%; padding: 5px;" value="gpt-4o" />
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button id="ai-settings-cancel">Cancel</button>
+          <button id="ai-settings-save" style="background: #007acc; color: white; border: none; padding: 5px 15px; border-radius: 4px;">Save</button>
+        </div>
+      </div>
+      <div id="share-container" style="display: none; padding: 5px 20px; background: #e0f0ff; border-bottom: 1px solid #ddd; font-size: 12px;">
+        Link: <input type="text" id="share-link" readonly style="width: 300px; padding: 2px;" />
+        <button id="copy-btn">Copy</button>
+        <span id="share-version" style="margin-left: 8px; color: #555;"></span>
+      </div>
+      <div id="editor"></div>
+      <div id="error-bar" role="status" aria-live="polite" style="display: none; padding: 6px 20px; background: #fdecea; color: #8a1c1c; font-family: ui-monospace, monospace; font-size: 12px; border-top: 1px solid #f5c2c0;"></div>
+    </div>
+    <div class="preview-pane" id="preview-container">
+      <graphite-diagram id="diagram" theme="light"></graphite-diagram>
+      <canvas id="canvas-renderer" style="display: none; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-radius: 8px;"></canvas>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

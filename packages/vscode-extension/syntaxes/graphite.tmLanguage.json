@@ -1,0 +1,154 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Graphite",
+  "scopeName": "source.graphite",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#diagram-types"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#properties"
+    },
+    {
+      "include": "#arrows"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#visibility"
+    },
+    {
+      "include": "#start-end"
+    },
+    {
+      "include": "#identifiers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.graphite",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.graphite",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.graphite",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.graphite",
+              "match": "\\\\."
+            },
+            {
+              "name": "markup.math.graphite",
+              "match": "\\$[^$\"]*\\$"
+            }
+          ]
+        }
+      ]
+    },
+    "diagram-types": {
+      "patterns": [
+        {
+          "name": "storage.type.diagram.graphite",
+          "match": "\\b(flowchart|sequence|erd|class|state|c4|gantt|mindmap|net)(?=\\s*\\{)"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.graphite",
+          "match": "(@import)\\b"
+        },
+        {
+          "name": "keyword.other.graphite",
+          "match": "\\b(node|class|interface|abstract|state|style|set|mixin|activate|deactivate|note|pk|person|system|container|component|boundary|task|milestone)\\b"
+        }
+      ]
+    },
+    "properties": {
+      "patterns": [
+        {
+          "match": "\\b([a-zA-Z_][\\w.]*)\\s*(:)(?=\\s*[^\\s])",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.property.graphite"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.graphite"
+            }
+          }
+        }
+      ]
+    },
+    "arrows": {
+      "patterns": [
+        {
+          "name": "keyword.operator.relationship.graphite",
+          "match": "(\\|\\|--o\\{|o\\{--\\|\\||\\|\\|--\\|\\||o\\{--o\\{|\\}o--o\\{|--\\|>|\\.\\.\\|>|\\.\\.>|\\*--|o--)"
+        },
+        {
+          "name": "keyword.operator.arrow.graphite",
+          "match": "(<->|-->|<--|--o|->)"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.graphite",
+          "match": "-?\\b\\d+(\\.\\d+)?[a-z]*\\b"
+        },
+        {
+          "name": "constant.other.color.graphite",
+          "match": "#[0-9a-fA-F]{3,8}\\b"
+        }
+      ]
+    },
+    "visibility": {
+      "patterns": [
+        {
+          "name": "storage.modifier.visibility.graphite",
+          "match": "^\\s*[+\\-#~](?=\\s*[a-zA-Z_])"
+        }
+      ]
+    },
+    "start-end": {
+      "patterns": [
+        {
+          "name": "constant.language.start-end.graphite",
+          "match": "\\[\\*\\]"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "entity.name.graphite",
+          "match": "\\b[a-zA-Z_][\\w.]*\\b"
+        }
+      ]
+    }
+  }
+}

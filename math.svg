@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="298" viewBox="-20 -20 202 298" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A flowchart diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#ffffff" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#666666" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#666666" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#666666" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#666666" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #333333; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #666666; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #eeeeee; stroke: #333333; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #fff5ad; stroke: #e6db74; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #333333; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #cccccc; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+    <g transform="translate(12, 12)" id="node-a" data-id="a" class="draggable " role="group" aria-label="Node: $\sqrt{a^2 + b^2}$">
+      
+      <rect class="node-rect" width="138" height="60" rx="8" ry="8" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      
+          <g transform="translate(69, 30) scale(0.8)" class="node-label">
+            <g transform="translate(-20, -10)"><svg style="vertical-align: -0.33ex;" xmlns="http://www.w3.org/2000/svg" width="9.216ex" height="2.851ex" role="img" focusable="false" viewBox="0 -1114.2 4073.6 1260" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-1-TEX-SO-221A" d="M263 249Q264 249 315 130T417 -108T470 -228L725 302Q981 837 982 839Q989 850 1001 850Q1008 850 1013 844T1020 832V826L741 243Q645 43 540 -176Q479 -303 469 -324T453 -348Q449 -350 436 -350L424 -349L315 -96Q206 156 205 156L171 130Q138 104 137 104L111 130L263 249Z"></path><path id="MJX-1-TEX-I-1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z"></path><path id="MJX-1-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path id="MJX-1-TEX-N-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path id="MJX-1-TEX-I-1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msqrt"><g transform="translate(1020,0)"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D44E" xlink:href="#MJX-1-TEX-I-1D44E"></use></g><g data-mml-node="mn" transform="translate(562,289) scale(0.707)"><use data-c="32" xlink:href="#MJX-1-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(1187.8,0)"><use data-c="2B" xlink:href="#MJX-1-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(2188,0)"><g data-mml-node="mi"><use data-c="1D44F" xlink:href="#MJX-1-TEX-I-1D44F"></use></g><g data-mml-node="mn" transform="translate(462,289) scale(0.707)"><use data-c="32" xlink:href="#MJX-1-TEX-N-32"></use></g></g></g><g data-mml-node="mo" transform="translate(0,204.2)"><use data-c="221A" xlink:href="#MJX-1-TEX-SO-221A"></use></g><rect width="3053.6" height="60" x="1020" y="994.2"></rect></g></g></g></svg></g>
+          </g>
+        
+    </g>
+    
+
+    <g transform="translate(12, 186)" id="node-b" data-id="b" class="draggable " role="group" aria-label="Node: $\sum_{i=1}^n x_i$">
+      
+      <rect class="node-rect" width="138" height="60" rx="8" ry="8" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      
+          <g transform="translate(69, 30) scale(0.8)" class="node-label">
+            <g transform="translate(-20, -10)"><svg style="vertical-align: -2.819ex;" xmlns="http://www.w3.org/2000/svg" width="5.678ex" height="6.354ex" role="img" focusable="false" viewBox="0 -1562.5 2509.6 2808.5" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-2-TEX-LO-2211" d="M60 948Q63 950 665 950H1267L1325 815Q1384 677 1388 669H1348L1341 683Q1320 724 1285 761Q1235 809 1174 838T1033 881T882 898T699 902H574H543H251L259 891Q722 258 724 252Q725 250 724 246Q721 243 460 -56L196 -356Q196 -357 407 -357Q459 -357 548 -357T676 -358Q812 -358 896 -353T1063 -332T1204 -283T1307 -196Q1328 -170 1348 -124H1388Q1388 -125 1381 -145T1356 -210T1325 -294L1267 -449L666 -450Q64 -450 61 -448Q55 -446 55 -439Q55 -437 57 -433L590 177Q590 178 557 222T452 366T322 544L56 909L55 924Q55 945 60 948Z"></path><path id="MJX-2-TEX-I-1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path id="MJX-2-TEX-N-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path id="MJX-2-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-2-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-2-TEX-I-1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="munderover"><g data-mml-node="mo"><use data-c="2211" xlink:href="#MJX-2-TEX-LO-2211"></use></g><g data-mml-node="TeXAtom" transform="translate(148.2,-1087.9) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D456" xlink:href="#MJX-2-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(345,0)"><use data-c="3D" xlink:href="#MJX-2-TEX-N-3D"></use></g><g data-mml-node="mn" transform="translate(1123,0)"><use data-c="31" xlink:href="#MJX-2-TEX-N-31"></use></g></g><g data-mml-node="mi" transform="translate(509.9,1150) scale(0.707)"><use data-c="1D45B" xlink:href="#MJX-2-TEX-I-1D45B"></use></g></g><g data-mml-node="msub" transform="translate(1610.7,0)"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-2-TEX-I-1D465"></use></g><g data-mml-node="mi" transform="translate(605,-150) scale(0.707)"><use data-c="1D456" xlink:href="#MJX-2-TEX-I-1D456"></use></g></g></g></g></svg></g>
+          </g>
+        
+    </g>
+    
+        
+        
+    <g role="group" aria-label="Connection from a to b: $\Delta x$" class="">
+ <path class="edge-path" id="edge-a-b-0" d="M 81 72 L 81 186" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+          <g transform="translate(49, 133) scale(0.8)" class="edge-label">
+            <g transform="translate(-20, -10)"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="3.179ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 1405 727" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-3-TEX-N-394" d="M51 0Q46 4 46 7Q46 9 215 357T388 709Q391 716 416 716Q439 716 444 709Q447 705 616 357T786 7Q786 4 781 0H51ZM507 344L384 596L137 92L383 91H630Q630 93 507 344Z"></path><path id="MJX-3-TEX-I-1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="394" xlink:href="#MJX-3-TEX-N-394"></use></g><g data-mml-node="mi" transform="translate(833,0)"><use data-c="1D465" xlink:href="#MJX-3-TEX-I-1D465"></use></g></g></g></svg></g>
+          </g>
+        
+    </g>
+    
+        
+      </g>
+    </svg>

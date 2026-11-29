@@ -1,0 +1,50 @@
+// ERD Example - E-commerce Database Schema
+// Shows products, orders, customers and their relationships
+
+erd {
+  customers {
+    pk id: integer
+    name: string
+    email: string
+    created_at: timestamp
+  }
+  
+  products {
+    pk id: integer
+    name: string
+    price: decimal
+    stock: integer
+  }
+  
+  orders {
+    pk id: integer
+    customer_id: integer
+    status: string
+    total: decimal
+    created_at: timestamp
+  }
+  
+  order_items {
+    pk id: integer
+    order_id: integer
+    product_id: integer
+    quantity: integer
+    price: decimal
+  }
+  
+  categories {
+    pk id: integer
+    name: string
+    description: text
+  }
+  
+  product_categories {
+    product_id: integer
+    category_id: integer
+  }
+  
+  customers ||--o{ orders : "places"
+  orders ||--o{ order_items : "contains"
+  products ||--o{ order_items : "ordered in"
+  products }o--o{ categories : "categorized as"
+}

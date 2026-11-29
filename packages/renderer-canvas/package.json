@@ -1,0 +1,21 @@
+{
+  "name": "@graphite/renderer-canvas",
+  "version": "0.0.1",
+  "description": "High-performance HTML5 Canvas renderer for Graphite",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --watch --dts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@graphite/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}

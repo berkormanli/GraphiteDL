@@ -1,0 +1,23 @@
+{
+  "name": "@graphite/autodoc-go",
+  "version": "0.1.0",
+  "description": "Go autodoc plugin for Graphite",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --shims && go build -o dist/extract src/extract.go && cp src/extract.go dist/",
+    "dev": "tsup src/index.ts --format cjs,esm --watch --dts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "@types/node": "^20.12.7",
+    "@graphite/core": "workspace:*",
+    "vitest": "^1.6.0"
+  },
+  "bin": {
+    "graphite-autodoc-go": "dist/index.js"
+  }
+}

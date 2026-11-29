@@ -1,0 +1,15 @@
+{
+  "name": "@graphite/layout-wasm",
+  "version": "0.1.0",
+  "description": "WASM-based high-performance layout engine for Graphite",
+  "main": "pkg/graphite_layout_wasm.js",
+  "types": "pkg/graphite_layout_wasm.d.ts",
+  "scripts": {
+    "build": "wasm-pack build --target nodejs --out-dir pkg && node -e \"require('fs').rmSync('pkg/.gitignore',{force:true})\"",
+    "build:web": "wasm-pack build --target web --out-dir pkg-web",
+    "test": "if command -v cargo >/dev/null 2>&1; then cargo test --release; else echo \"cargo not found: skipping Rust tests\"; fi"
+  },
+  "devDependencies": {
+    "wasm-pack": "^0.12.1"
+  }
+}

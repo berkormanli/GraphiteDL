@@ -1,0 +1,35 @@
+{
+  "name": "@graphite/web-component",
+  "version": "0.1.0",
+  "description": "<graphite-diagram> Web Component using Lit",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "web-component",
+    "lit",
+    "diagrams",
+    "graphite"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@graphite/core": "workspace:*",
+    "@graphite/layout": "workspace:*",
+    "@graphite/renderer-svg": "workspace:*",
+    "lit": "^3.1.2",
+    "morphdom": "^2.7.8"
+  },
+  "devDependencies": {
+    "@types/morphdom": "^2.4.2",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0",
+    "jsdom": "^24.1.0"
+  }
+}

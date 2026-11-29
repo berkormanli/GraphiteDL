@@ -1,0 +1,14 @@
+c4 {
+  person user "Customer" [description: "A customer of the bank"]
+  
+  system banking "Banking System" [description: "Allows customers to view accounts"]
+  
+  boundary internal "Internal Network" {
+    container web "Web App" [technology: "React", description: "Frontend"]
+    container api "API App" [technology: "Node.js", description: "Backend"]
+  }
+
+  user -> web : "Uses"
+  web -> api : "Calls" [technology: "JSON/HTTPS"]
+  api -> banking : "Integrates with"
+}

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="474" height="484" viewBox="-20 -20 474 484" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A class diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#ffffff" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#666666" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#666666" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#666666" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#666666" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #333333; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #666666; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #eeeeee; stroke: #333333; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #fff5ad; stroke: #e6db74; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #333333; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #cccccc; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+      <g transform="translate(42, 162)" id="node-User" role="group" aria-label="Class: User">
+        <rect width="180" height="140" style="fill: #ffffff; stroke: #333333; stroke-width: 2px;" />
+        <rect width="180" height="30" style="fill: #f9f9f9; stroke: #333333; stroke-width: 1px;" />
+        <text class="node-label" x="90" y="15">User</text>
+
+        <line x1="0" y1="75" x2="180" y2="75" style="stroke: #333333; stroke-width: 1px;" />
+        
+        
+        <text x="10" y="40" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333;" id="node-User-field-0">
+          -id: integer
+        </text>
+      
+
+        <text x="10" y="60" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333;" id="node-User-field-1">
+          -username: string
+        </text>
+      
+        
+        <text x="10" y="90" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333;" id="node-User-method-0">
+          +login()
+        </text>
+      
+
+        <text x="10" y="110" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333;" id="node-User-method-1">
+          +logout()
+        </text>
+      
+      </g>
+      
+
+      <g transform="translate(42, 12)" id="node-Admin" role="group" aria-label="Class: Admin">
+        <rect width="180" height="100" style="fill: #ffffff; stroke: #333333; stroke-width: 2px;" />
+        <rect width="180" height="30" style="fill: #f9f9f9; stroke: #333333; stroke-width: 1px;" />
+        <text class="node-label" x="90" y="15">Admin</text>
+
+        <line x1="0" y1="55" x2="180" y2="55" style="stroke: #333333; stroke-width: 1px;" />
+        
+        
+        <text x="10" y="40" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333;" id="node-Admin-field-0">
+          -permissions: string
+        </text>
+      
+        
+        <text x="10" y="70" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333;" id="node-Admin-method-0">
+          +deleteUser()
+        </text>
+      
+      </g>
+      
+
+      <g transform="translate(12, 352)" id="node-Profile" role="group" aria-label="Class: Profile">
+        <rect width="180" height="80" style="fill: #ffffff; stroke: #333333; stroke-width: 2px;" />
+        <rect width="180" height="30" style="fill: #f9f9f9; stroke: #333333; stroke-width: 1px;" />
+        <text class="node-label" x="90" y="15">Profile</text>
+
+        <line x1="0" y1="55" x2="180" y2="55" style="stroke: #333333; stroke-width: 1px;" />
+        
+        
+        <text x="10" y="40" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333;" id="node-Profile-field-0">
+          -avatarUrl: string
+        </text>
+      
+        
+      </g>
+      
+
+      <g transform="translate(242, 352)" id="node-Session" role="group" aria-label="Class: Session">
+        <rect width="180" height="80" style="fill: #ffffff; stroke: #333333; stroke-width: 2px;" />
+        <rect width="180" height="30" style="fill: #f9f9f9; stroke: #333333; stroke-width: 1px;" />
+        <text class="node-label" x="90" y="15">Session</text>
+
+        <line x1="0" y1="55" x2="180" y2="55" style="stroke: #333333; stroke-width: 1px;" />
+        
+        
+        <text x="10" y="40" style="font-family: sans-serif; font-size: 11px; dominant-baseline: middle; fill: #333333;" id="node-Session-field-0">
+          -token: string
+        </text>
+      
+        
+      </g>
+      
+        
+        
+    <g role="group" aria-label="Connection from Admin to User" class="">
+ <path class="edge-path" id="edge-Admin-User-0" d="M 132 112 L 132 162" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#inheritance);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from User to Profile" class="">
+ <path class="edge-path" id="edge-User-Profile-1" d="M 102 302 L 102 352" style="stroke: #666666; stroke-dasharray: none; marker-start: url(#aggregation); marker-end: none;" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from User to Session" class="">
+ <path class="edge-path" id="edge-User-Session-2" d="M 162 302 L 162 312 L 332 312 L 332 352" style="stroke: #666666; stroke-dasharray: none; marker-start: url(#composition); marker-end: none;" />
+      
+    </g>
+    
+        
+      </g>
+    </svg>

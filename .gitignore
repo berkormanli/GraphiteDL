@@ -1,0 +1,11 @@
+node_modules/
+dist/
+packages/layout-wasm/target/
+packages/layout-wasm/pkg-web/
+coverage/
+*.log
+.env
+.env.*
+.DS_Store
+*.vsix
+.claude/settings.local.json

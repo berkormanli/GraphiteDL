@@ -1,0 +1,11 @@
+{
+  "name": "graphite-layout-wasm",
+  "version": "0.1.0",
+  "files": [
+    "graphite_layout_wasm_bg.wasm",
+    "graphite_layout_wasm.js",
+    "graphite_layout_wasm.d.ts"
+  ],
+  "main": "graphite_layout_wasm.js",
+  "types": "graphite_layout_wasm.d.ts"
+}

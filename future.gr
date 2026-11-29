@@ -1,0 +1,11 @@
+set primary = "#336699"
+set secondary = "#f0f0f0"
+
+mixin vertical {
+  layout.direction: DOWN
+}
+
+node a "Horizontal" [layout.direction: RIGHT]
+node b "Vertical" [mixin: vertical]
+
+a -> b : "connect"

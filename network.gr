@@ -1,0 +1,19 @@
+net {
+  node internet "Internet" [icon: "gcp.compute", fill: "#e0f0ff"]
+  node fw "Firewall" [icon: "net.firewall", fill: "#ffe0e0"]
+  node router "Core Router" [icon: "net.router", fill: "#e0ffe0"]
+  
+  node sw1 "Switch A" [icon: "net.switch"]
+  node sw2 "Switch B" [icon: "net.switch"]
+  
+  node srv "Web Server" [icon: "net.server"]
+  node db "Database" [icon: "net.db"]
+
+  internet -> fw
+  fw -> router
+  router -> sw1
+  router -> sw2
+  
+  sw1 -> srv
+  sw2 -> db
+}

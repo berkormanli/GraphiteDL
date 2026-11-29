@@ -1,0 +1,6 @@
+@import "styles.gr"
+
+node core "Core System" [mixin: box]
+node api "API Layer" [mixin: box]
+
+api -> core : "calls"

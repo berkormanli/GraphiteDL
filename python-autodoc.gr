@@ -1,0 +1,21 @@
+class {
+  Animal {
+    +species: str
+    +make_sound("")
+  }
+
+  Dog {
+    +name: str
+    -_breed: str
+    -__init__("name, breed")
+    +bark("volume")
+  }
+
+  Cat {
+    +meow("")
+  }
+
+  Dog --|> Animal
+  Cat --|> Animal
+}
+

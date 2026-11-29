@@ -1,0 +1,18 @@
+// Basic Flowchart Example
+// This is a simple flowchart showing a decision process
+
+flowchart {
+  start "Start"
+  decision "Valid input?"
+  process "Process data"
+  save "Save to DB"
+  error "Log error"
+  end "End"
+  
+  start -> decision
+  decision -> process : "Yes"
+  decision -> error : "No"
+  process -> save
+  save -> end
+  error -> end
+}

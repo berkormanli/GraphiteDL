@@ -1,0 +1,4 @@
+node a "$\sqrt{a^2 + b^2}$"
+node b "$\sum_{i=1}^n x_i$"
+
+a -> b : "$\Delta x$"

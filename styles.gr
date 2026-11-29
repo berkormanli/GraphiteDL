@@ -1,0 +1,7 @@
+set brand = "#336699"
+set surface = "#f0f5ff"
+
+mixin box {
+  fill: surface,
+  stroke: brand
+}

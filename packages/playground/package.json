@@ -1,0 +1,29 @@
+{
+  "name": "@graphite/playground",
+  "version": "0.1.0",
+  "description": "Online playground for Graphite diagrams",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.2",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@graphite/core": "workspace:*",
+    "@graphite/layout": "workspace:*",
+    "@graphite/web-component": "workspace:*",
+    "codemirror": "^6.0.1",
+    "y-codemirror.next": "^0.3.5",
+    "y-webrtc": "^10.3.0",
+    "yjs": "^13.6.29",
+    "@graphite/ai": "workspace:*",
+    "@graphite/renderer-canvas": "workspace:*",
+    "@graphite/renderer-svg": "workspace:*",
+    "@graphite/renderer-drawio": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^5.2.11"
+  }
+}

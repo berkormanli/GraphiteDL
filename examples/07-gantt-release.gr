@@ -1,0 +1,26 @@
+// Gantt Chart Example
+// Software release project plan with milestones
+
+gantt {
+  task planning "Project Planning" [start: 0, duration: 2]
+  task design "System Design" [start: 2, duration: 3, dependsOn: planning]
+  task ui "UI/UX Design" [start: 5, duration: 2, dependsOn: design]
+  
+  task backend "Backend Development" [start: 5, duration: 10, dependsOn: design]
+  task frontend "Frontend Development" [start: 7, duration: 8, dependsOn: ui]
+  
+  task api "API Integration" [start: 15, duration: 3, dependsOn: backend, frontend]
+  
+  task testing "QA Testing" [start: 18, duration: 4, dependsOn: api]
+  task security "Security Audit" [start: 18, duration: 3, dependsOn: api]
+  
+  task docs "Documentation" [start: 18, duration: 4, dependsOn: backend, frontend]
+  task training "Training Materials" [start: 20, duration: 2, dependsOn: docs]
+  
+  task uat "User Acceptance Testing" [start: 22, duration: 2, dependsOn: testing]
+  task deploy "Production Deployment" [start: 24, duration: 1, dependsOn: uat, security, training]
+  
+  milestone designReview "Design Review" : 5
+  milestone beta "Beta Release" : 18
+  milestone launch "Production Launch" : 25
+}

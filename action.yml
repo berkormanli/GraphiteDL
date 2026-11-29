@@ -1,0 +1,138 @@
+name: 'Graphite Diagrams'
+description: 'Render Graphite (.gr) diagrams to SVG, PNG, PDF or draw.io, and keep rendered diagrams up to date in pull requests.'
+author: 'Graphite'
+branding:
+  icon: 'git-branch'
+  color: 'gray-dark'
+
+inputs:
+  paths:
+    description: 'Space- or newline-separated files, directories or globs to render (directories are searched recursively for .gr files).'
+    required: false
+    default: '.'
+  formats:
+    description: 'Comma-separated output formats: svg, png, pdf, drawio, json.'
+    required: false
+    default: 'svg'
+  out-dir:
+    description: 'Directory for rendered files (mirrors the source tree). Default: next to each .gr file.'
+    required: false
+    default: ''
+  theme:
+    description: 'light or dark.'
+    required: false
+    default: 'light'
+  mode:
+    description: >-
+      render: render files and leave them in the workspace.
+      check: fail if committed outputs are missing or out of date (nothing is written).
+      commit: render, then commit and push changed outputs back to the branch (needs `contents: write`).
+    required: false
+    default: 'render'
+  commit-message:
+    description: 'Commit message used in commit mode.'
+    required: false
+    default: 'docs: re-render Graphite diagrams'
+  artifact-name:
+    description: 'If set, upload the rendered files as a workflow artifact with this name.'
+    required: false
+    default: ''
+  node-version:
+    description: 'Node.js version used to run Graphite.'
+    required: false
+    default: '20'
+
+outputs:
+  written:
+    description: 'Newline-separated list of output files that were (re)written.'
+    value: ${{ steps.report.outputs.written }}
+  outdated:
+    description: 'Newline-separated list of outputs that are out of date (check mode).'
+    value: ${{ steps.report.outputs.outdated }}
+  changed:
+    description: '"true" when any output was written (render/commit) or is out of date (check).'
+    value: ${{ steps.report.outputs.changed }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Install Graphite
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        corepack enable
+        pnpm install --frozen-lockfile
+        # layout-wasm ships a prebuilt pkg/, so its Rust build is skipped
+        pnpm --filter "@graphite/cli..." --filter "!@graphite/layout-wasm" build
+
+    - name: Render diagrams
+      id: render
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        GRAPHITE_CLI: ${{ github.action_path }}/packages/cli/dist/index.js
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_FORMATS: ${{ inputs.formats }}
+        INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        INPUT_THEME: ${{ inputs.theme }}
+        INPUT_MODE: ${{ inputs.mode }}
+      run: |
+        set +e
+        report="$RUNNER_TEMP/graphite-report.json"
+        # Word-splitting of INPUT_PATHS is intentional (space/newline separated list)
+        # shellcheck disable=SC2086
+        args=(build $INPUT_PATHS --format "$INPUT_FORMATS" --theme "$INPUT_THEME" --report "$report")
+        if [ -n "$INPUT_OUT_DIR" ]; then args+=(--out-dir "$INPUT_OUT_DIR"); fi
+        if [ "$INPUT_MODE" = "check" ]; then args+=(--check); fi
+        node "$GRAPHITE_CLI" "${args[@]}"
+        status=$?
+        echo "report=$report" >> "$GITHUB_OUTPUT"
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+        exit 0
+
+    - name: Summarise
+      id: report
+      shell: bash
+      env:
+        REPORT: ${{ steps.render.outputs.report }}
+        INPUT_MODE: ${{ inputs.mode }}
+      run: node "${{ github.action_path }}/packages/github-action/report.mjs"
+
+    - name: Commit rendered diagrams
+      if: inputs.mode == 'commit' && steps.report.outputs.changed == 'true'
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        COMMIT_MESSAGE: ${{ inputs.commit-message }}
+        WRITTEN: ${{ steps.report.outputs.written }}
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        while IFS= read -r file; do
+          [ -n "$file" ] && git add -- "$file"
+        done <<< "$WRITTEN"
+        if git diff --cached --quiet; then
+          echo "Nothing to commit."
+        else
+          git commit -m "$COMMIT_MESSAGE"
+          git push
+        fi
+
+    - name: Upload rendered diagrams
+      if: inputs.artifact-name != '' && steps.report.outputs.written != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.report.outputs.artifact-paths }}
+
+    - name: Fail on errors or outdated outputs
+      if: steps.render.outputs.status != '0'
+      shell: bash
+      run: |
+        echo "::error::Graphite rendering failed or diagrams are out of date. See the job summary for details."
+        exit 1

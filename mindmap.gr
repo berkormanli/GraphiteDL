@@ -1,0 +1,13 @@
+mindmap {
+  Root "My Project" {
+    Design "Design Phase" {
+      UI "User Interface"
+      UX "User Experience"
+    }
+    Development "Development Phase" {
+      Backend "Node.js"
+      Frontend "React"
+    }
+    Launch "Launch Phase"
+  }
+}

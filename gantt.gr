@@ -1,0 +1,6 @@
+gantt {
+  task design "Design Phase" [start: 0, duration: 5]
+  task build "Build Phase" [start: 5, duration: 10] dependsOn: design
+  task test "Test Phase" [start: 15, duration: 3] dependsOn: build
+  milestone launch "Go Live" : 18
+}

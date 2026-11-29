@@ -1,0 +1,24 @@
+{
+  "name": "@graphite/markdown-it-graphite",
+  "version": "0.1.0",
+  "description": "markdown-it plugin to render Graphite diagrams",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@graphite/core": "workspace:*",
+    "@graphite/layout": "workspace:*",
+    "@graphite/renderer-svg": "workspace:*"
+  },
+  "devDependencies": {
+    "markdown-it": "^14.1.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "graphite-vscode",
+  "displayName": "Graphite Diagrams",
+  "description": "Syntax highlighting and live preview for Graphite diagrams",
+  "version": "0.1.0",
+  "publisher": "graphite",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "graphite",
+        "aliases": [
+          "Graphite",
+          "graphite"
+        ],
+        "extensions": [
+          ".gr"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "graphite",
+        "scopeName": "source.graphite",
+        "path": "./syntaxes/graphite.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "graphite.showPreview",
+        "title": "Graphite: Show Preview",
+        "icon": "$(layout-panel-show)"
+      },
+      {
+        "command": "graphite.exportSvg",
+        "title": "Graphite: Export SVG"
+      },
+      {
+        "command": "graphite.exportDrawio",
+        "title": "Graphite: Export draw.io"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "graphite.showPreview",
+          "when": "editorLangId == graphite",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run build",
+    "build": "tsup",
+    "watch": "tsup --watch",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@graphite/core": "workspace:*",
+    "@graphite/layout": "workspace:*",
+    "@graphite/renderer-svg": "workspace:*",
+    "vscode-languageclient": "^9.0.1",
+    "@graphite/renderer-drawio": "workspace:*",
+    "@graphite/language-server": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "activationEvents": [
+    "onLanguage:graphite"
+  ]
+}

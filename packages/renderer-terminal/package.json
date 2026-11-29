@@ -1,0 +1,34 @@
+{
+  "name": "@graphite/renderer-terminal",
+  "version": "0.0.1",
+  "description": "Terminal/ASCII renderer for Graphite diagrams",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "graphite",
+    "diagram",
+    "terminal",
+    "ascii",
+    "ansi"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@graphite/core": "workspace:*",
+    "@graphite/layout": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^1.6.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0",
+    "@graphite/layout": "workspace:*"
+  }
+}

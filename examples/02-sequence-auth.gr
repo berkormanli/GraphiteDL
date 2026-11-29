@@ -1,0 +1,27 @@
+// Sequence Diagram Example
+// Shows a typical API authentication flow
+
+sequence {
+  client "Client App"
+  gateway "API Gateway"
+  auth "Auth Service"
+  users "User Database"
+  
+  client -> gateway : "POST /login"
+  activate gateway
+  
+  gateway -> auth : "validate(user, pass)"
+  activate auth
+  
+  auth -> users : "SELECT * FROM users WHERE..."
+  activate users
+  
+  users <-- auth : "user record"
+  deactivate users
+  
+  auth <-- gateway : "JWT token"
+  deactivate auth
+  
+  gateway <-- client : "200 OK + JWT"
+  deactivate gateway
+}

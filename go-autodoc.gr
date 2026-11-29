@@ -1,0 +1,22 @@
+class {
+  Cat {
+    +Meow("")
+  }
+
+  Animal {
+    +Species
+    -age
+    +Move("")
+  }
+
+  Dog {
+    +Name
+    -breed
+    +Bark("volume")
+    -getBreed("")
+  }
+
+  Cat --|> Animal
+  Dog --|> Animal
+}
+

@@ -1,0 +1,12 @@
+state {
+  [*] -> Idle
+  Idle -> Processing : "Start"
+  Processing -> Idle : "Complete"
+  Processing -> Error : "Fail"
+  Error -> [*]
+  
+  state Processing {
+    Step1 -> Step2
+    Step2 -> Step3
+  }
+}

@@ -1,0 +1,13 @@
+class {
+  Animal {
+    - age: number
+    + name: string
+    # sleep()
+  }
+  Dog {
+    + breed: string
+    + bark()
+  }
+  Dog --|> Animal
+}
+

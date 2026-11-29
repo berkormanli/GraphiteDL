@@ -1,0 +1,69 @@
+// Class Diagram Example
+// Shows a typical layered architecture with domain models
+
+class {
+  class Entity {
+    - id: integer
+    + getId(): integer
+  }
+  
+  class User {
+    - id: integer
+    - email: string
+    - passwordHash: string
+    + login(username, password): boolean
+    + logout(): void
+    + updateProfile(data): boolean
+  }
+  
+  class Order {
+    - id: integer
+    - status: string
+    - total: decimal
+    + calculateTotal(): decimal
+    + addItem(product, qty): void
+    + removeItem(product): void
+  }
+  
+  class Product {
+    - id: integer
+    - name: string
+    - price: decimal
+    - stock: integer
+    + isAvailable(): boolean
+    + reduceStock(quantity): void
+  }
+  
+  class Payment {
+    - id: integer
+    - amount: decimal
+    - method: string
+    - status: string
+    + process(): boolean
+    + refund(): boolean
+  }
+  
+  class Repository {
+    + findById(id): Entity
+    + findAll(): Entity[]
+    + save(entity): void
+    + delete(id): void
+  }
+  
+  class UserRepository {
+    + findByEmail(email): User
+    + findActive(): User[]
+  }
+  
+  User --|> Entity
+  Order --|> Entity
+  Product --|> Entity
+  Payment --|> Entity
+  
+  Order *-- OrderItem : contains
+  Order ||--|| Payment : pays with
+  User ||--o{ Order : places
+  Product ||--o{ OrderItem : ordered in
+  
+  UserRepository ..|> Repository
+}

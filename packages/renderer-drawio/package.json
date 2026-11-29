@@ -1,0 +1,42 @@
+{
+  "name": "@graphite/renderer-drawio",
+  "version": "0.0.1",
+  "description": "draw.io (diagrams.net) exporter for Graphite diagrams - also importable by Lucidchart",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "graphite",
+    "diagram",
+    "drawio",
+    "diagrams.net",
+    "lucidchart",
+    "export"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@graphite/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@graphite/layout": "workspace:*",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}

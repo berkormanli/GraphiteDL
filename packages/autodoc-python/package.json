@@ -1,0 +1,23 @@
+{
+  "name": "@graphite/autodoc-python",
+  "version": "0.1.0",
+  "description": "Python autodoc plugin for Graphite",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --shims && cp src/extract.py dist/",
+    "dev": "tsup src/index.ts --format cjs,esm --watch --dts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "@types/node": "^20.12.7",
+    "@graphite/core": "workspace:*",
+    "vitest": "^1.6.0"
+  },
+  "bin": {
+    "graphite-autodoc-py": "dist/index.js"
+  }
+}

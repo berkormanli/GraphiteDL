@@ -1,0 +1,23 @@
+// State Diagram Example
+// Order lifecycle from creation to fulfillment
+
+state {
+  [*] -> Created
+  Created -> Pending : submit
+  Pending -> Processing : startProcessing
+  Processing -> Shipped : ship
+  Shipped -> Delivered : deliver
+  Delivered -> [*]
+  
+  Processing -> Cancelled : cancel
+  Pending -> Cancelled : cancel
+  Created -> Cancelled : cancel
+  
+  Shipped -> Returned : return
+  Returned -> Refunded : refund
+  Refunded -> [*]
+  
+  Processing -> Failed : fail
+  Failed -> Processing : retry
+  Failed -> Cancelled : giveUp
+}

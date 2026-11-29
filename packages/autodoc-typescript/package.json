@@ -1,0 +1,26 @@
+{
+  "name": "@graphite/autodoc-typescript",
+  "version": "0.1.0",
+  "description": "Auto-generate Graphite diagrams from TypeScript source code",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "generate": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "typescript": "^5.4.5"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "@types/node": "^20.12.7",
+    "@graphite/core": "workspace:*",
+    "vitest": "^1.6.0",
+    "typescript": "^5.4.5"
+  },
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "graphite-autodoc-ts": "dist/index.js"
+  }
+}

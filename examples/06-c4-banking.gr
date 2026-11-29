@@ -1,0 +1,41 @@
+// C4 Model Example
+// Container diagram for a typical web application
+
+c4 {
+  person customer "Customer" [description: "User of the banking portal"]
+  
+  boundary web "Web Tier" {
+    container spa "Single Page App" [technology: "React 18", description: "Customer interface"]
+    container nginx "Nginx" [technology: "Reverse Proxy", description: "SSL termination"]
+  }
+  
+  boundary api "API Tier" {
+    container gateway "API Gateway" [technology: "Kong", description: "Routing & Rate limiting"]
+    container userSvc "User Service" [technology: "Java/Spring", description: "User management"]
+    container accountSvc "Account Service" [technology: "Go", description: "Account operations"]
+    container transSvc "Transaction Service" [technology: "Python/FastAPI", description: "Transfers & payments"]
+  }
+  
+  boundary data "Data Tier" {
+    container postgres "PostgreSQL" [technology: "PostgreSQL 15", description: "Primary database"]
+    container redis "Redis" [technology: "Redis 7", description: "Session cache"]
+    container kafka "Kafka" [technology: "Apache Kafka", description: "Event streaming"]
+  }
+  
+  customer -> spa : "HTTPS"
+  spa -> nginx : "Proxy"
+  nginx -> gateway : "Route"
+  
+  gateway -> userSvc : "/users"
+  gateway -> accountSvc : "/accounts"
+  gateway -> transSvc : "/transactions"
+  
+  userSvc -> postgres : "Users"
+  userSvc -> redis : "Sessions"
+  
+  accountSvc -> postgres : "Accounts"
+  accountSvc -> kafka : "Events"
+  
+  transSvc -> kafka : "Events"
+  transSvc -> postgres : "Transactions"
+}

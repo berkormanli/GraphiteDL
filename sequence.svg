@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="844" height="530" viewBox="-20 -20 844 530" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A sequence diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#ffffff" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#666666" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#666666" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#666666" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#666666" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #333333; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #666666; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #eeeeee; stroke: #333333; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #fff5ad; stroke: #e6db74; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #333333; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #cccccc; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        
+        
+    <g transform="translate(0, 0)" id="node-user" data-id="user" class="draggable " role="group" aria-label="Node: End User">
+      <line class="lifeline" x1="57" y1="40" x2="57" y2="490" />
+      <rect class="node-rect" width="114" height="40" rx="8" ry="8" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="57" y="20">End User</text>
+    </g>
+    
+
+    <g transform="translate(190, 0)" id="node-api" data-id="api" class="draggable " role="group" aria-label="Node: Gateway API">
+      <line class="lifeline" x1="57" y1="40" x2="57" y2="490" />
+      <rect class="node-rect" width="114" height="40" rx="8" ry="8" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="57" y="20">Gateway API</text>
+    </g>
+    
+
+    <g transform="translate(380, 0)" id="node-auth" data-id="auth" class="draggable " role="group" aria-label="Node: Auth Service">
+      <line class="lifeline" x1="57" y1="40" x2="57" y2="490" />
+      <rect class="node-rect" width="114" height="40" rx="8" ry="8" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="57" y="20">Auth Service</text>
+    </g>
+    
+
+    <g transform="translate(570, 0)" id="node-db" data-id="db" class="draggable " role="group" aria-label="Node: Database">
+      <line class="lifeline" x1="57" y1="40" x2="57" y2="490" />
+      <rect class="node-rect" width="114" height="40" rx="8" ry="8" style="fill: #f9f9f9; stroke: #333333;" />
+      
+      <text class="node-label" x="57" y="20">Database</text>
+    </g>
+    
+        
+    <rect class="activation-rect" id="act-db-0" x="622" y="190" width="10" height="100" />
+  
+
+    <rect class="activation-rect" id="act-auth-1" x="432" y="140" width="10" height="200" />
+  
+
+    <rect class="activation-rect" id="act-api-2" x="242" y="90" width="10" height="300" />
+  
+        
+    <g role="group" aria-label="Connection from user to api: POST /login" class="">
+ <path class="edge-path" id="edge-user-api-0" d="M 57 90 L 247 90" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="152" y="80">POST /login</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from api to auth: validate(user, pass)" class="">
+ <path class="edge-path" id="edge-api-auth-1" d="M 247 140 L 437 140" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="342" y="130">validate(user, pass)</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from auth to db: findUser(username)" class="">
+ <path class="edge-path" id="edge-auth-db-2" d="M 437 190 L 627 190" style="stroke: #666666; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="532" y="180">findUser(username)</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from db to auth: UserRecord" class="">
+ <path class="edge-path" id="edge-db-auth-3" d="M 627 290 L 437 290" style="stroke: #666666; stroke-dasharray: 5,5; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="532" y="280">UserRecord</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from auth to api: JWT Token" class="">
+ <path class="edge-path" id="edge-auth-api-4" d="M 437 340 L 247 340" style="stroke: #666666; stroke-dasharray: 5,5; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="342" y="330">JWT Token</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from api to user: 200 OK" class="">
+ <path class="edge-path" id="edge-api-user-5" d="M 247 390 L 57 390" style="stroke: #666666; stroke-dasharray: 5,5; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="152" y="380">200 OK</text>
+    </g>
+    
+        
+    <g transform="translate(637, 200)" id="note-0" role="note" aria-label="Note: Looking up user...">
+      <rect class="note-rect" width="134.75" height="30" />
+      <text class="note-text" x="67.375" y="15">Looking up user...</text>
+    </g>
+  
+      </g>
+    </svg>

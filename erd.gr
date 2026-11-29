@@ -1,0 +1,16 @@
+erd {
+  Users {
+    pk id: integer
+    username: string
+    email: string
+  }
+
+  Posts {
+    pk id: integer
+    title: string
+    content: text
+    author_id: integer
+  }
+
+  Users ||--o{ Posts : "one-to-many"
+}

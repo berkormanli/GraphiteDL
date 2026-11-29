@@ -1,0 +1,59 @@
+// Mind Map Example
+// Product requirements and features breakdown
+
+mindmap {
+  Root "New Product" {
+    Vision "Product Vision" {
+      Mission "Mission Statement"
+      Values "Core Values"
+      Goals "Primary Goals"
+    }
+    
+    Users "Target Users" {
+      Primary "Primary Users"
+      Secondary "Secondary Users"
+      Admin "Administrators"
+    }
+    
+    Features "Core Features" {
+      Auth "Authentication" {
+        Login "Email/Password"
+        OAuth "Social Login"
+        MFA "Two-Factor"
+      }
+      Dashboard "Dashboard" {
+        Analytics "Analytics"
+        Reports "Reports"
+      }
+      Settings "Settings" {
+        Profile "Profile"
+        Preferences "Preferences"
+        Security "Security"
+      }
+    }
+    
+    Technical "Technical Decisions" {
+      Frontend "Frontend" {
+        React "React"
+        TypeScript "TypeScript"
+        Tailwind "Tailwind"
+      }
+      Backend "Backend" {
+        Node "Node.js"
+        Postgres "PostgreSQL"
+        Redis "Redis"
+      }
+      Infra "Infrastructure" {
+        AWS "AWS"
+        Docker "Docker"
+        K8s "Kubernetes"
+      }
+    }
+    
+    Timeline "Timeline" {
+      Phase1 "MVP - 8 weeks"
+      Phase2 "V1 - 12 weeks"
+      Phase3 "V2 - 16 weeks"
+    }
+  }
+}

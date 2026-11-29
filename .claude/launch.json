@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "playground",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@graphite/playground", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "cloud-api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@graphite/cloud-api", "dev"],
+      "port": 3002
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@graphite/cli",
+  "version": "0.1.0",
+  "description": "CLI tool for Graphite diagramming language",
+  "bin": {
+    "graphite": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@graphite/core": "workspace:*",
+    "@graphite/layout": "workspace:*",
+    "@graphite/renderer-svg": "workspace:*",
+    "@graphite/renderer-json": "workspace:*",
+    "@graphite/renderer-png": "workspace:*",
+    "@graphite/renderer-pdf": "workspace:*",
+    "@graphite/renderer-terminal": "workspace:*",
+    "commander": "^12.0.0",
+    "chokidar": "^3.6.0",
+    "@graphite/renderer-drawio": "workspace:*",
+    "@graphite/ai": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  }
+}

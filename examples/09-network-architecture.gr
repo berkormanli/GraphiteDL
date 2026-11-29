@@ -1,0 +1,44 @@
+// Network Diagram Example
+// Three-tier web application infrastructure
+
+net {
+  node internet "Internet" [icon: "cloud", fill: "#e0f0ff"]
+  
+  boundary security "Security Layer" {
+    node waf "WAF" [icon: "net.firewall", fill: "#ffe0e0"]
+    node lb "Load Balancer" [icon: "net.switch", fill: "#ffe0e0"]
+  }
+  
+  boundary web "Web Tier" {
+    node web1 "Web Server 1" [icon: "net.server", fill: "#e0ffe0"]
+    node web2 "Web Server 2" [icon: "net.server", fill: "#e0ffe0"]
+  }
+  
+  boundary app "Application Tier" {
+    node api1 "API Server 1" [icon: "net.server", fill: "#e0e0ff"]
+    node api2 "API Server 2" [icon: "net.server", fill: "#e0e0ff"]
+  }
+  
+  boundary data "Data Tier" {
+    node db1 "Primary DB" [icon: "net.db", fill: "#ffffe0"]
+    node db2 "Replica DB" [icon: "net.db", fill: "#ffffe0"]
+    node cache "Redis Cache" [icon: "net.server", fill: "#ffe0ff"]
+  }
+  
+  internet -> waf
+  waf -> lb
+  lb -> web1
+  lb -> web2
+  
+  web1 -> api1
+  web2 -> api1
+  web1 -> api2
+  web2 -> api2
+  
+  api1 -> db1
+  api2 -> db1
+  api1 -> cache
+  api2 -> cache
+  
+  db1 -> db2 : "Replication"
+}

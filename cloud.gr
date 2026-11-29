@@ -1,0 +1,13 @@
+set aws_orange = "#FF9900"
+
+mixin aws_node {
+  stroke: aws_orange,
+  fill: "#FFFaf0"
+}
+
+node compute "Process" [mixin: aws_node, icon: "aws.lambda"]
+node storage "Storage" [mixin: aws_node, icon: "aws.s3"]
+node database "DB" [mixin: aws_node, icon: "aws.rds"]
+
+compute -> storage : "upload"
+compute -> database : "query"

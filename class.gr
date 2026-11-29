@@ -1,0 +1,25 @@
+class {
+  User {
+    - id: integer
+    - username: string
+    + login()
+    + logout()
+  }
+
+  Admin {
+    - permissions: string
+    + deleteUser()
+  }
+
+  Profile {
+    - avatarUrl: string
+  }
+
+  Session {
+    - token: string
+  }
+
+  Admin --|> User
+  User o-- Profile
+  User *-- Session
+}

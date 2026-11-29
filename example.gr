@@ -1,0 +1,12 @@
+server "Web Server" [fill: "#e0f0ff", stroke: "#336699"]
+db "PostgreSQL" [fill: "#f0ffe0", stroke: "#669933"]
+cache "Redis"
+
+server -> db : "SELECT * FROM users"
+server -> cache : "GET session:123" [style: dashed, stroke: "#ff9900"]
+db -> server : "User Row"
+
+style cache {
+  fill: "#ffe0e0",
+  stroke: "#993333"
+}
