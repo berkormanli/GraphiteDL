@@ -1,7 +1,25 @@
 {
-  "name": "@graphite/editor",
+  "name": "@graphitedl/editor",
   "version": "0.1.0",
   "description": "Embeddable Graphite editor: CodeMirror source pane, live diagram preview and inline errors",
+  "keywords": [
+    "graphite",
+    "diagram",
+    "editor",
+    "codemirror",
+    "playground"
+  ],
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/editor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/editor"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -21,15 +39,6 @@
     "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
     "test": "vitest run"
   },
-  "keywords": [
-    "graphite",
-    "diagram",
-    "editor",
-    "codemirror",
-    "playground"
-  ],
-  "author": "",
-  "license": "MIT",
   "dependencies": {
     "@codemirror/commands": "^6.3.0",
     "@codemirror/language": "^6.10.0",
@@ -37,8 +46,8 @@
     "@codemirror/state": "^6.4.0",
     "@codemirror/theme-one-dark": "^6.1.2",
     "@codemirror/view": "^6.26.0",
-    "@graphite/core": "workspace:*",
-    "@graphite/web-component": "workspace:*",
+    "@graphitedl/core": "workspace:^",
+    "@graphitedl/web-component": "workspace:^",
     "codemirror": "^6.0.1"
   },
   "devDependencies": {
@@ -46,5 +55,8 @@
     "tsup": "^8.0.2",
     "typescript": "^5.4.5",
     "vitest": "^1.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

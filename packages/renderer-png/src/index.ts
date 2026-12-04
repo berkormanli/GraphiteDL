@@ -1,5 +1,5 @@
-import { GraphiteDiagram, Renderer, RenderOptions } from '@graphite/core';
-import { renderSVG } from '@graphite/renderer-svg';
+import { GraphiteDiagram, Renderer, RenderOptions } from '@graphitedl/core';
+import { renderSVG } from '@graphitedl/renderer-svg';
 import { Resvg } from '@resvg/resvg-js';
 
 export interface PNGRenderOptions extends RenderOptions {

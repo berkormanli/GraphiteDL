@@ -1,4 +1,4 @@
-import type { GraphiteDiagram, GitCommand, LayoutDecoration } from '@graphite/core';
+import type { GraphiteDiagram, GitCommand, LayoutDecoration } from '@graphitedl/core';
 import { textWidth, PALETTE } from './metrics';
 import type { LayoutOptions } from './index';
 

@@ -1,7 +1,7 @@
 import { visit } from 'unist-util-visit';
-import { parseGraphiteOrThrow } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
+import { parseGraphiteOrThrow } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
 
 export default function remarkGraphite(options: { theme?: 'light' | 'dark' } = {}) {
   return async (tree: any) => {

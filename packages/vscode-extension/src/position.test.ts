@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseGraphite } from '@graphite/core';
+import { parseGraphite } from '@graphitedl/core';
 import { applyPositionOverride } from './position';
 
 const positions = (text: string) => {

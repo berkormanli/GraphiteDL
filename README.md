@@ -37,7 +37,7 @@ pnpm build
 node packages/cli/dist/index.js render examples/01-basic-flowchart.gr -o flow.svg
 ```
 
-Once `@graphite/cli` is installed globally the command is simply `graphite`:
+Once `@graphitedl/cli` is installed globally the command is simply `graphite`:
 
 ```bash
 graphite render diagram.gr                      # → diagram.svg
@@ -55,9 +55,9 @@ graphite from-image whiteboard.jpg -o flow.gr   # turn a sketch into Graphite so
 ### As a library
 
 ```typescript
-import { parseGraphiteOrThrow } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
+import { parseGraphiteOrThrow } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
 
 const diagram = parseGraphiteOrThrow(`sequence {
   client "Client" -> api "API" : "GET /orders"
@@ -158,30 +158,30 @@ C4, mind map, network, timeline and git graph diagrams, and flowchart swimlanes,
 
 | Package | Description |
 | --- | --- |
-| [`@graphite/core`](packages/core) | Lexer, parser, AST and `parseGraphite` |
-| [`@graphite/layout`](packages/layout) | Layout (ELK.js, WASM engine, sequence/gantt/mind map/timeline/git graph/swimlane layouts) |
-| [`@graphite/layout-wasm`](packages/layout-wasm) | Rust layered layout engine compiled to WebAssembly |
-| [`@graphite/renderer-svg`](packages/renderer-svg) | SVG (themes, shapes, icons, LaTeX labels, accessibility) |
-| [`@graphite/renderer-png`](packages/renderer-png) | PNG via resvg |
-| [`@graphite/renderer-pdf`](packages/renderer-pdf) | PDF via PDFKit, with a streaming API |
-| [`@graphite/renderer-drawio`](packages/renderer-drawio) | draw.io / diagrams.net files (importable by Lucidchart) |
-| [`@graphite/renderer-canvas`](packages/renderer-canvas) | HTML5 Canvas for very large diagrams |
-| [`@graphite/renderer-terminal`](packages/renderer-terminal) | ASCII / ANSI output |
-| [`@graphite/renderer-json`](packages/renderer-json) | Diagram + layout as JSON |
-| [`@graphite/cli`](packages/cli) | `graphite render / build / check / ai / from-image` |
-| [`@graphite/server`](packages/server) | Hono render server: SVG, PNG, PDF (streamed), draw.io, compressed URLs |
-| [`@graphite/cloud-api`](packages/cloud-api) | Save, version and share diagrams |
-| [`@graphite/playground`](packages/playground) | Browser editor with live preview, collaboration, sharing, AI and exports |
-| [`@graphite/web-component`](packages/web-component) | `<graphite-diagram src="…">` |
-| [`@graphite/editor`](packages/editor) | Embeddable editor: highlighted source, inline errors, live preview (`mountGraphiteEditor`) |
-| [`@graphite/remark-graphite`](packages/remark-graphite) | remark plugin |
-| [`@graphite/markdown-it-graphite`](packages/markdown-it-graphite) | markdown-it plugin (placeholder, web component, image URL or inline SVG) |
-| [`@graphite/language-server`](packages/language-server) | LSP: diagnostics, completion, hover, definition, references, outline |
+| [`@graphitedl/core`](packages/core) | Lexer, parser, AST and `parseGraphite` |
+| [`@graphitedl/layout`](packages/layout) | Layout (ELK.js, WASM engine, sequence/gantt/mind map/timeline/git graph/swimlane layouts) |
+| [`@graphitedl/layout-wasm`](packages/layout-wasm) | Rust layered layout engine compiled to WebAssembly |
+| [`@graphitedl/renderer-svg`](packages/renderer-svg) | SVG (themes, shapes, icons, LaTeX labels, accessibility) |
+| [`@graphitedl/renderer-png`](packages/renderer-png) | PNG via resvg |
+| [`@graphitedl/renderer-pdf`](packages/renderer-pdf) | PDF via PDFKit, with a streaming API |
+| [`@graphitedl/renderer-drawio`](packages/renderer-drawio) | draw.io / diagrams.net files (importable by Lucidchart) |
+| [`@graphitedl/renderer-canvas`](packages/renderer-canvas) | HTML5 Canvas for very large diagrams |
+| [`@graphitedl/renderer-terminal`](packages/renderer-terminal) | ASCII / ANSI output |
+| [`@graphitedl/renderer-json`](packages/renderer-json) | Diagram + layout as JSON |
+| [`@graphitedl/cli`](packages/cli) | `graphite render / build / check / ai / from-image` |
+| [`@graphitedl/server`](packages/server) | Hono render server: SVG, PNG, PDF (streamed), draw.io, compressed URLs |
+| [`@graphitedl/cloud-api`](packages/cloud-api) | Save, version and share diagrams |
+| [`@graphitedl/playground`](packages/playground) | Browser editor with live preview, collaboration, sharing, AI and exports |
+| [`@graphitedl/web-component`](packages/web-component) | `<graphite-diagram src="…">` |
+| [`@graphitedl/editor`](packages/editor) | Embeddable editor: highlighted source, inline errors, live preview (`mountGraphiteEditor`) |
+| [`@graphitedl/remark-graphite`](packages/remark-graphite) | remark plugin |
+| [`@graphitedl/markdown-it-graphite`](packages/markdown-it-graphite) | markdown-it plugin (placeholder, web component, image URL or inline SVG) |
+| [`@graphitedl/language-server`](packages/language-server) | LSP: diagnostics, completion, hover, definition, references, outline |
 | [`graphite-vscode`](packages/vscode-extension) | VS Code extension: highlighting, LSP, preview with drag-to-pin, exports |
-| [`@graphite/ai`](packages/ai) | Text-to-diagram, AI edits of existing diagrams and image-to-diagram, with validation and repair |
-| [`@graphite/autodoc-typescript`](packages/autodoc-typescript) | Class and sequence diagrams from TypeScript |
-| [`@graphite/autodoc-python`](packages/autodoc-python) | Class diagrams from Python |
-| [`@graphite/autodoc-go`](packages/autodoc-go) | Class diagrams from Go |
+| [`@graphitedl/ai`](packages/ai) | Text-to-diagram, AI edits of existing diagrams and image-to-diagram, with validation and repair |
+| [`@graphitedl/autodoc-typescript`](packages/autodoc-typescript) | Class and sequence diagrams from TypeScript |
+| [`@graphitedl/autodoc-python`](packages/autodoc-python) | Class diagrams from Python |
+| [`@graphitedl/autodoc-go`](packages/autodoc-go) | Class diagrams from Go |
 | [GitHub Action](packages/github-action) | Render or verify diagrams in CI ([`action.yml`](action.yml)) |
 
 See [USAGE.md](USAGE.md) for integration guides and [API.md](API.md) for the programmatic API.
@@ -197,9 +197,9 @@ pnpm server         # render server on :3001
 pnpm cloud          # cloud API on :3002
 ```
 
-Building `@graphite/layout-wasm` needs Rust and `wasm-pack`; the compiled package is checked in under
-`packages/layout-wasm/pkg`, so the other packages build without them. `@graphite/autodoc-go` needs Go
-and `@graphite/autodoc-python` needs Python 3.
+Building `@graphitedl/layout-wasm` needs Rust and `wasm-pack`; the compiled package is checked in under
+`packages/layout-wasm/pkg`, so the other packages build without them. `@graphitedl/autodoc-go` needs Go
+and `@graphitedl/autodoc-python` needs Python 3.
 
 ## License
 

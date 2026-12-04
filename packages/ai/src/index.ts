@@ -1,4 +1,4 @@
-import { parseGraphite, GraphiteDiagram } from '@graphite/core';
+import { parseGraphite, GraphiteDiagram } from '@graphitedl/core';
 
 /**
  * Minimal chat-completions surface used by GraphiteAI. Any OpenAI-compatible client

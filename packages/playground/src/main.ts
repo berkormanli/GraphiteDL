@@ -1,10 +1,10 @@
-import { parseGraphite } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderCanvas } from '@graphite/renderer-canvas';
-import { renderSVG, prepareMath } from '@graphite/renderer-svg';
-import { renderDrawio } from '@graphite/renderer-drawio';
-import { GraphiteAI, GenerationResult } from '@graphite/ai';
-import { mountGraphiteEditor } from '@graphite/editor';
+import { parseGraphite } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderCanvas } from '@graphitedl/renderer-canvas';
+import { renderSVG, prepareMath } from '@graphitedl/renderer-svg';
+import { renderDrawio } from '@graphitedl/renderer-drawio';
+import { GraphiteAI, GenerationResult } from '@graphitedl/ai';
+import { mountGraphiteEditor } from '@graphitedl/editor';
 
 import * as Y from 'yjs';
 import { WebrtcProvider } from 'y-webrtc';

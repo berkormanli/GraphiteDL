@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { layoutDiagram, type LayoutOptions } from '../src/index';
-import type { GraphiteDiagram } from '@graphite/core';
+import type { GraphiteDiagram } from '@graphitedl/core';
 
 function createDiagram(type: GraphiteDiagram['type'], elements: any[]): GraphiteDiagram {
   return { type, elements };

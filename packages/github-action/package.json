@@ -1,8 +1,8 @@
 {
-  "name": "@graphite/github-action",
+  "name": "@graphitedl/github-action",
   "version": "0.1.0",
-  "description": "Support scripts for the Graphite GitHub Action (see /action.yml)",
   "private": true,
+  "description": "Support scripts for the Graphite GitHub Action (see /action.yml)",
   "type": "module",
   "scripts": {
     "test": "vitest run"

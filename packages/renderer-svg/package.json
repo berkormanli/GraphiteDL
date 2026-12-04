@@ -1,7 +1,24 @@
 {
-  "name": "@graphite/renderer-svg",
-  "version": "0.0.1",
+  "name": "@graphitedl/renderer-svg",
+  "version": "0.1.0",
   "description": "SVG renderer for Graphite diagrams",
+  "keywords": [
+    "graphite",
+    "diagram",
+    "svg",
+    "renderer"
+  ],
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/renderer-svg#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/renderer-svg"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -26,22 +43,17 @@
     "lint": "eslint src/**/*.ts",
     "test": "vitest run"
   },
-  "keywords": [
-    "graphite",
-    "diagram",
-    "svg",
-    "renderer"
-  ],
-  "author": "",
-  "license": "MIT",
   "dependencies": {
-    "@graphite/core": "workspace:*",
-    "@graphite/layout": "workspace:*",
+    "@graphitedl/core": "workspace:^",
+    "@graphitedl/layout": "workspace:^",
     "mathjax-full": "^3.2.2"
   },
   "devDependencies": {
     "tsup": "^8.0.2",
     "typescript": "^5.4.5",
     "vitest": "^1.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -2,15 +2,15 @@ import { EditorView, basicSetup } from 'codemirror';
 import { Compartment, EditorState, Extension } from '@codemirror/state';
 import { linter, lintGutter, Diagnostic } from '@codemirror/lint';
 import { oneDark } from '@codemirror/theme-one-dark';
-import { parseGraphite, GraphiteSyntaxError } from '@graphite/core';
-import '@graphite/web-component';
-import type { GraphiteDiagramElement } from '@graphite/web-component';
+import { parseGraphite, GraphiteSyntaxError } from '@graphitedl/core';
+import '@graphitedl/web-component';
+import type { GraphiteDiagramElement } from '@graphitedl/web-component';
 import { graphite } from './language';
 import { injectStyles } from './styles';
 
 export { graphite, graphiteLanguage } from './language';
 export { EDITOR_CSS } from './styles';
-export type { GraphiteSyntaxError } from '@graphite/core';
+export type { GraphiteSyntaxError } from '@graphitedl/core';
 
 export type GraphiteEditorTheme = 'light' | 'dark';
 

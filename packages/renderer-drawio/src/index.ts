@@ -1,4 +1,4 @@
-import { GraphiteDiagram, Renderer, RenderOptions, LayoutDecoration, resolveDecorationColor } from '@graphite/core';
+import { GraphiteDiagram, Renderer, RenderOptions, LayoutDecoration, resolveDecorationColor } from '@graphitedl/core';
 
 /**
  * Exports a laid-out Graphite diagram as an uncompressed draw.io (diagrams.net) file.
@@ -7,7 +7,7 @@ import { GraphiteDiagram, Renderer, RenderOptions, LayoutDecoration, resolveDeco
  * draw.io VS Code extension and Confluence, and can be imported by Lucidchart
  * ("Import > draw.io"). Every Graphite node becomes an editable vertex and every
  * edge a connector attached to its endpoints, using the coordinates computed by
- * `@graphite/layout`.
+ * `@graphitedl/layout`.
  */
 
 export interface DrawioRenderOptions extends RenderOptions {

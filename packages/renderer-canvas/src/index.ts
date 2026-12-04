@@ -1,4 +1,4 @@
-import { GraphiteDiagram, RenderOptions, LayoutDecoration, resolveDecorationColor } from '@graphite/core';
+import { GraphiteDiagram, RenderOptions, LayoutDecoration, resolveDecorationColor } from '@graphitedl/core';
 
 /**
  * High-performance HTML5 Canvas renderer for very large diagrams, where thousands of

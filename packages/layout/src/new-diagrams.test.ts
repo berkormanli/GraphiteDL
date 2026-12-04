@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseGraphiteOrThrow } from '@graphite/core';
+import { parseGraphiteOrThrow } from '@graphitedl/core';
 import { layoutDiagram, parseTimeValue, simulateGitGraph } from './index';
 
 const lanesSource = `flowchart {

@@ -1,13 +1,13 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'fs';
 import { dirname, resolve, join, relative, sep, extname, basename } from 'path';
-import { parseGraphite, GraphiteDiagram, DiagramElement, Renderer } from '@graphite/core';
-import { layoutDiagram, LayoutOptions } from '@graphite/layout';
-import { svgRenderer } from '@graphite/renderer-svg';
-import { jsonRenderer } from '@graphite/renderer-json';
-import { pngRenderer } from '@graphite/renderer-png';
-import { pdfRenderer } from '@graphite/renderer-pdf';
-import { drawioRenderer } from '@graphite/renderer-drawio';
-import { renderer as terminalRenderer } from '@graphite/renderer-terminal';
+import { parseGraphite, GraphiteDiagram, DiagramElement, Renderer } from '@graphitedl/core';
+import { layoutDiagram, LayoutOptions } from '@graphitedl/layout';
+import { svgRenderer } from '@graphitedl/renderer-svg';
+import { jsonRenderer } from '@graphitedl/renderer-json';
+import { pngRenderer } from '@graphitedl/renderer-png';
+import { pdfRenderer } from '@graphitedl/renderer-pdf';
+import { drawioRenderer } from '@graphitedl/renderer-drawio';
+import { renderer as terminalRenderer } from '@graphitedl/renderer-terminal';
 
 export const renderers: Record<string, Renderer<any>> = {
   svg: svgRenderer,

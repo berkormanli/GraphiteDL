@@ -99,9 +99,9 @@ graphite render examples/06-c4-banking.gr --renderer drawio
 ### Using the Library
 
 ```typescript
-import { parseGraphiteOrThrow } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
+import { parseGraphiteOrThrow } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
 
 async function render(source: string): Promise<string> {
   const diagram = parseGraphiteOrThrow(source);

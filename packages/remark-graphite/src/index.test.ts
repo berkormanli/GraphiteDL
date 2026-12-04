@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('@graphite/renderer-svg', () => ({
+vi.mock('@graphitedl/renderer-svg', () => ({
   renderSVG: vi.fn().mockReturnValue('<svg>mock</svg>')
 }));
 
-vi.mock('@graphite/layout', () => ({
+vi.mock('@graphitedl/layout', () => ({
   layoutDiagram: vi.fn().mockResolvedValue({
     id: 'root',
     width: 100,
@@ -81,7 +81,7 @@ describe('remark-graphite', () => {
   });
 
   it('should contain svg in replaced node', async () => {
-    const { renderSVG } = await import('@graphite/renderer-svg');
+    const { renderSVG } = await import('@graphitedl/renderer-svg');
     const remarkGraphite = (await import('../src/index')).default;
     const transformer = remarkGraphite();
 
@@ -116,7 +116,7 @@ describe('remark-graphite', () => {
   });
 
   it('should handle error during processing', async () => {
-    const { layoutDiagram } = await import('@graphite/layout');
+    const { layoutDiagram } = await import('@graphitedl/layout');
     vi.mocked(layoutDiagram).mockReset();
     vi.mocked(layoutDiagram).mockRejectedValue(new Error('Layout failed'));
 
@@ -136,7 +136,7 @@ describe('remark-graphite', () => {
   });
 
   it('should accept theme option', async () => {
-    const { layoutDiagram } = await import('@graphite/layout');
+    const { layoutDiagram } = await import('@graphitedl/layout');
     vi.mocked(layoutDiagram).mockReset();
     vi.mocked(layoutDiagram).mockResolvedValue({
       id: 'root',
@@ -146,7 +146,7 @@ describe('remark-graphite', () => {
       edges: []
     });
 
-    const { renderSVG } = await import('@graphite/renderer-svg');
+    const { renderSVG } = await import('@graphitedl/renderer-svg');
     const remarkGraphite = (await import('../src/index')).default;
     const transformer = remarkGraphite({ theme: 'dark' });
 
@@ -166,7 +166,7 @@ describe('remark-graphite', () => {
   });
 
   it('should call GraphiteLexer for lexing', async () => {
-    const { GraphiteLexer } = await import('@graphite/core');
+    const { GraphiteLexer } = await import('@graphitedl/core');
     const lexSpy = vi.spyOn(GraphiteLexer, 'tokenize');
 
     const remarkGraphite = (await import('../src/index')).default;

@@ -1,8 +1,8 @@
 {
-  "name": "@graphite/playground",
+  "name": "@graphitedl/playground",
   "version": "0.1.0",
-  "description": "Online playground for Graphite diagrams",
   "private": true,
+  "description": "Online playground for Graphite diagrams",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,14 +11,14 @@
   "dependencies": {
     "@codemirror/state": "^6.4.0",
     "@codemirror/view": "^6.26.0",
-    "@graphite/ai": "workspace:*",
-    "@graphite/core": "workspace:*",
-    "@graphite/editor": "workspace:*",
-    "@graphite/layout": "workspace:*",
-    "@graphite/renderer-canvas": "workspace:*",
-    "@graphite/renderer-drawio": "workspace:*",
-    "@graphite/renderer-svg": "workspace:*",
-    "@graphite/web-component": "workspace:*",
+    "@graphitedl/ai": "workspace:*",
+    "@graphitedl/core": "workspace:*",
+    "@graphitedl/editor": "workspace:*",
+    "@graphitedl/layout": "workspace:*",
+    "@graphitedl/renderer-canvas": "workspace:*",
+    "@graphitedl/renderer-drawio": "workspace:*",
+    "@graphitedl/renderer-svg": "workspace:*",
+    "@graphitedl/web-component": "workspace:*",
     "y-codemirror.next": "^0.3.5",
     "y-webrtc": "^10.3.0",
     "yjs": "^13.6.29"

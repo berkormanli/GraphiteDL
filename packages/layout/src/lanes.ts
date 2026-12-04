@@ -1,4 +1,4 @@
-import type { GraphiteDiagram, DiagramElement, FlowchartLane, LayoutDecoration } from '@graphite/core';
+import type { GraphiteDiagram, DiagramElement, FlowchartLane, LayoutDecoration } from '@graphitedl/core';
 import { textWidth, clamp } from './metrics';
 import type { LayoutOptions } from './index';
 

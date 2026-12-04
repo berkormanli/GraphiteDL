@@ -1,7 +1,30 @@
 {
-  "name": "@graphite/core",
-  "version": "0.0.1",
+  "name": "@graphitedl/core",
+  "version": "0.1.0",
   "description": "Lexer, parser, and AST for the Graphite diagramming language",
+  "keywords": [
+    "graphite",
+    "diagram",
+    "dsl",
+    "parser",
+    "lexer",
+    "flowchart",
+    "sequence-diagram",
+    "erd",
+    "class-diagram",
+    "c4"
+  ],
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -21,20 +44,6 @@
     "lint": "eslint src/**/*.ts",
     "test": "vitest run"
   },
-  "keywords": [
-    "graphite",
-    "diagram",
-    "dsl",
-    "parser",
-    "lexer",
-    "flowchart",
-    "sequence-diagram",
-    "erd",
-    "class-diagram",
-    "c4"
-  ],
-  "author": "",
-  "license": "MIT",
   "peerDependencies": {
     "chevrotain": "^11.0.3"
   },
@@ -45,5 +54,8 @@
     "tsup": "^8.0.2",
     "typescript": "^5.4.5",
     "vitest": "^1.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

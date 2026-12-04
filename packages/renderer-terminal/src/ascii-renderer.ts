@@ -1,4 +1,4 @@
-import type { GraphiteDiagram, NodeDefinition, EdgeDefinition } from '@graphite/core';
+import type { GraphiteDiagram, NodeDefinition, EdgeDefinition } from '@graphitedl/core';
 import { BoxDrawing, Arrows, drawBox, padCenter, wrapText, BoxStyle, DOUBLE_BOX } from './box-drawing';
 import { styleText, TERMINAL_COLORS, StyledText } from './ansi-colors';
 
@@ -365,7 +365,7 @@ export function renderToAnsi(
 const isPseudo = (id: string) => id === '[*]' || id === '__start_end__' || id.startsWith('__start__') || id.startsWith('__end__');
 
 /**
- * Convert a pixel layout (as produced by @graphite/layout) into character-grid coordinates:
+ * Convert a pixel layout (as produced by @graphitedl/layout) into character-grid coordinates:
  * nested containers are flattened, boxes are sized to fit their labels and the whole
  * drawing is scaled down to terminal proportions.
  */

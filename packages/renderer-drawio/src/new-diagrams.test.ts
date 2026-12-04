@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { parseGraphiteOrThrow } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
+import { parseGraphiteOrThrow } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
 import { renderDrawio } from './index';
 
 async function exportSource(source: string) {

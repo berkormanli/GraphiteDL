@@ -80,9 +80,9 @@
 
   <h2 id="overview">From text to SVG</h2>
   <p>Rendering is always parse, then lay out, then render. Layout is asynchronous; parsing and most renderers are not.</p>
-<pre><code class="lang-ts">import { parseGraphiteOrThrow } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
+<pre><code class="lang-ts">import { parseGraphiteOrThrow } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
 
 const diagram = parseGraphiteOrThrow(`sequence {
   client "Client" -> api "API" : "GET /orders"
@@ -94,10 +94,10 @@ const svg = renderSVG(diagram, layout, { theme: 'light' });</code></pre>
     <p>The packages live in this monorepo as <code>workspace:*</code> dependencies. Inside the repository, import them by name; from another project, depend on the built packages under <code>packages/*/dist</code>.</p>
   </div>
 
-  <h2 id="core">@graphite/core</h2>
+  <h2 id="core">@graphitedl/core</h2>
   <h3 id="parse-graphite"><code>parseGraphite(source)</code></h3>
   <p>The recommended entry point. Lexes and parses, and collects errors with positions instead of throwing.</p>
-<pre><code class="lang-ts">import { parseGraphite } from '@graphite/core';
+<pre><code class="lang-ts">import { parseGraphite } from '@graphitedl/core';
 
 const { diagram, errors } = parseGraphite(source);
 for (const e of errors) console.error(`${e.line}:${e.column} ${e.message}`);</code></pre>
@@ -118,7 +118,7 @@ interface GraphiteSyntaxError {
   <p>Returns the diagram, or throws <code>Error("Parsing error (line 3, column 7): …")</code> on the first error. Convenient in scripts where any error should stop the run.</p>
   <h3 id="lexer-parser">Lexer and parser</h3>
   <p><code>GraphiteLexer.tokenize(source)</code> and <code>new GraphiteParser()</code> are exported for tools that need tokens, such as syntax highlighters, or want to drive the Chevrotain parser directly. Token types (<code>Identifier</code>, <code>StringLiteral</code>, <code>Arrow</code> and so on) are exported too.</p>
-<pre><code class="lang-ts">import { GraphiteLexer, GraphiteParser } from '@graphite/core';
+<pre><code class="lang-ts">import { GraphiteLexer, GraphiteParser } from '@graphitedl/core';
 
 const { tokens, errors: lexErrors } = GraphiteLexer.tokenize(source);
 const parser = new GraphiteParser();
@@ -153,7 +153,7 @@ interface EdgeDefinition {
 }</code></pre>
   <p><code>DiagramElement</code> is a union that also covers style blocks, variables, mixins, imports, sequence actions and notes, ERD entities and relationships, classes and class relationships, C4 elements and boundaries, Gantt tasks and milestones, and mind map nodes. Each has a distinct <code>type</code> field to switch on.</p>
 
-  <h2 id="layout">@graphite/layout</h2>
+  <h2 id="layout">@graphitedl/layout</h2>
   <h3 id="layout-diagram"><code>layoutDiagram(diagram, options?)</code></h3>
   <p>Computes positions for every node and routes for every edge. Graph-shaped diagrams use ELK.js or the WASM engine; sequence, Gantt and mind map diagrams use dedicated layouts.</p>
 <pre><code class="lang-ts">interface LayoutOptions {
@@ -217,20 +217,20 @@ interface RenderOptions {
   <table>
     <thead><tr><th>Package</th><th>Function</th><th>Returns</th><th>Extra options</th></tr></thead>
     <tbody>
-      <tr><td><code>@graphite/renderer-svg</code></td><td><code>renderSVG</code></td><td>SVG string</td><td></td></tr>
-      <tr><td><code>@graphite/renderer-png</code></td><td><code>renderPNG</code></td><td><code>Buffer</code></td><td><code>scale</code> (default 2)</td></tr>
-      <tr><td><code>@graphite/renderer-pdf</code></td><td><code>renderPDFStream</code></td><td>Readable stream</td><td></td></tr>
-      <tr><td><code>@graphite/renderer-drawio</code></td><td><code>renderDrawio</code></td><td><code>.drawio</code> XML string</td><td><code>pageName</code></td></tr>
-      <tr><td><code>@graphite/renderer-canvas</code></td><td><code>renderCanvas</code></td><td>draws into a 2D context</td><td></td></tr>
-      <tr><td><code>@graphite/renderer-terminal</code></td><td><code>renderToAscii</code>, <code>renderToAnsi</code></td><td>string</td><td><code>style</code>: <code>box</code>, <code>double</code>, <code>ascii</code></td></tr>
-      <tr><td><code>@graphite/renderer-json</code></td><td><code>jsonRenderer.render</code></td><td>diagram and layout as data</td><td></td></tr>
+      <tr><td><code>@graphitedl/renderer-svg</code></td><td><code>renderSVG</code></td><td>SVG string</td><td></td></tr>
+      <tr><td><code>@graphitedl/renderer-png</code></td><td><code>renderPNG</code></td><td><code>Buffer</code></td><td><code>scale</code> (default 2)</td></tr>
+      <tr><td><code>@graphitedl/renderer-pdf</code></td><td><code>renderPDFStream</code></td><td>Readable stream</td><td></td></tr>
+      <tr><td><code>@graphitedl/renderer-drawio</code></td><td><code>renderDrawio</code></td><td><code>.drawio</code> XML string</td><td><code>pageName</code></td></tr>
+      <tr><td><code>@graphitedl/renderer-canvas</code></td><td><code>renderCanvas</code></td><td>draws into a 2D context</td><td></td></tr>
+      <tr><td><code>@graphitedl/renderer-terminal</code></td><td><code>renderToAscii</code>, <code>renderToAnsi</code></td><td>string</td><td><code>style</code>: <code>box</code>, <code>double</code>, <code>ascii</code></td></tr>
+      <tr><td><code>@graphitedl/renderer-json</code></td><td><code>jsonRenderer.render</code></td><td>diagram and layout as data</td><td></td></tr>
     </tbody>
   </table>
 
   <h3 id="svg">SVG, PNG and draw.io</h3>
-<pre><code class="lang-ts">import { renderSVG } from '@graphite/renderer-svg';
-import { renderPNG } from '@graphite/renderer-png';
-import { renderDrawio } from '@graphite/renderer-drawio';
+<pre><code class="lang-ts">import { renderSVG } from '@graphitedl/renderer-svg';
+import { renderPNG } from '@graphitedl/renderer-png';
+import { renderDrawio } from '@graphitedl/renderer-drawio';
 
 const svg = renderSVG(diagram, layout, { theme: 'dark' });
 const png = renderPNG(diagram, layout, { scale: 3 });                  // Buffer
@@ -239,26 +239,26 @@ const xml = renderDrawio(diagram, layout, { pageName: 'Architecture' }); // open
   <h3 id="pdf">Streaming PDF</h3>
   <p>Pages are emitted as PDFKit produces them, so you can pipe straight to a file or an HTTP response. <code>pdfRenderer.render()</code> returns a <code>Buffer</code> if you'd rather have the whole file.</p>
 <pre><code class="lang-ts">import { createWriteStream } from 'node:fs';
-import { renderPDFStream } from '@graphite/renderer-pdf';
+import { renderPDFStream } from '@graphitedl/renderer-pdf';
 
 renderPDFStream(diagram, layout, { theme: 'light' }).pipe(createWriteStream('diagram.pdf'));</code></pre>
 
   <h3 id="canvas">Canvas</h3>
   <p>For diagrams with thousands of nodes, drawing to a single canvas is much faster than building thousands of SVG elements.</p>
-<pre><code class="lang-ts">import { renderCanvas } from '@graphite/renderer-canvas';
+<pre><code class="lang-ts">import { renderCanvas } from '@graphitedl/renderer-canvas';
 
 const canvas = document.querySelector('canvas')!;
 renderCanvas(diagram, layout, canvas.getContext('2d')!, { theme: 'dark', activeElementId: 'api' });</code></pre>
 
   <h3 id="terminal">Terminal</h3>
-<pre><code class="lang-ts">import { renderToAscii, renderToAnsi } from '@graphite/renderer-terminal';
+<pre><code class="lang-ts">import { renderToAscii, renderToAnsi } from '@graphitedl/renderer-terminal';
 
 console.log(renderToAscii(diagram, layout, { style: 'box' }));
 console.log(renderToAnsi(diagram, layout, { style: 'double', theme: 'dark' }));</code></pre>
 
   <h2 id="files">Working with files</h2>
-  <p><code>@graphite/cli</code> exports the functions behind its commands, so build scripts can use them without spawning a process.</p>
-<pre><code class="lang-ts">import { loadDiagram, renderFile, build, checkFile } from '@graphite/cli';
+  <p><code>@graphitedl/cli</code> exports the functions behind its commands, so build scripts can use them without spawning a process.</p>
+<pre><code class="lang-ts">import { loadDiagram, renderFile, build, checkFile } from '@graphitedl/cli';
 
 const diagram = await loadDiagram('docs/flow.gr');              // parses and follows @import
 const png = await renderFile('docs/flow.gr', { format: 'png', theme: 'dark' });
@@ -272,21 +272,21 @@ const problems = checkFile('docs/flow.gr');                     // [{ file, line
   <table>
     <thead><tr><th>Package</th><th>Main exports</th></tr></thead>
     <tbody>
-      <tr><td><code>@graphite/core</code></td><td><code>parseGraphite</code>, <code>parseGraphiteOrThrow</code>, <code>GraphiteLexer</code>, <code>GraphiteParser</code>, AST types</td></tr>
-      <tr><td><code>@graphite/layout</code></td><td><code>layoutDiagram</code></td></tr>
-      <tr><td><code>@graphite/layout-wasm</code></td><td><code>layout_graph_wasm</code>, <code>layout_graph_wasm_with_options</code></td></tr>
-      <tr><td><code>@graphite/renderer-*</code></td><td>See <a href="#renderers">Renderers</a></td></tr>
-      <tr><td><code>@graphite/cli</code></td><td><code>renderFile</code>, <code>renderDiagram</code>, <code>loadDiagram</code>, <code>resolveImports</code>, <code>build</code>, <code>checkFile</code>, <code>findGraphiteFiles</code>, <code>createProgram</code></td></tr>
-      <tr><td><code>@graphite/server</code></td><td><code>app</code> (Hono), <code>renderToStream</code>, <code>processGraphite</code>, <code>startServer</code></td></tr>
-      <tr><td><code>@graphite/cloud-api</code></td><td><code>createApp({ store, publicUrl })</code>, <code>MemoryStore</code>, <code>FileStore</code>, <code>startServer</code></td></tr>
-      <tr><td><code>@graphite/ai</code></td><td><code>GraphiteAI</code> (<code>generate</code>, <code>generateDiagram</code>, <code>fixDiagram</code>, <code>imageToDiagram</code>), <code>validateGraphite</code>, <code>cleanResponse</code></td></tr>
-      <tr><td><code>@graphite/language-server</code></td><td><code>analyze</code>, <code>hoverAt</code>, <code>definitionAt</code>, <code>referencesAt</code>, <code>completionsAt</code>, <code>documentSymbols</code></td></tr>
-      <tr><td><code>@graphite/markdown-it-graphite</code></td><td>default plugin, <code>renderMarkdown</code>, <code>encodeSource</code></td></tr>
-      <tr><td><code>@graphite/remark-graphite</code></td><td>default plugin</td></tr>
-      <tr><td><code>@graphite/web-component</code></td><td><code>&lt;graphite-diagram&gt;</code> (<code>GraphiteDiagramElement</code>)</td></tr>
-      <tr><td><code>@graphite/autodoc-typescript</code></td><td><code>generateClassDiagram</code>, <code>generateSequenceDiagram</code></td></tr>
-      <tr><td><code>@graphite/autodoc-python</code></td><td><code>generateGraphiteFromPython</code>, <code>extractPythonClasses</code></td></tr>
-      <tr><td><code>@graphite/autodoc-go</code></td><td><code>generateGraphiteFromGo</code>, <code>extractGoTypes</code></td></tr>
+      <tr><td><code>@graphitedl/core</code></td><td><code>parseGraphite</code>, <code>parseGraphiteOrThrow</code>, <code>GraphiteLexer</code>, <code>GraphiteParser</code>, AST types</td></tr>
+      <tr><td><code>@graphitedl/layout</code></td><td><code>layoutDiagram</code></td></tr>
+      <tr><td><code>@graphitedl/layout-wasm</code></td><td><code>layout_graph_wasm</code>, <code>layout_graph_wasm_with_options</code></td></tr>
+      <tr><td><code>@graphitedl/renderer-*</code></td><td>See <a href="#renderers">Renderers</a></td></tr>
+      <tr><td><code>@graphitedl/cli</code></td><td><code>renderFile</code>, <code>renderDiagram</code>, <code>loadDiagram</code>, <code>resolveImports</code>, <code>build</code>, <code>checkFile</code>, <code>findGraphiteFiles</code>, <code>createProgram</code></td></tr>
+      <tr><td><code>@graphitedl/server</code></td><td><code>app</code> (Hono), <code>renderToStream</code>, <code>processGraphite</code>, <code>startServer</code></td></tr>
+      <tr><td><code>@graphitedl/cloud-api</code></td><td><code>createApp({ store, publicUrl })</code>, <code>MemoryStore</code>, <code>FileStore</code>, <code>startServer</code></td></tr>
+      <tr><td><code>@graphitedl/ai</code></td><td><code>GraphiteAI</code> (<code>generate</code>, <code>generateDiagram</code>, <code>fixDiagram</code>, <code>imageToDiagram</code>), <code>validateGraphite</code>, <code>cleanResponse</code></td></tr>
+      <tr><td><code>@graphitedl/language-server</code></td><td><code>analyze</code>, <code>hoverAt</code>, <code>definitionAt</code>, <code>referencesAt</code>, <code>completionsAt</code>, <code>documentSymbols</code></td></tr>
+      <tr><td><code>@graphitedl/markdown-it-graphite</code></td><td>default plugin, <code>renderMarkdown</code>, <code>encodeSource</code></td></tr>
+      <tr><td><code>@graphitedl/remark-graphite</code></td><td>default plugin</td></tr>
+      <tr><td><code>@graphitedl/web-component</code></td><td><code>&lt;graphite-diagram&gt;</code> (<code>GraphiteDiagramElement</code>)</td></tr>
+      <tr><td><code>@graphitedl/autodoc-typescript</code></td><td><code>generateClassDiagram</code>, <code>generateSequenceDiagram</code></td></tr>
+      <tr><td><code>@graphitedl/autodoc-python</code></td><td><code>generateGraphiteFromPython</code>, <code>extractPythonClasses</code></td></tr>
+      <tr><td><code>@graphitedl/autodoc-go</code></td><td><code>generateGraphiteFromGo</code>, <code>extractGoTypes</code></td></tr>
     </tbody>
   </table>
 

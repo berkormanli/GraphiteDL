@@ -44,7 +44,7 @@
 - [x] Gantt charts & Mindmaps (dates, durations with units, dependency arrows, milestones, auto-scheduling)
 - [x] Language Server Protocol (diagnostics, completion, hover, go-to-definition, references, outline)
 - [x] Image-to-Text (AI-assisted diagram generation from photos and sketches, with validation and repair)
-- [x] Export to draw.io / Lucidchart formats (`@graphite/renderer-drawio`)
+- [x] Export to draw.io / Lucidchart formats (`@graphitedl/renderer-drawio`)
 - [x] Parser conformance with SYNTAX.md (keyword-prefixed identifiers, ERD relationships, interfaces, unquoted labels, chained edges, …)
 - [x] Nested layouts (C4/network boundaries, composite states, groups) in every renderer
 - [x] `graphite build` / `graphite check` for batch rendering and CI, plus a GitHub Action

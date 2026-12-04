@@ -145,7 +145,7 @@ async function aiFromEnv(options: any) {
     throw new Error('No API key. Pass --api-key or set GRAPHITE_AI_API_KEY (or OPENAI_API_KEY).');
   }
   // Loaded lazily so the AI SDK is only required for AI commands
-  const { GraphiteAI } = await import('@graphite/ai');
+  const { GraphiteAI } = await import('@graphitedl/ai');
   return new GraphiteAI({
     apiKey,
     baseURL: options.baseUrl || process.env.GRAPHITE_AI_BASE_URL,

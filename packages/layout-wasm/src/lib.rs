@@ -1,6 +1,6 @@
 //! Layered (Sugiyama-style) graph layout compiled to WebAssembly.
 //!
-//! Used by `@graphite/layout` when `engine: 'wasm'` is requested for large, flat graphs.
+//! Used by `@graphitedl/layout` when `engine: 'wasm'` is requested for large, flat graphs.
 //! The algorithm runs in roughly O((V + E) * sweeps) and produces the same JSON shape as
 //! ELK (`children` with x/y, `edges` with `sections`), so all Graphite renderers work
 //! with its output unchanged.

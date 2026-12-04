@@ -1,7 +1,18 @@
 {
-  "name": "@graphite/ai",
-  "version": "0.0.1",
+  "name": "@graphitedl/ai",
+  "version": "0.1.0",
   "description": "AI assistance for generating and fixing Graphite diagrams",
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/ai#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/ai"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -11,7 +22,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@graphite/core": "workspace:*",
+    "@graphitedl/core": "workspace:^",
     "openai": "^4.28.0"
   },
   "devDependencies": {
@@ -25,5 +36,11 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -4,12 +4,12 @@ import { serve } from '@hono/node-server';
 import { Readable } from 'stream';
 import { pathToFileURL } from 'url';
 import { inflateSync } from 'zlib';
-import { parseGraphiteOrThrow, GraphiteDiagram } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
-import { renderPNG } from '@graphite/renderer-png';
-import { renderPDFStream } from '@graphite/renderer-pdf';
-import { renderDrawio } from '@graphite/renderer-drawio';
+import { parseGraphiteOrThrow, GraphiteDiagram } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
+import { renderPNG } from '@graphitedl/renderer-png';
+import { renderPDFStream } from '@graphitedl/renderer-pdf';
+import { renderDrawio } from '@graphitedl/renderer-drawio';
 
 type Theme = 'light' | 'dark';
 

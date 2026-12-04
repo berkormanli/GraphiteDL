@@ -42,11 +42,11 @@ model with the parser errors until it is valid (two attempts by default).
 ## In code
 
 ```typescript
-import { parseGraphite } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
-import { renderPNG } from '@graphite/renderer-png';
-import { renderDrawio } from '@graphite/renderer-drawio';
+import { parseGraphite } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
+import { renderPNG } from '@graphitedl/renderer-png';
+import { renderDrawio } from '@graphitedl/renderer-drawio';
 
 const { diagram, errors } = parseGraphite(source);
 if (errors.length) {
@@ -64,7 +64,7 @@ Streaming PDF output (pages are emitted as they are produced):
 
 ```typescript
 import { createWriteStream } from 'fs';
-import { renderPDFStream } from '@graphite/renderer-pdf';
+import { renderPDFStream } from '@graphitedl/renderer-pdf';
 
 renderPDFStream(diagram, layout).pipe(createWriteStream('diagram.pdf'));
 ```
@@ -92,7 +92,7 @@ PDF responses are streamed straight from PDFKit. Syntax errors return `400` with
 Compressed URLs are ideal for Markdown that renders anywhere:
 
 ```typescript
-import { encodeSource } from '@graphite/markdown-it-graphite';
+import { encodeSource } from '@graphitedl/markdown-it-graphite';
 const url = `https://your-render-server/render/${encodeSource(source)}`;
 ```
 
@@ -121,7 +121,7 @@ The edit token is returned only once; the playground keeps it in local storage s
 ```typescript
 import { remark } from 'remark';
 import remarkHtml from 'remark-html';
-import remarkGraphite from '@graphite/remark-graphite';
+import remarkGraphite from '@graphitedl/remark-graphite';
 
 const html = String(await remark().use(remarkGraphite, { theme: 'light' }).use(remarkHtml, { sanitize: false }).process(markdown));
 ```
@@ -130,7 +130,7 @@ const html = String(await remark().use(remarkGraphite, { theme: 'light' }).use(r
 
 ```typescript
 import MarkdownIt from 'markdown-it';
-import markdownItGraphite, { renderMarkdown } from '@graphite/markdown-it-graphite';
+import markdownItGraphite, { renderMarkdown } from '@graphitedl/markdown-it-graphite';
 
 // Inline SVG (async)
 const md = new MarkdownIt().use(markdownItGraphite);
@@ -153,7 +153,7 @@ a "Request" -> b "Response"
 
 ```html
 <script type="module">
-  import '@graphite/web-component';
+  import '@graphitedl/web-component';
 </script>
 
 <graphite-diagram theme="light" src='api "API" -> db "Database"'></graphite-diagram>
@@ -165,7 +165,7 @@ morphed, so CSS transitions animate changes) and fires `graphite-rendered` / `gr
 For thousands of nodes use the canvas renderer:
 
 ```typescript
-import { renderCanvas } from '@graphite/renderer-canvas';
+import { renderCanvas } from '@graphitedl/renderer-canvas';
 renderCanvas(diagram, layout, canvas.getContext('2d')!, { theme: 'dark' });
 ```
 
@@ -174,19 +174,19 @@ there, so load it first (it is fetched only when the diagram has formulas; under
 is always loaded and this resolves immediately):
 
 ```typescript
-import { renderSVG, prepareMath } from '@graphite/renderer-svg';
+import { renderSVG, prepareMath } from '@graphitedl/renderer-svg';
 await prepareMath(diagram);
 const svg = renderSVG(diagram, layout);
 ```
 
 ### Embedding an editor
 
-`@graphite/editor` is the playground's editor without the playground: a CodeMirror source
+`@graphitedl/editor` is the playground's editor without the playground: a CodeMirror source
 pane with Graphite highlighting and error underlines, an error bar, and a live preview that
 keeps the last valid diagram on screen while the source is broken.
 
 ```typescript
-import { mountGraphiteEditor } from '@graphite/editor';
+import { mountGraphiteEditor } from '@graphitedl/editor';
 
 // Fills the element (give it a height); stacks vertically below 720px wide.
 const editor = mountGraphiteEditor(document.getElementById('diagram-editor')!, {
@@ -217,7 +217,7 @@ OpenAI-style `chat.completions.create` works; the `openai` SDK is only loaded wh
 is given.
 
 ```typescript
-import { GraphiteAI } from '@graphite/ai';
+import { GraphiteAI } from '@graphitedl/ai';
 
 const ai = new GraphiteAI({ client: myChatClient, model: 'gpt-4o-mini', language: 'Turkish' });
 

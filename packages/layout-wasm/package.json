@@ -1,7 +1,18 @@
 {
-  "name": "@graphite/layout-wasm",
+  "name": "@graphitedl/layout-wasm",
   "version": "0.1.0",
   "description": "WASM-based high-performance layout engine for Graphite",
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/layout-wasm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/layout-wasm"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "pkg/graphite_layout_wasm.js",
   "types": "pkg/graphite_layout_wasm.d.ts",
   "scripts": {
@@ -11,5 +22,11 @@
   },
   "devDependencies": {
     "wasm-pack": "^0.12.1"
+  },
+  "files": [
+    "pkg"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

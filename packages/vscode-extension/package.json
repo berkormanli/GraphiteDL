@@ -1,8 +1,9 @@
 {
   "name": "graphite-vscode",
-  "displayName": "Graphite Diagrams",
-  "description": "Syntax highlighting and live preview for Graphite diagrams",
   "version": "0.1.0",
+  "private": true,
+  "description": "Syntax highlighting and live preview for Graphite diagrams",
+  "displayName": "Graphite Diagrams",
   "publisher": "graphite",
   "engines": {
     "vscode": "^1.80.0"
@@ -65,12 +66,12 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@graphite/core": "workspace:*",
-    "@graphite/layout": "workspace:*",
-    "@graphite/renderer-svg": "workspace:*",
+    "@graphitedl/core": "workspace:*",
+    "@graphitedl/layout": "workspace:*",
+    "@graphitedl/renderer-svg": "workspace:*",
     "vscode-languageclient": "^9.0.1",
-    "@graphite/renderer-drawio": "workspace:*",
-    "@graphite/language-server": "workspace:*"
+    "@graphitedl/renderer-drawio": "workspace:*",
+    "@graphitedl/language-server": "workspace:*"
   },
   "devDependencies": {
     "@types/vscode": "^1.80.0",

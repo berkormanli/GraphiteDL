@@ -8,12 +8,14 @@
     "dev": "pnpm -r dev",
     "test": "pnpm -r test",
     "lint": "pnpm -r lint",
-    "playground": "pnpm --filter @graphite/playground dev",
-    "server": "pnpm --filter @graphite/server dev",
-    "cloud": "pnpm --filter @graphite/cloud-api dev"
+    "playground": "pnpm --filter @graphitedl/playground dev",
+    "server": "pnpm --filter @graphitedl/server dev",
+    "cloud": "pnpm --filter @graphitedl/cloud-api dev",
+    "release:check": "pnpm -r build && pnpm -r publish --dry-run --no-git-checks",
+    "release": "pnpm -r build && pnpm -r publish"
   },
   "keywords": [],
-  "author": "",
+  "author": "Berk Ormanlı",
   "license": "MIT",
   "packageManager": "pnpm@10.29.2",
   "devDependencies": {

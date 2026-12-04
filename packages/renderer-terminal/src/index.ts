@@ -1,5 +1,5 @@
-import type { Renderer, GraphiteDiagram } from '@graphite/core';
-import type { RenderOptions as CoreRenderOptions } from '@graphite/core';
+import type { Renderer, GraphiteDiagram } from '@graphitedl/core';
+import type { RenderOptions as CoreRenderOptions } from '@graphitedl/core';
 import { renderToAscii, renderToAnsi, scaleLayoutForTerminal, type LayoutData, type RenderOptions } from './ascii-renderer';
 
 import { renderGitGraphText, renderTimelineText } from './special';
@@ -14,7 +14,7 @@ interface TerminalRenderOptions extends CoreRenderOptions {
   useAnsi?: boolean;
   style?: 'box' | 'double' | 'ascii';
   /**
-   * Treat layout coordinates as pixels from @graphite/layout and scale them to a character
+   * Treat layout coordinates as pixels from @graphitedl/layout and scale them to a character
    * grid (default true). Pass false when the layout is already in character units.
    */
   scale?: boolean;

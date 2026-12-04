@@ -1,4 +1,4 @@
-import type { GraphiteDiagram, TimelineEvent, TimelinePeriod, LayoutDecoration } from '@graphite/core';
+import type { GraphiteDiagram, TimelineEvent, TimelinePeriod, LayoutDecoration } from '@graphitedl/core';
 import { textWidth, clamp, PALETTE } from './metrics';
 import type { LayoutOptions } from './index';
 

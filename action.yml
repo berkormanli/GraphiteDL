@@ -68,7 +68,7 @@ runs:
         corepack enable
         pnpm install --frozen-lockfile
         # layout-wasm ships a prebuilt pkg/, so its Rust build is skipped
-        pnpm --filter "@graphite/cli..." --filter "!@graphite/layout-wasm" build
+        pnpm --filter "@graphitedl/cli..." --filter "!@graphitedl/layout-wasm" build
 
     - name: Render diagrams
       id: render

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { GraphiteDiagram } from '@graphite/core';
+import type { GraphiteDiagram } from '@graphitedl/core';
 
 interface MockDocInstance {
   rect: ReturnType<typeof vi.fn>;
@@ -35,7 +35,7 @@ vi.mock('svg-to-pdfkit', () => ({
   default: vi.fn()
 }));
 
-vi.mock('@graphite/renderer-svg', () => ({
+vi.mock('@graphitedl/renderer-svg', () => ({
   renderSVG: vi.fn().mockReturnValue('<svg>mock</svg>')
 }));
 
@@ -94,7 +94,7 @@ describe('renderer-pdf', () => {
 
   it('should call renderSVG with correct parameters', async () => {
     const { pdfRenderer } = await import('../src/index');
-    const { renderSVG } = await import('@graphite/renderer-svg');
+    const { renderSVG } = await import('@graphitedl/renderer-svg');
     const diagram = createMockDiagram();
     const layoutData = createMockLayoutData();
 
@@ -107,7 +107,7 @@ describe('renderer-pdf', () => {
 
   it('should call renderSVG with theme option', async () => {
     const { pdfRenderer } = await import('../src/index');
-    const { renderSVG } = await import('@graphite/renderer-svg');
+    const { renderSVG } = await import('@graphitedl/renderer-svg');
     const diagram = createMockDiagram();
     const layoutData = createMockLayoutData();
 

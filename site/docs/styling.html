@@ -166,7 +166,7 @@ node core "Core" [mixin: box]
 node api "API" [mixin: box]
 api -> core : "calls"</code></pre>
   <div class="callout">
-    <p>Imports are resolved by the CLI, the language server and the VS Code extension, which know where a file lives. When you use the library, load files with <code>loadDiagram(path)</code> from <code>@graphite/cli</code>, which parses a file and follows its imports. <code>parseGraphite</code> works on a string and has no file to resolve paths against.</p>
+    <p>Imports are resolved by the CLI, the language server and the VS Code extension, which know where a file lives. When you use the library, load files with <code>loadDiagram(path)</code> from <code>@graphitedl/cli</code>, which parses a file and follows its imports. <code>parseGraphite</code> works on a string and has no file to resolve paths against.</p>
   </div>
 
   <h2 id="icons">Icons</h2>

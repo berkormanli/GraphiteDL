@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('@graphite/renderer-svg', () => ({
+vi.mock('@graphitedl/renderer-svg', () => ({
   renderSVG: vi.fn().mockReturnValue('<svg>mock</svg>')
 }));
 
-vi.mock('@graphite/layout', () => ({
+vi.mock('@graphitedl/layout', () => ({
   layoutDiagram: vi.fn().mockResolvedValue({
     id: 'root',
     width: 100,

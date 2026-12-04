@@ -405,7 +405,7 @@ jobs:
         <h3>Fenced blocks become diagrams</h3>
         <p>Write a <code>graphite</code> code fence in any Markdown file. The remark and markdown-it plugins replace it with inline SVG, a web component, or an image URL from your render server.</p>
 <pre><code class="lang-ts">import MarkdownIt from 'markdown-it';
-import markdownItGraphite, { renderMarkdown } from '@graphite/markdown-it-graphite';
+import markdownItGraphite, { renderMarkdown } from '@graphitedl/markdown-it-graphite';
 
 const md = new MarkdownIt().use(markdownItGraphite);
 const html = await renderMarkdown(md, '```graphite\na "Request" -> b "Response"\n```');</code></pre>
@@ -416,7 +416,7 @@ const html = await renderMarkdown(md, '```graphite\na "Request" -> b "Response"\
         <h3>One element, no build step</h3>
         <p><code>&lt;graphite-diagram&gt;</code> renders its <code>src</code> attribute in the browser and re-renders when <code>src</code>, <code>theme</code> or <code>activeElementId</code> change. DOM updates are morphed, so CSS transitions animate the change.</p>
 <pre><code class="lang-html">&lt;script type="module"&gt;
-  import '@graphite/web-component';
+  import '@graphitedl/web-component';
 &lt;/script&gt;
 
 &lt;graphite-diagram theme="light"
@@ -449,9 +449,9 @@ curl -X POST localhost:3001/png -H 'content-type: application/json' \
       <div class="explorer-panel" role="tabpanel" id="ip-lib" aria-labelledby="it-lib" hidden>
         <h3>Three calls from text to SVG</h3>
         <p>Every tool above is built from the same packages. Parse with positions for error reporting, lay out with ELK.js or WebAssembly, then render with whichever output you need.</p>
-<pre><code class="lang-ts">import { parseGraphiteOrThrow } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
+<pre><code class="lang-ts">import { parseGraphiteOrThrow } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
 
 const diagram = parseGraphiteOrThrow(source);
 const layout = await layoutDiagram(diagram, { direction: 'RIGHT' });
@@ -553,25 +553,25 @@ graphite-autodoc-go internal/store/*.go &gt; store.gr</code></pre>
       <div>
         <h3>Language and layout</h3>
         <ul>
-          <li><span class="pkg">@graphite/core</span>Lexer, parser, AST and error positions</li>
-          <li><span class="pkg">@graphite/layout</span>ELK.js plus sequence, Gantt and mind map layouts</li>
-          <li><span class="pkg">@graphite/layout-wasm</span>Rust layered layout compiled to WebAssembly</li>
+          <li><span class="pkg">@graphitedl/core</span>Lexer, parser, AST and error positions</li>
+          <li><span class="pkg">@graphitedl/layout</span>ELK.js plus sequence, Gantt and mind map layouts</li>
+          <li><span class="pkg">@graphitedl/layout-wasm</span>Rust layered layout compiled to WebAssembly</li>
         </ul>
       </div>
       <div>
         <h3>Renderers</h3>
         <ul>
-          <li><span class="pkg">@graphite/renderer-svg</span>Themes, shapes, icons, LaTeX, accessibility</li>
-          <li><span class="pkg">@graphite/renderer-png, -pdf</span>Raster images and streamed print output</li>
-          <li><span class="pkg">@graphite/renderer-drawio</span>Editable files for diagrams.net and Lucidchart</li>
-          <li><span class="pkg">@graphite/renderer-canvas, -terminal, -json</span>Very large graphs, plain text and raw data</li>
+          <li><span class="pkg">@graphitedl/renderer-svg</span>Themes, shapes, icons, LaTeX, accessibility</li>
+          <li><span class="pkg">@graphitedl/renderer-png, -pdf</span>Raster images and streamed print output</li>
+          <li><span class="pkg">@graphitedl/renderer-drawio</span>Editable files for diagrams.net and Lucidchart</li>
+          <li><span class="pkg">@graphitedl/renderer-canvas, -terminal, -json</span>Very large graphs, plain text and raw data</li>
         </ul>
       </div>
       <div>
         <h3>Tools</h3>
         <ul>
-          <li><span class="pkg">@graphite/cli</span>render, build, check, ai, from-image</li>
-          <li><span class="pkg">@graphite/language-server</span>LSP for any editor</li>
+          <li><span class="pkg">@graphitedl/cli</span>render, build, check, ai, from-image</li>
+          <li><span class="pkg">@graphitedl/language-server</span>LSP for any editor</li>
           <li><span class="pkg">graphite-vscode</span>Highlighting, LSP, preview and exports</li>
           <li><span class="pkg">action.yml</span>GitHub Action for CI</li>
         </ul>
@@ -579,20 +579,20 @@ graphite-autodoc-go internal/store/*.go &gt; store.gr</code></pre>
       <div>
         <h3>Integrations</h3>
         <ul>
-          <li><span class="pkg">@graphite/remark-graphite</span>remark plugin</li>
-          <li><span class="pkg">@graphite/markdown-it-graphite</span>markdown-it plugin</li>
-          <li><span class="pkg">@graphite/web-component</span>The &lt;graphite-diagram&gt; element</li>
-          <li><span class="pkg">@graphite/server</span>HTTP render server with compressed URLs</li>
-          <li><span class="pkg">@graphite/cloud-api</span>Save, version and share diagrams</li>
-          <li><span class="pkg">@graphite/playground</span>Browser editor with live collaboration</li>
+          <li><span class="pkg">@graphitedl/remark-graphite</span>remark plugin</li>
+          <li><span class="pkg">@graphitedl/markdown-it-graphite</span>markdown-it plugin</li>
+          <li><span class="pkg">@graphitedl/web-component</span>The &lt;graphite-diagram&gt; element</li>
+          <li><span class="pkg">@graphitedl/server</span>HTTP render server with compressed URLs</li>
+          <li><span class="pkg">@graphitedl/cloud-api</span>Save, version and share diagrams</li>
+          <li><span class="pkg">@graphitedl/playground</span>Browser editor with live collaboration</li>
         </ul>
       </div>
       <div>
         <h3>Generators</h3>
         <ul>
-          <li><span class="pkg">@graphite/ai</span>Text-to-diagram and image-to-diagram</li>
-          <li><span class="pkg">@graphite/autodoc-typescript</span>Class and traced sequence diagrams</li>
-          <li><span class="pkg">@graphite/autodoc-python, -go</span>Class diagrams from Python and Go</li>
+          <li><span class="pkg">@graphitedl/ai</span>Text-to-diagram and image-to-diagram</li>
+          <li><span class="pkg">@graphitedl/autodoc-typescript</span>Class and traced sequence diagrams</li>
+          <li><span class="pkg">@graphitedl/autodoc-python, -go</span>Class diagrams from Python and Go</li>
         </ul>
       </div>
     </div>

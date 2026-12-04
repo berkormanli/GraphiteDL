@@ -1,7 +1,18 @@
 {
-  "name": "@graphite/autodoc-typescript",
+  "name": "@graphitedl/autodoc-typescript",
   "version": "0.1.0",
   "description": "Auto-generate Graphite diagrams from TypeScript source code",
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/autodoc-typescript#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/autodoc-typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/index.js",
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts",
@@ -14,7 +25,7 @@
   "devDependencies": {
     "tsup": "^8.0.2",
     "@types/node": "^20.12.7",
-    "@graphite/core": "workspace:*",
+    "@graphitedl/core": "workspace:*",
     "vitest": "^1.6.0",
     "typescript": "^5.4.5"
   },
@@ -22,5 +33,11 @@
   "types": "dist/index.d.ts",
   "bin": {
     "graphite-autodoc-ts": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
