@@ -1,13 +1,10 @@
-import { EditorView, basicSetup } from 'codemirror';
-import { javascript } from '@codemirror/lang-javascript';
-import { oneDark } from '@codemirror/theme-one-dark';
 import { parseGraphite } from '@graphite/core';
 import { layoutDiagram } from '@graphite/layout';
 import { renderCanvas } from '@graphite/renderer-canvas';
-import { renderSVG } from '@graphite/renderer-svg';
+import { renderSVG, prepareMath } from '@graphite/renderer-svg';
 import { renderDrawio } from '@graphite/renderer-drawio';
-import { GraphiteAI } from '@graphite/ai';
-import '@graphite/web-component';
+import { GraphiteAI, GenerationResult } from '@graphite/ai';
+import { mountGraphiteEditor } from '@graphite/editor';
 
 import * as Y from 'yjs';
 import { WebrtcProvider } from 'y-webrtc';
@@ -25,7 +22,6 @@ style server {
 }
 `;
 
-const diagramEl = document.getElementById('diagram') as any;
 const canvasEl = document.getElementById('canvas-renderer') as HTMLCanvasElement;
 const themeSelect = document.getElementById('theme-select') as HTMLSelectElement;
 const rendererSelect = document.getElementById('renderer-select') as HTMLSelectElement;
@@ -46,11 +42,11 @@ const aiSettingsSave = document.getElementById('ai-settings-save') as HTMLButton
 const aiSettingsCancel = document.getElementById('ai-settings-cancel') as HTMLButtonElement;
 const aiPromptInput = document.getElementById('ai-prompt') as HTMLInputElement;
 const aiGenerateBtn = document.getElementById('ai-generate-btn') as HTMLButtonElement;
+const aiEditBtn = document.getElementById('ai-edit-btn') as HTMLButtonElement;
 
 const aiImageBtn = document.getElementById('ai-image-btn') as HTMLButtonElement;
 const aiImageInput = document.getElementById('ai-image-input') as HTMLInputElement;
 const exportSelect = document.getElementById('export-select') as HTMLSelectElement;
-const errorBar = document.getElementById('error-bar') as HTMLDivElement;
 const shareVersion = document.getElementById('share-version') as HTMLSpanElement;
 
 const aiKeyInput = document.getElementById('ai-key') as HTMLInputElement;
@@ -66,18 +62,6 @@ const saveEditToken = (id: string, token: string) => {
   localStorage.setItem('graphite-edit-tokens', JSON.stringify(editTokens));
 };
 
-function showErrors(source: string) {
-  const { errors } = parseGraphite(source);
-  if (errors.length === 0) {
-    errorBar.style.display = 'none';
-    errorBar.textContent = '';
-    return;
-  }
-  const e = errors[0];
-  errorBar.textContent = `${e.line !== undefined ? `Line ${e.line}:${e.column ?? 0} — ` : ''}${e.message}${errors.length > 1 ? ` (+${errors.length - 1} more)` : ''}`;
-  errorBar.style.display = 'block';
-}
-
 const ydoc = new Y.Doc();
 const ytext = ydoc.getText('codemirror');
 let provider: WebrtcProvider | null = null;
@@ -85,30 +69,30 @@ let provider: WebrtcProvider | null = null;
 let currentRenderer: 'svg' | 'canvas' = 'svg';
 
 // Initialize Editor
-const editor = new EditorView({
-  extensions: [
-    basicSetup,
-    javascript(),
-    oneDark,
-    yCollab(ytext, null),
-    EditorView.updateListener.of((update) => {
-      if (update.docChanged) {
-        const source = ytext.toString();
-        showErrors(source);
-        if (currentRenderer === 'svg') {
-          diagramEl.src = source;
-        } else {
-          updateCanvas();
-        }
-        shareContainer.style.display = 'none';
-      }
-    })
-  ],
-  parent: document.getElementById('editor')!
-});
+// The editor owns the source pane, the error bar and the SVG preview; Yjs keeps the
+// document in sync with collaborators (remote edits arrive through yCollab).
+const editor = mountGraphiteEditor(
+  {
+    code: document.getElementById('editor')!,
+    preview: document.getElementById('diagram'),
+    errors: document.getElementById('error-bar')
+  },
+  {
+    value: ytext.toString(),
+    theme: 'dark',
+    extensions: [yCollab(ytext, null)],
+    onChange: () => {
+      if (currentRenderer === 'canvas') updateCanvas();
+      shareContainer.style.display = 'none';
+    }
+  }
+);
+const diagramEl = editor.diagram!;
+// The source pane stays dark; the theme picker only changes the diagram
+diagramEl.theme = themeSelect.value as 'light' | 'dark';
 
 async function updateCanvas() {
-  const source = ytext.toString();
+  const source = editor.getValue();
   if (!source.trim()) return;
 
   try {
@@ -134,7 +118,7 @@ rendererSelect.onchange = () => {
   if (currentRenderer === 'svg') {
     diagramEl.style.display = 'block';
     canvasEl.style.display = 'none';
-    diagramEl.src = ytext.toString();
+    editor.refreshPreview();
   } else {
     diagramEl.style.display = 'none';
     canvasEl.style.display = 'block';
@@ -156,8 +140,6 @@ async function loadInitial() {
         if (ytext.toString() === '') {
           ytext.insert(0, data.source);
         }
-        if (currentRenderer === 'svg') diagramEl.src = ytext.toString();
-        else updateCanvas();
         return;
       }
     } catch (e) {
@@ -168,8 +150,6 @@ async function loadInitial() {
   if (ytext.toString() === '') {
     ytext.insert(0, initialSource);
   }
-  if (currentRenderer === 'svg') diagramEl.src = ytext.toString();
-  else updateCanvas();
 }
 
 loadInitial();
@@ -203,7 +183,8 @@ aiSettingsSave.onclick = () => {
   aiSettingsModal.style.display = 'none';
 };
 
-aiGenerateBtn.onclick = async () => {
+/** Run an AI request from the prompt box, showing progress on the button that started it. */
+async function runAI(button: HTMLButtonElement, request: (ai: GraphiteAI, prompt: string) => Promise<GenerationResult>) {
   if (!graphiteAI) {
     alert("Please configure your AI Settings (API Key) first!");
     aiSettingsBtn.click();
@@ -213,24 +194,31 @@ aiGenerateBtn.onclick = async () => {
   const prompt = aiPromptInput.value.trim();
   if (!prompt) return;
 
-  aiGenerateBtn.innerText = 'Thinking...';
-  aiGenerateBtn.disabled = true;
+  const label = button.innerText;
+  button.innerText = 'Thinking...';
+  aiGenerateBtn.disabled = aiEditBtn.disabled = true;
 
   try {
-    const result = await graphiteAI.generateDiagram(prompt);
-    replaceSource(result);
+    const result = await request(graphiteAI, prompt);
+    replaceSource(result.source);
     aiPromptInput.value = '';
+    if (!result.valid) {
+      alert(`The AI result still has errors:\n${result.errors.join('\n')}`);
+    }
   } catch (e: any) {
     alert(`AI Error: ${e.message}`);
   } finally {
-    aiGenerateBtn.innerText = 'Ask AI';
-    aiGenerateBtn.disabled = false;
+    button.innerText = label;
+    aiGenerateBtn.disabled = aiEditBtn.disabled = false;
   }
-};
+}
 
+aiGenerateBtn.onclick = () => runAI(aiGenerateBtn, (ai, prompt) => ai.generate(prompt));
+aiEditBtn.onclick = () => runAI(aiEditBtn, (ai, prompt) => ai.editDiagram(editor.getValue(), prompt));
+
+/** Replace the whole source as one undoable edit (also synced to collaborators). */
 function replaceSource(source: string) {
-  ytext.delete(0, ytext.length);
-  ytext.insert(0, source);
+  editor.setValue(source);
 }
 
 aiImageBtn.onclick = () => {
@@ -305,7 +293,7 @@ exportSelect.onchange = async () => {
   const format = exportSelect.value;
   exportSelect.value = '';
   if (!format) return;
-  const source = ytext.toString();
+  const source = editor.getValue();
   if (format === 'gr') {
     download(source, 'diagram.gr', 'text/plain');
     return;
@@ -316,7 +304,7 @@ exportSelect.onchange = async () => {
     return;
   }
   try {
-    const layout = await layoutDiagram(diagram);
+    const [layout] = await Promise.all([layoutDiagram(diagram), prepareMath(diagram)]);
     const theme = themeSelect.value as 'light' | 'dark';
     if (format === 'drawio') {
       download(renderDrawio(diagram, layout, { theme }), 'diagram.drawio', 'application/vnd.jgraph.mxfile+xml');
@@ -335,7 +323,7 @@ exportSelect.onchange = async () => {
 
 // Share logic: the first share creates a permanent link, later shares publish new versions
 shareBtn.onclick = async () => {
-  const source = ytext.toString();
+  const source = editor.getValue();
   shareBtn.innerText = 'Saving...';
   shareBtn.disabled = true;
 
@@ -393,7 +381,7 @@ let debugIndex = -1;
 let autoPlayInterval: any = null;
 
 function updateDebugInfo() {
-  const source = ytext.toString();
+  const source = editor.getValue();
   try {
     const { diagram } = parseGraphite(source);
     const ids = new Set<string>();

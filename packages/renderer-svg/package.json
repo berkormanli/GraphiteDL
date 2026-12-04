@@ -8,6 +8,11 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "browser": {
+        "types": "./dist/index.browser.d.ts",
+        "import": "./dist/index.browser.mjs",
+        "require": "./dist/index.browser.js"
+      },
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     }
@@ -16,8 +21,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts",
-    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "build": "tsup src/index.ts src/index.browser.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts src/index.browser.ts --format cjs,esm --dts --watch",
     "lint": "eslint src/**/*.ts",
     "test": "vitest run"
   },

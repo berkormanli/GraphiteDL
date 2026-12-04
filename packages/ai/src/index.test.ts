@@ -1,9 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 import { GraphiteAI, ChatClient, cleanResponse, detectImageMimeType, validateGraphite, GRAPHITE_SYSTEM_PROMPT } from './index';
 
-function stubClient(replies: string[]) {
+function stubClient(replies: string[], usage?: { prompt_tokens: number; completion_tokens: number; total_tokens?: number }) {
   const create = vi.fn(async (_body: any) => ({
-    choices: [{ message: { content: replies.shift() ?? '' } }]
+    choices: [{ message: { content: replies.shift() ?? '' } }],
+    usage
   }));
   const client: ChatClient = { chat: { completions: { create } } };
   return { client, create };
@@ -137,5 +138,74 @@ describe('GraphiteAI', () => {
       expect(result.valid).toBe(true);
       expect(result.repairs).toBe(1);
     });
+  });
+
+  describe('editDiagram', () => {
+    it('sends the current source and the instruction, and returns the updated source', async () => {
+      const { client, create } = stubClient(['flowchart { api -> cache -> db }']);
+      const ai = new GraphiteAI({ client });
+
+      const result = await ai.editDiagram('flowchart { api -> db }', 'put a cache between api and db');
+
+      expect(result).toMatchObject({ source: 'flowchart { api -> cache -> db }', valid: true, repairs: 0 });
+      const request = create.mock.calls[0][0].messages[1].content;
+      expect(request).toContain('flowchart { api -> db }');
+      expect(request).toContain('put a cache between api and db');
+      expect(request).toContain('complete updated source');
+    });
+
+    it('repairs an edit that does not parse', async () => {
+      const { client, create } = stubClient(['flowchart { a -> ', 'flowchart { a -> b }']);
+      const ai = new GraphiteAI({ client });
+      const result = await ai.editDiagram('flowchart { a }', 'connect a to b');
+      expect(result.valid).toBe(true);
+      expect(result.repairs).toBe(1);
+      expect(create).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe('language', () => {
+    it('asks for labels in the configured language', async () => {
+      const { client, create } = stubClient(['a -> b']);
+      const ai = new GraphiteAI({ client, language: 'Turkish' });
+      await ai.generate('onay akışı');
+      expect(create.mock.calls[0][0].messages[1].content).toContain('in Turkish');
+    });
+
+    it('lets a call override the configured language', async () => {
+      const { client, create } = stubClient(['a -> b']);
+      const ai = new GraphiteAI({ client, language: 'Turkish' });
+      await ai.editDiagram('a -> b', 'rename b', { language: 'English' });
+      const request = create.mock.calls[0][0].messages[1].content;
+      expect(request).toContain('in English');
+      expect(request).not.toContain('Turkish');
+    });
+
+    it('adds no language instruction by default', async () => {
+      const { client, create } = stubClient(['a -> b']);
+      const ai = new GraphiteAI({ client });
+      await ai.generate('x');
+      expect(create.mock.calls[0][0].messages[1].content).not.toContain('Write every label');
+    });
+  });
+
+  describe('usage', () => {
+    it('adds up token usage across repairs', async () => {
+      const { client } = stubClient(['erd { users {', 'erd { users { pk id: integer } }'], { prompt_tokens: 100, completion_tokens: 20 });
+      const ai = new GraphiteAI({ client });
+      const result = await ai.generate('users table');
+      expect(result.usage).toEqual({ promptTokens: 200, completionTokens: 40, totalTokens: 240 });
+    });
+
+    it('is null when the provider reports no usage', async () => {
+      const { client } = stubClient(['a -> b']);
+      const ai = new GraphiteAI({ client });
+      expect((await ai.generate('x')).usage).toBeNull();
+    });
+  });
+
+  it('rejects when there is neither an apiKey nor a client', async () => {
+    const ai = new GraphiteAI({});
+    await expect(ai.generate('x')).rejects.toThrow('apiKey or a client');
   });
 });

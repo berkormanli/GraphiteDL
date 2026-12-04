@@ -48,6 +48,12 @@
       flex: 1;
       overflow: auto;
     }
+    #editor .cm-editor {
+      min-height: 100%;
+    }
+    #error-bar[hidden] {
+      display: none;
+    }
     graphite-diagram {
       background: white;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
@@ -86,8 +92,9 @@
       </div>
       
       <div id="ai-container" style="padding: 10px 20px; background: #f0f0f0; border-bottom: 1px solid #ddd; display: flex; gap: 10px; align-items: center;">
-        <input type="text" id="ai-prompt" placeholder="Describe your diagram (e.g. 'microservices architecture with 3 nodes')..." style="flex: 1; padding: 8px;" />
+        <input type="text" id="ai-prompt" placeholder="Describe a new diagram, or a change to the current one (e.g. 'add a cache in front of the database')" style="flex: 1; padding: 8px;" />
         <button id="ai-generate-btn" style="padding: 8px 15px; background: #007acc; color: white; border: none; border-radius: 4px; cursor: pointer;">Ask AI</button>
+        <button id="ai-edit-btn" title="Apply the prompt as a change to the current diagram" style="padding: 8px 15px;">Edit with AI</button>
         <button id="ai-image-btn" title="Turn a photo, sketch or screenshot of a diagram into Graphite source" style="padding: 8px 15px;">From image…</button>
         <input type="file" id="ai-image-input" accept="image/png,image/jpeg,image/webp,image/gif" style="display: none;" />
       </div>
@@ -117,7 +124,7 @@
         <span id="share-version" style="margin-left: 8px; color: #555;"></span>
       </div>
       <div id="editor"></div>
-      <div id="error-bar" role="status" aria-live="polite" style="display: none; padding: 6px 20px; background: #fdecea; color: #8a1c1c; font-family: ui-monospace, monospace; font-size: 12px; border-top: 1px solid #f5c2c0;"></div>
+      <div id="error-bar" role="status" aria-live="polite" hidden style="padding: 6px 20px; background: #fdecea; color: #8a1c1c; font-family: ui-monospace, monospace; font-size: 12px; border-top: 1px solid #f5c2c0;"></div>
     </div>
     <div class="preview-pane" id="preview-container">
       <graphite-diagram id="diagram" theme="light"></graphite-diagram>

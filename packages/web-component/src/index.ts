@@ -2,7 +2,7 @@ import { LitElement, html, css, PropertyValues } from 'lit';
 import { customElement, property, state, query } from 'lit/decorators.js';
 import { parseGraphite } from '@graphite/core';
 import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
+import { renderSVG, prepareMath } from '@graphite/renderer-svg';
 import morphdom from 'morphdom';
 
 @customElement('graphite-diagram')
@@ -71,7 +71,7 @@ export class GraphiteDiagramElement extends LitElement {
         throw new Error(`${e.kind === 'lexing' ? 'Lexing' : 'Parsing'} error${where}: ${e.message}`);
       }
 
-      const layoutData = await layoutDiagram(diagram);
+      const [layoutData] = await Promise.all([layoutDiagram(diagram), prepareMath(diagram)]);
       const newSvgContent = renderSVG(diagram, layoutData, { 
         theme: this.theme,
         activeElementId: this.activeElementId
