@@ -1,7 +1,18 @@
 {
-  "name": "@graphite/renderer-canvas",
-  "version": "0.0.1",
+  "name": "@graphitedl/renderer-canvas",
+  "version": "0.1.0",
   "description": "High-performance HTML5 Canvas renderer for Graphite",
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/renderer-canvas#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/renderer-canvas"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -11,11 +22,17 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@graphite/core": "workspace:*"
+    "@graphitedl/core": "workspace:^"
   },
   "devDependencies": {
     "tsup": "^8.0.2",
     "typescript": "^5.4.5",
     "vitest": "^1.6.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

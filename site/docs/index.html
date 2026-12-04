@@ -126,8 +126,8 @@
   <h2 id="how-it-works">How a diagram is rendered</h2>
   <p>Every tool in GraphiteDL runs the same three steps, and each step is its own package you can use directly.</p>
   <ol>
-    <li><strong>Parse.</strong> <code>@graphite/core</code> turns source text into a typed diagram. Errors carry a line and column, which is what the CLI, the language server and the playground show you.</li>
-    <li><strong>Lay out.</strong> <code>@graphite/layout</code> computes positions and edge routes. Graph-shaped diagrams use ELK.js, or a Rust/WebAssembly engine for very large flat graphs; sequence, Gantt and mind map diagrams have dedicated layouts.</li>
+    <li><strong>Parse.</strong> <code>@graphitedl/core</code> turns source text into a typed diagram. Errors carry a line and column, which is what the CLI, the language server and the playground show you.</li>
+    <li><strong>Lay out.</strong> <code>@graphitedl/layout</code> computes positions and edge routes. Graph-shaped diagrams use ELK.js, or a Rust/WebAssembly engine for very large flat graphs; sequence, Gantt and mind map diagrams have dedicated layouts.</li>
     <li><strong>Render.</strong> A renderer turns the diagram and its layout into output: SVG, PNG, PDF, draw.io, Canvas, terminal text or JSON.</li>
   </ol>
   <figure class="figure" style="margin-bottom:24px">

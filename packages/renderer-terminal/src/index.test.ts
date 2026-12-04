@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import renderer, { renderToAscii, renderToAnsi } from '../src/index';
 import * as ansiColors from '../src/ansi-colors';
 import * as boxDrawing from '../src/box-drawing';
-import type { GraphiteDiagram } from '@graphite/core';
+import type { GraphiteDiagram } from '@graphitedl/core';
 
 function createMockDiagram(): GraphiteDiagram {
   return {

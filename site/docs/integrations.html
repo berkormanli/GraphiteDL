@@ -89,10 +89,10 @@ sequence {
 ```</code></pre>
 
   <h3 id="remark">remark</h3>
-  <p><code>@graphite/remark-graphite</code> renders each block to inline SVG while the Markdown is processed. Blocks that fail to parse are replaced with a visible error box, so a typo doesn't break the whole page.</p>
+  <p><code>@graphitedl/remark-graphite</code> renders each block to inline SVG while the Markdown is processed. Blocks that fail to parse are replaced with a visible error box, so a typo doesn't break the whole page.</p>
 <pre><code class="lang-ts">import { remark } from 'remark';
 import remarkHtml from 'remark-html';
-import remarkGraphite from '@graphite/remark-graphite';
+import remarkGraphite from '@graphitedl/remark-graphite';
 
 const html = String(
   await remark()
@@ -103,7 +103,7 @@ const html = String(
   <p>Rendered diagrams are wrapped in <code>&lt;div class="graphite-diagram"&gt;</code> for styling.</p>
 
   <h3 id="markdown-it">markdown-it</h3>
-  <p>markdown-it renders synchronously, so <code>@graphite/markdown-it-graphite</code> offers a mode for each situation:</p>
+  <p>markdown-it renders synchronously, so <code>@graphitedl/markdown-it-graphite</code> offers a mode for each situation:</p>
   <table>
     <thead><tr><th>Mode</th><th>Output</th><th>Best for</th></tr></thead>
     <tbody>
@@ -113,7 +113,7 @@ const html = String(
     </tbody>
   </table>
 <pre><code class="lang-ts">import MarkdownIt from 'markdown-it';
-import markdownItGraphite, { renderMarkdown } from '@graphite/markdown-it-graphite';
+import markdownItGraphite, { renderMarkdown } from '@graphitedl/markdown-it-graphite';
 
 // Inline SVG: render, then await the diagrams
 const md = new MarkdownIt().use(markdownItGraphite, { theme: 'dark' });
@@ -125,9 +125,9 @@ new MarkdownIt().use(markdownItGraphite, { mode: 'image', serverUrl: 'https://di
 
   <!-- ===== Web component ===== -->
   <h2 id="web-component">Web component</h2>
-  <p><code>@graphite/web-component</code> defines <code>&lt;graphite-diagram&gt;</code>. It parses, lays out and renders in the browser, with no server involved.</p>
+  <p><code>@graphitedl/web-component</code> defines <code>&lt;graphite-diagram&gt;</code>. It parses, lays out and renders in the browser, with no server involved.</p>
 <pre><code class="lang-html">&lt;script type="module"&gt;
-  import '@graphite/web-component';
+  import '@graphitedl/web-component';
 &lt;/script&gt;
 
 &lt;graphite-diagram theme="dark" src='
@@ -163,7 +163,7 @@ new MarkdownIt().use(markdownItGraphite, { mode: 'image', serverUrl: 'https://di
     <li><strong>Graphite: Show Preview</strong> opens a live preview beside the editor that follows your colour theme. Drag a node to pin it: the extension writes <code>[x: …, y: …]</code> into the source.</li>
     <li><strong>Graphite: Export SVG</strong> and <strong>Graphite: Export draw.io</strong> save the current diagram.</li>
   </ul>
-  <p>The language features come from <code>@graphite/language-server</code>, a standard LSP server you can wire into any editor that speaks the protocol.</p>
+  <p>The language features come from <code>@graphitedl/language-server</code>, a standard LSP server you can wire into any editor that speaks the protocol.</p>
 
   <!-- ===== GitHub Action ===== -->
   <h2 id="github-action">GitHub Action</h2>
@@ -228,7 +228,7 @@ jobs:
 
   <!-- ===== Render server ===== -->
   <h2 id="render-server">Render server</h2>
-  <p><code>@graphite/server</code> is a small <a href="https://hono.dev">Hono</a> app that renders source over HTTP. Start it with <code>pnpm server</code>; it listens on port 3001, or on <code>PORT</code>.</p>
+  <p><code>@graphitedl/server</code> is a small <a href="https://hono.dev">Hono</a> app that renders source over HTTP. Start it with <code>pnpm server</code>; it listens on port 3001, or on <code>PORT</code>.</p>
   <table>
     <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
     <tbody>
@@ -242,14 +242,14 @@ jobs:
   <p>Syntax errors return <code>400</code> with <code>{ "error": "Parsing error (line 3, column 5): …" }</code>. PDFs are streamed straight from PDFKit, other formats are sent in chunks, and requests are capped at 256 K characters of source and 40 million PNG pixels.</p>
   <h3 id="compressed-urls">Compressed URLs</h3>
   <p>Because the whole diagram is in the URL, an image link never goes stale and needs no database. Build one with <code>encodeSource</code>:</p>
-<pre><code class="lang-ts">import { encodeSource } from '@graphite/markdown-it-graphite';
+<pre><code class="lang-ts">import { encodeSource } from '@graphitedl/markdown-it-graphite';
 
 const url = `https://diagrams.example.com/render/${encodeSource(source)}?format=svg`;
 // ![Architecture](https://diagrams.example.com/render/eJxLT…)</code></pre>
 
   <!-- ===== Cloud API ===== -->
   <h2 id="cloud-api">Cloud API</h2>
-  <p><code>@graphite/cloud-api</code> saves, versions and shares diagrams behind short, permanent links. Start it with <code>pnpm cloud</code> on port 3002. Diagrams are kept in memory unless <code>GRAPHITE_CLOUD_DATA</code> points at a JSON file.</p>
+  <p><code>@graphitedl/cloud-api</code> saves, versions and shares diagrams behind short, permanent links. Start it with <code>pnpm cloud</code> on port 3002. Diagrams are kept in memory unless <code>GRAPHITE_CLOUD_DATA</code> points at a JSON file.</p>
   <table>
     <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
     <tbody>

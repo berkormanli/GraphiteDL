@@ -1,8 +1,8 @@
 {
-  "name": "@graphite/cloud-api",
+  "name": "@graphitedl/cloud-api",
   "version": "0.0.1",
-  "description": "Cloud backend for saving, versioning and sharing Graphite diagrams",
   "private": true,
+  "description": "Cloud backend for saving, versioning and sharing Graphite diagrams",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",

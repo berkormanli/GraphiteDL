@@ -1,7 +1,7 @@
 import { deflateSync } from 'zlib';
-import { parseGraphiteOrThrow } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
+import { parseGraphiteOrThrow } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
 
 /**
  * markdown-it plugin for ```graphite fences.
@@ -12,7 +12,7 @@ import { renderSVG } from '@graphite/renderer-svg';
  *  - `placeholder` (default): `<div class="graphite-diagram" data-source="…">` that a
  *    client script (or {@link renderMarkdown}) replaces with the rendered SVG.
  *  - `component`: a `<graphite-diagram>` element rendered in the browser by
- *    `@graphite/web-component`.
+ *    `@graphitedl/web-component`.
  *  - `image`: an `<img>` pointing at a Graphite render server
  *    (`GET /render/:compressed`), ideal for static sites and READMEs.
  *

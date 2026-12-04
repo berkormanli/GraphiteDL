@@ -10,7 +10,7 @@ import {
   type RenderOptions
 } from '../src/ascii-renderer';
 import { BoxDrawing } from '../src/box-drawing';
-import type { GraphiteDiagram } from '@graphite/core';
+import type { GraphiteDiagram } from '@graphitedl/core';
 
 function createMockDiagram(type: string = 'flowchart'): GraphiteDiagram {
   return {

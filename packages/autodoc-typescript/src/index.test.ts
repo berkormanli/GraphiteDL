@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { join } from 'path';
-import { parseGraphite } from '@graphite/core';
+import { parseGraphite } from '@graphitedl/core';
 import { generateClassDiagram, generateGraphite, generateSequenceDiagram, formatType } from './index';
 
 const fixture = join(__dirname, '__fixtures__', 'shop.ts');

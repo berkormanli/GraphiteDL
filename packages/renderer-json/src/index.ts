@@ -1,4 +1,4 @@
-import { GraphiteDiagram, Renderer, RenderOptions } from '@graphite/core';
+import { GraphiteDiagram, Renderer, RenderOptions } from '@graphitedl/core';
 
 export const jsonRenderer: Renderer = {
   name: 'json',

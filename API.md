@@ -11,12 +11,12 @@
 
 ## Core API
 
-### `@graphite/core`
+### `@graphitedl/core`
 
 The core package provides lexer, parser, and AST definitions.
 
 ```typescript
-import { parseGraphite, parseGraphiteOrThrow, GraphiteLexer, GraphiteParser } from '@graphite/core';
+import { parseGraphite, parseGraphiteOrThrow, GraphiteLexer, GraphiteParser } from '@graphitedl/core';
 ```
 
 ### `parseGraphite(source: string): GraphiteParseResult`
@@ -102,10 +102,10 @@ parser.errors.forEach(err => {
 
 ## Layout API
 
-### `@graphite/layout`
+### `@graphitedl/layout`
 
 ```typescript
-import { layoutDiagram } from '@graphite/layout';
+import { layoutDiagram } from '@graphitedl/layout';
 ```
 
 ### `layoutDiagram(diagram: GraphiteDiagram, options?: LayoutOptions): Promise<LayoutData>`
@@ -163,7 +163,7 @@ interface Renderer<T> {
 ### SVG Renderer
 
 ```typescript
-import { renderSVG } from '@graphite/renderer-svg';
+import { renderSVG } from '@graphitedl/renderer-svg';
 
 // Basic usage
 const svg = renderSVG(diagram, layoutData);
@@ -177,7 +177,7 @@ const darkSvg = renderSVG(diagram, layoutData, {
 ### PNG Renderer
 
 ```typescript
-import { pngRenderer } from '@graphite/renderer-png';
+import { pngRenderer } from '@graphitedl/renderer-png';
 
 const pngBuffer = await pngRenderer.render(diagram, layoutData, {
   theme: 'dark' // optional, defaults to 'light'
@@ -191,7 +191,7 @@ const pngBuffer = await pngRenderer.render(diagram, layoutData, {
 ### draw.io Renderer
 
 ```typescript
-import { renderDrawio, drawioRenderer } from '@graphite/renderer-drawio';
+import { renderDrawio, drawioRenderer } from '@graphitedl/renderer-drawio';
 
 const xml = renderDrawio(diagram, layoutData, { theme: 'light', pageName: 'Architecture' });
 // Opens in draw.io / diagrams.net; Lucidchart imports it via "Import > draw.io".
@@ -200,7 +200,7 @@ const xml = renderDrawio(diagram, layoutData, { theme: 'light', pageName: 'Archi
 ### PDF Renderer
 
 ```typescript
-import { pdfRenderer, renderPDFStream } from '@graphite/renderer-pdf';
+import { pdfRenderer, renderPDFStream } from '@graphitedl/renderer-pdf';
 
 // Streaming: pipe pages to a file or HTTP response as they are produced
 renderPDFStream(diagram, layoutData).pipe(res);
@@ -218,7 +218,7 @@ const pdfBuffer = await pdfRenderer.render(diagram, layoutData, {
 ### Canvas Renderer
 
 ```typescript
-import { renderCanvas } from '@graphite/renderer-canvas';
+import { renderCanvas } from '@graphitedl/renderer-canvas';
 
 const canvas = document.getElementById('my-canvas');
 const ctx = canvas.getContext('2d');
@@ -232,7 +232,7 @@ renderCanvas(diagram, layoutData, ctx, {
 ### Terminal Renderer
 
 ```typescript
-import { renderToAscii, renderToAnsi } from '@graphite/renderer-terminal';
+import { renderToAscii, renderToAnsi } from '@graphitedl/renderer-terminal';
 
 // ASCII output
 const ascii = renderToAscii(diagram, layoutData, {
@@ -251,7 +251,7 @@ console.log(ansi);
 ### JSON Renderer
 
 ```typescript
-import { jsonRenderer } from '@graphite/renderer-json';
+import { jsonRenderer } from '@graphitedl/renderer-json';
 
 const json = jsonRenderer.render(diagram, layoutData);
 console.log(JSON.stringify(json, null, 2));
@@ -415,9 +415,9 @@ interface LayoutEdge {
 ## Complete Example
 
 ```typescript
-import { parseGraphiteOrThrow } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
+import { parseGraphiteOrThrow } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
 
 async function renderDiagram(source: string): Promise<string> {
   // 1. Parse (throws with line/column on syntax errors)
@@ -468,7 +468,7 @@ interface ParserError {
 
 ## Token Types
 
-Available tokens from `@graphite/core`:
+Available tokens from `@graphitedl/core`:
 
 ```typescript
 export const WhiteSpace;
@@ -499,15 +499,15 @@ export const // ... and more
 
 | Package | Main exports |
 | --- | --- |
-| `@graphite/cli` | `renderFile`, `renderDiagram`, `loadDiagram`, `resolveImports`, `build`, `checkFile`, `findGraphiteFiles`, `createProgram` |
-| `@graphite/server` | `app` (Hono), `processGraphite`, `renderToStream`, `startServer` |
-| `@graphite/cloud-api` | `createApp({ store, publicUrl })`, `MemoryStore`, `FileStore`, `startServer` |
-| `@graphite/ai` | `GraphiteAI` (`generate`, `generateDiagram`, `fixDiagram`, `imageToDiagram`), `validateGraphite`, `cleanResponse` |
-| `@graphite/language-server` | `analyze`, `hoverAt`, `definitionAt`, `referencesAt`, `completionsAt`, `documentSymbols` (from `src/analysis.ts`) |
-| `@graphite/markdown-it-graphite` | default plugin, `renderMarkdown`, `encodeSource` |
-| `@graphite/remark-graphite` | default plugin |
-| `@graphite/web-component` | `<graphite-diagram>` (`GraphiteDiagramElement`) |
-| `@graphite/autodoc-typescript` | `generateClassDiagram`, `generateSequenceDiagram` |
-| `@graphite/autodoc-python` | `generateGraphiteFromPython`, `extractPythonClasses` |
-| `@graphite/autodoc-go` | `generateGraphiteFromGo`, `extractGoTypes` |
-| `@graphite/layout-wasm` | `layout_graph_wasm`, `layout_graph_wasm_with_options` |
+| `@graphitedl/cli` | `renderFile`, `renderDiagram`, `loadDiagram`, `resolveImports`, `build`, `checkFile`, `findGraphiteFiles`, `createProgram` |
+| `@graphitedl/server` | `app` (Hono), `processGraphite`, `renderToStream`, `startServer` |
+| `@graphitedl/cloud-api` | `createApp({ store, publicUrl })`, `MemoryStore`, `FileStore`, `startServer` |
+| `@graphitedl/ai` | `GraphiteAI` (`generate`, `generateDiagram`, `fixDiagram`, `imageToDiagram`), `validateGraphite`, `cleanResponse` |
+| `@graphitedl/language-server` | `analyze`, `hoverAt`, `definitionAt`, `referencesAt`, `completionsAt`, `documentSymbols` (from `src/analysis.ts`) |
+| `@graphitedl/markdown-it-graphite` | default plugin, `renderMarkdown`, `encodeSource` |
+| `@graphitedl/remark-graphite` | default plugin |
+| `@graphitedl/web-component` | `<graphite-diagram>` (`GraphiteDiagramElement`) |
+| `@graphitedl/autodoc-typescript` | `generateClassDiagram`, `generateSequenceDiagram` |
+| `@graphitedl/autodoc-python` | `generateGraphiteFromPython`, `extractPythonClasses` |
+| `@graphitedl/autodoc-go` | `generateGraphiteFromGo`, `extractGoTypes` |
+| `@graphitedl/layout-wasm` | `layout_graph_wasm`, `layout_graph_wasm_with_options` |

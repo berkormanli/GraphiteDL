@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'child_process';
 import { join } from 'path';
-import { parseGraphite } from '@graphite/core';
+import { parseGraphite } from '@graphitedl/core';
 import { extractGoTypes, generateGraphiteFromGo, typesToGraphite, formatType, GoTypeInfo } from './index';
 
 const fixture = join(__dirname, '__fixtures__', 'zoo.go');

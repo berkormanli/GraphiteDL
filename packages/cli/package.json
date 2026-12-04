@@ -1,7 +1,19 @@
 {
-  "name": "@graphite/cli",
+  "name": "@graphitedl/cli",
   "version": "0.1.0",
   "description": "CLI tool for Graphite diagramming language",
+  "keywords": [],
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "bin": {
     "graphite": "dist/index.js"
   },
@@ -14,21 +26,18 @@
     "lint": "eslint src/**/*.ts",
     "test": "vitest run"
   },
-  "keywords": [],
-  "author": "",
-  "license": "MIT",
   "dependencies": {
-    "@graphite/core": "workspace:*",
-    "@graphite/layout": "workspace:*",
-    "@graphite/renderer-svg": "workspace:*",
-    "@graphite/renderer-json": "workspace:*",
-    "@graphite/renderer-png": "workspace:*",
-    "@graphite/renderer-pdf": "workspace:*",
-    "@graphite/renderer-terminal": "workspace:*",
+    "@graphitedl/core": "workspace:^",
+    "@graphitedl/layout": "workspace:^",
+    "@graphitedl/renderer-svg": "workspace:^",
+    "@graphitedl/renderer-json": "workspace:^",
+    "@graphitedl/renderer-png": "workspace:^",
+    "@graphitedl/renderer-pdf": "workspace:^",
+    "@graphitedl/renderer-terminal": "workspace:^",
     "commander": "^12.0.0",
     "chokidar": "^3.6.0",
-    "@graphite/renderer-drawio": "workspace:*",
-    "@graphite/ai": "workspace:*"
+    "@graphitedl/renderer-drawio": "workspace:^",
+    "@graphitedl/ai": "workspace:^"
   },
   "devDependencies": {
     "tsup": "^8.0.2",
@@ -41,5 +50,11 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

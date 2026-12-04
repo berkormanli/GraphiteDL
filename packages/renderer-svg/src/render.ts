@@ -1,4 +1,4 @@
-import { GraphiteDiagram, Renderer, RenderOptions, LayoutDecoration, resolveDecorationColor } from '@graphite/core';
+import { GraphiteDiagram, Renderer, RenderOptions, LayoutDecoration, resolveDecorationColor } from '@graphitedl/core';
 
 /** Turns a `$...$` label into SVG markup, or returns '' when it cannot. */
 export type MathRenderer = (text: string) => string;

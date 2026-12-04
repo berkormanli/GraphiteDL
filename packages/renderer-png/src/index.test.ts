@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { GraphiteDiagram } from '@graphite/core';
+import type { GraphiteDiagram } from '@graphitedl/core';
 
 const mockRenderSvg = vi.fn().mockReturnValue('<svg>mock</svg>');
 const mockResvgRender = vi.fn().mockReturnValue({
@@ -7,7 +7,7 @@ const mockResvgRender = vi.fn().mockReturnValue({
   asSvg: vi.fn().mockReturnValue('<svg>resvg</svg>')
 });
 
-vi.mock('@graphite/renderer-svg', () => ({
+vi.mock('@graphitedl/renderer-svg', () => ({
   renderSVG: mockRenderSvg
 }));
 

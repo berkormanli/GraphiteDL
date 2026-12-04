@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { jsonRenderer } from '../src/index';
-import type { GraphiteDiagram } from '@graphite/core';
+import type { GraphiteDiagram } from '@graphitedl/core';
 
 function createMockDiagram(type: GraphiteDiagram['type'] = 'flowchart', elements: any[] = []): GraphiteDiagram {
   return { type, elements };

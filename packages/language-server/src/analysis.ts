@@ -1,4 +1,4 @@
-import { GraphiteLexer, parseGraphite, IdentifierLike, LSquare, RSquare, Colon, Comma, GraphiteDiagram, DIAGRAM_TYPES } from '@graphite/core';
+import { GraphiteLexer, parseGraphite, IdentifierLike, LSquare, RSquare, Colon, Comma, GraphiteDiagram, DIAGRAM_TYPES } from '@graphitedl/core';
 import { tokenMatcher } from 'chevrotain';
 import type { IToken } from 'chevrotain';
 

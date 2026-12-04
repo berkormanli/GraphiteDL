@@ -1,7 +1,24 @@
 {
-  "name": "@graphite/web-component",
+  "name": "@graphitedl/web-component",
   "version": "0.1.0",
   "description": "<graphite-diagram> Web Component using Lit",
+  "keywords": [
+    "web-component",
+    "lit",
+    "diagrams",
+    "graphite"
+  ],
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/web-component#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/web-component"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -10,18 +27,10 @@
     "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
     "test": "vitest run"
   },
-  "keywords": [
-    "web-component",
-    "lit",
-    "diagrams",
-    "graphite"
-  ],
-  "author": "",
-  "license": "MIT",
   "dependencies": {
-    "@graphite/core": "workspace:*",
-    "@graphite/layout": "workspace:*",
-    "@graphite/renderer-svg": "workspace:*",
+    "@graphitedl/core": "workspace:^",
+    "@graphitedl/layout": "workspace:^",
+    "@graphitedl/renderer-svg": "workspace:^",
     "lit": "^3.1.2",
     "morphdom": "^2.7.8"
   },
@@ -31,5 +40,11 @@
     "typescript": "^5.4.5",
     "vitest": "^1.6.0",
     "jsdom": "^24.1.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

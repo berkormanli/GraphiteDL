@@ -1,7 +1,18 @@
 {
-  "name": "@graphite/autodoc-go",
+  "name": "@graphitedl/autodoc-go",
   "version": "0.1.0",
   "description": "Go autodoc plugin for Graphite",
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/autodoc-go#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/autodoc-go"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -14,10 +25,20 @@
     "tsup": "^8.0.2",
     "typescript": "^5.4.5",
     "@types/node": "^20.12.7",
-    "@graphite/core": "workspace:*",
+    "@graphitedl/core": "workspace:*",
     "vitest": "^1.6.0"
   },
   "bin": {
     "graphite-autodoc-go": "dist/index.js"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.mjs",
+    "dist/*.d.ts",
+    "dist/*.d.mts",
+    "dist/extract.go"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

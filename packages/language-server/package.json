@@ -1,7 +1,18 @@
 {
-  "name": "@graphite/language-server",
+  "name": "@graphitedl/language-server",
   "version": "0.1.0",
   "description": "Language Server for Graphite diagrams",
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/language-server#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/language-server"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/server.js",
   "scripts": {
     "build": "tsup src/server.ts --format cjs",
@@ -9,7 +20,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@graphite/core": "workspace:*",
+    "@graphitedl/core": "workspace:^",
     "vscode-languageserver": "^9.0.1",
     "vscode-languageserver-textdocument": "^1.0.11",
     "chevrotain": "^11.0.3"
@@ -18,5 +29,11 @@
     "tsup": "^8.0.2",
     "typescript": "^5.4.5",
     "vitest": "^1.6.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

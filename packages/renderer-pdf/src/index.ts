@@ -1,5 +1,5 @@
-import { GraphiteDiagram, Renderer, RenderOptions } from '@graphite/core';
-import { renderSVG } from '@graphite/renderer-svg';
+import { GraphiteDiagram, Renderer, RenderOptions } from '@graphitedl/core';
+import { renderSVG } from '@graphitedl/renderer-svg';
 import PDFDocument from 'pdfkit';
 import SVGtoPDF from 'svg-to-pdfkit';
 import type { Readable } from 'stream';

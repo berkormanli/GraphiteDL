@@ -1,8 +1,8 @@
 {
-  "name": "@graphite/server",
+  "name": "@graphitedl/server",
   "version": "0.0.1",
-  "description": "Hono-based rendering server for Graphite diagrams",
   "private": true,
+  "description": "Hono-based rendering server for Graphite diagrams",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
@@ -11,14 +11,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@graphite/core": "workspace:*",
-    "@graphite/layout": "workspace:*",
-    "@graphite/renderer-svg": "workspace:*",
+    "@graphitedl/core": "workspace:*",
+    "@graphitedl/layout": "workspace:*",
+    "@graphitedl/renderer-svg": "workspace:*",
     "hono": "^4.2.7",
     "@hono/node-server": "^1.10.1",
-    "@graphite/renderer-png": "workspace:*",
-    "@graphite/renderer-pdf": "workspace:*",
-    "@graphite/renderer-drawio": "workspace:*"
+    "@graphitedl/renderer-png": "workspace:*",
+    "@graphitedl/renderer-pdf": "workspace:*",
+    "@graphitedl/renderer-drawio": "workspace:*"
   },
   "devDependencies": {
     "tsup": "^8.0.2",

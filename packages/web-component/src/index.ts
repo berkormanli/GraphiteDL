@@ -1,8 +1,8 @@
 import { LitElement, html, css, PropertyValues } from 'lit';
 import { customElement, property, state, query } from 'lit/decorators.js';
-import { parseGraphite } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG, prepareMath } from '@graphite/renderer-svg';
+import { parseGraphite } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG, prepareMath } from '@graphitedl/renderer-svg';
 import morphdom from 'morphdom';
 
 @customElement('graphite-diagram')

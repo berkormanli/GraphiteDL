@@ -32,7 +32,7 @@ This document outlines the strategic vision and upcoming features planned for th
 
 - [x] **Graphite-AI:** A specialized GPT/LLM agent that converts natural language descriptions into valid Graphite DSL.
 - [x] **Auto-Doc:** Plugins for TypeScript/Python/Go that automatically generate Graphite Class diagrams (TypeScript, Python, Go) and Sequence diagrams traced from TypeScript methods.
-- [x] **Image-to-DSL:** Convert whiteboard sketches, hand-drawn diagrams or screenshots into Graphite text (`graphite from-image`, playground "From image…"). Implemented with vision-capable LLMs through `@graphite/ai`; transcriptions are validated by the parser and repaired automatically. A fully offline on-device recogniser remains a possible future addition.
+- [x] **Image-to-DSL:** Convert whiteboard sketches, hand-drawn diagrams or screenshots into Graphite text (`graphite from-image`, playground "From image…"). Implemented with vision-capable LLMs through `@graphitedl/ai`; transcriptions are validated by the parser and repaired automatically. A fully offline on-device recogniser remains a possible future addition.
 
 ## 5. Collaboration & Cloud (Completed ✅)
 *Building a platform for sharing and teamwork.*

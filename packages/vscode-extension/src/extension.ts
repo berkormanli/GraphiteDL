@@ -2,10 +2,10 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import { existsSync } from 'fs';
 import { LanguageClient, LanguageClientOptions, ServerOptions, TransportKind } from 'vscode-languageclient/node';
-import { parseGraphite } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
-import { renderSVG } from '@graphite/renderer-svg';
-import { renderDrawio } from '@graphite/renderer-drawio';
+import { parseGraphite } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
+import { renderSVG } from '@graphitedl/renderer-svg';
+import { renderDrawio } from '@graphitedl/renderer-drawio';
 import { applyPositionOverride } from './position';
 
 let client: LanguageClient | undefined;

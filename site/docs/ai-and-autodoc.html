@@ -79,7 +79,7 @@
   <p class="lede">Two ways to get a first draft without typing it: ask a language model, or extract the structure from your source code. Both produce ordinary <code>.gr</code> text that you can edit, review and commit.</p>
 
   <h2 id="ai">Generate from a description</h2>
-  <p><code>@graphite/ai</code> sends your description to any OpenAI-compatible chat API with a system prompt that teaches the model GraphiteDL. The reply is cleaned of Markdown fences and chatter, then parsed. If it doesn't parse, the parser's errors are sent back and the model is asked to fix them, up to two times by default.</p>
+  <p><code>@graphitedl/ai</code> sends your description to any OpenAI-compatible chat API with a system prompt that teaches the model GraphiteDL. The reply is cleaned of Markdown fences and chatter, then parsed. If it doesn't parse, the parser's errors are sent back and the model is asked to fix them, up to two times by default.</p>
 <pre><code class="lang-bash">export GRAPHITE_AI_API_KEY=sk-…
 graphite ai "user signup with email verification and a welcome email" -o signup.gr
 graphite render signup.gr</code></pre>
@@ -91,7 +91,7 @@ graphite render signup.gr</code></pre>
   <p>The playground has the same feature under <strong>From image…</strong>, next to <strong>Ask AI</strong>.</p>
 
   <h3 id="ai-library">From code</h3>
-<pre><code class="lang-ts">import { GraphiteAI } from '@graphite/ai';
+<pre><code class="lang-ts">import { GraphiteAI } from '@graphitedl/ai';
 
 const ai = new GraphiteAI({
   apiKey: process.env.GRAPHITE_AI_API_KEY!,
@@ -236,9 +236,9 @@ export class CheckoutService {
   <p>Structs and interfaces become classes. When a struct's method set satisfies an interface, a realization arrow (<code>..|&gt;</code>) is drawn for it, the way Go itself treats implementation.</p>
 
   <h3 id="autodoc-library">From code</h3>
-<pre><code class="lang-ts">import { generateClassDiagram, generateSequenceDiagram } from '@graphite/autodoc-typescript';
-import { generateGraphiteFromPython } from '@graphite/autodoc-python';
-import { generateGraphiteFromGo } from '@graphite/autodoc-go';
+<pre><code class="lang-ts">import { generateClassDiagram, generateSequenceDiagram } from '@graphitedl/autodoc-typescript';
+import { generateGraphiteFromPython } from '@graphitedl/autodoc-python';
+import { generateGraphiteFromGo } from '@graphitedl/autodoc-go';
 
 generateClassDiagram(['src/shop.ts'], { includePrivate: false, associations: true });
 generateSequenceDiagram(['src/shop.ts'], 'CheckoutService.checkout', { maxDepth: 3 });

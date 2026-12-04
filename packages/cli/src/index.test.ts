@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
 import { resolveImports } from '../src/index';
-import { GraphiteLexer, GraphiteParser } from '@graphite/core';
+import { GraphiteLexer, GraphiteParser } from '@graphitedl/core';
 import { writeFileSync, mkdirSync, rmSync } from 'fs';
 import { join } from 'path';
 

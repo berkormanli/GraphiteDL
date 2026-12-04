@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { EditorState } from '@codemirror/state';
 import { undo } from '@codemirror/commands';
 import { forEachDiagnostic } from '@codemirror/lint';
-import { parseGraphite } from '@graphite/core';
+import { parseGraphite } from '@graphitedl/core';
 import { mountGraphiteEditor, formatErrors, graphiteDiagnostics } from './index';
 
 const VALID = 'a "Alpha" -> b "Beta"';

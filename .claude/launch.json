@@ -4,7 +4,7 @@
     {
       "name": "playground",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@graphite/playground", "dev"],
+      "runtimeArgs": ["--filter", "@graphitedl/playground", "dev"],
       "port": 3000
     },
     {
@@ -16,7 +16,7 @@
     {
       "name": "cloud-api",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@graphite/cloud-api", "dev"],
+      "runtimeArgs": ["--filter", "@graphitedl/cloud-api", "dev"],
       "port": 3002
     }
   ]

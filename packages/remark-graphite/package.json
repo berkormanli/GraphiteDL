@@ -1,7 +1,18 @@
 {
-  "name": "@graphite/remark-graphite",
-  "version": "0.0.1",
+  "name": "@graphitedl/remark-graphite",
+  "version": "0.1.0",
   "description": "Remark plugin to render Graphite diagrams",
+  "license": "MIT",
+  "author": "Berk Ormanlı",
+  "homepage": "https://github.com/berkormanli/GraphiteDL/tree/main/packages/remark-graphite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkormanli/GraphiteDL.git",
+    "directory": "packages/remark-graphite"
+  },
+  "bugs": {
+    "url": "https://github.com/berkormanli/GraphiteDL/issues"
+  },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -12,9 +23,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@graphite/core": "workspace:*",
-    "@graphite/layout": "workspace:*",
-    "@graphite/renderer-svg": "workspace:*",
+    "@graphitedl/core": "workspace:^",
+    "@graphitedl/layout": "workspace:^",
+    "@graphitedl/renderer-svg": "workspace:^",
     "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
@@ -22,5 +33,11 @@
     "typescript": "^5.4.5",
     "vitest": "^1.6.0",
     "remark": "^15.0.1"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

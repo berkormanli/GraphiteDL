@@ -1,4 +1,4 @@
-import { GraphiteDiagram, NodeDefinition, EdgeDefinition, DiagramElement, GanttTask, GanttMilestone, MindMapNode } from '@graphite/core';
+import { GraphiteDiagram, NodeDefinition, EdgeDefinition, DiagramElement, GanttTask, GanttMilestone, MindMapNode } from '@graphitedl/core';
 import ELK, { ElkNode, ElkExtendedEdge } from 'elkjs/lib/elk.bundled.js';
 import { textWidth } from './metrics';
 import { hasLanes, layoutSwimlanes } from './lanes';
@@ -404,7 +404,7 @@ async function layoutWithWasm(elkGraph: ElkNode, options: LayoutOptions) {
   const children = elkGraph.children || [];
   if (children.some(c => (c.children || []).length > 0)) return undefined;
   try {
-    const wasm: any = await import('@graphite/layout-wasm');
+    const wasm: any = await import('@graphitedl/layout-wasm');
     const input = {
       id: 'root',
       width: 0,

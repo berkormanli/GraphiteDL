@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { parseGraphite } from '@graphite/core';
-import { layoutDiagram } from '@graphite/layout';
+import { parseGraphite } from '@graphitedl/core';
+import { layoutDiagram } from '@graphitedl/layout';
 // The browser entry point: MathJax is not loaded until prepareMath() asks for it.
 import { renderSVG, prepareMath, needsMath, isMathLoaded } from './index.browser';
 

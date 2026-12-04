@@ -23,8 +23,8 @@ importers:
 
   packages/ai:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
       openai:
         specifier: ^4.28.0
@@ -42,7 +42,7 @@ importers:
 
   packages/autodoc-go:
     devDependencies:
-      '@graphite/core':
+      '@graphitedl/core':
         specifier: workspace:*
         version: link:../core
       '@types/node':
@@ -60,7 +60,7 @@ importers:
 
   packages/autodoc-python:
     devDependencies:
-      '@graphite/core':
+      '@graphitedl/core':
         specifier: workspace:*
         version: link:../core
       '@types/node':
@@ -82,7 +82,7 @@ importers:
         specifier: ^5.4.5
         version: 5.9.3
     devDependencies:
-      '@graphite/core':
+      '@graphitedl/core':
         specifier: workspace:*
         version: link:../core
       '@types/node':
@@ -97,32 +97,32 @@ importers:
 
   packages/cli:
     dependencies:
-      '@graphite/ai':
-        specifier: workspace:*
+      '@graphitedl/ai':
+        specifier: workspace:^
         version: link:../ai
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/layout':
-        specifier: workspace:*
+      '@graphitedl/layout':
+        specifier: workspace:^
         version: link:../layout
-      '@graphite/renderer-drawio':
-        specifier: workspace:*
+      '@graphitedl/renderer-drawio':
+        specifier: workspace:^
         version: link:../renderer-drawio
-      '@graphite/renderer-json':
-        specifier: workspace:*
+      '@graphitedl/renderer-json':
+        specifier: workspace:^
         version: link:../renderer-json
-      '@graphite/renderer-pdf':
-        specifier: workspace:*
+      '@graphitedl/renderer-pdf':
+        specifier: workspace:^
         version: link:../renderer-pdf
-      '@graphite/renderer-png':
-        specifier: workspace:*
+      '@graphitedl/renderer-png':
+        specifier: workspace:^
         version: link:../renderer-png
-      '@graphite/renderer-svg':
-        specifier: workspace:*
+      '@graphitedl/renderer-svg':
+        specifier: workspace:^
         version: link:../renderer-svg
-      '@graphite/renderer-terminal':
-        specifier: workspace:*
+      '@graphitedl/renderer-terminal':
+        specifier: workspace:^
         version: link:../renderer-terminal
       chokidar:
         specifier: ^3.6.0
@@ -202,11 +202,11 @@ importers:
       '@codemirror/view':
         specifier: ^6.26.0
         version: 6.39.15
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/web-component':
-        specifier: workspace:*
+      '@graphitedl/web-component':
+        specifier: workspace:^
         version: link:../web-component
       codemirror:
         specifier: ^6.0.1
@@ -233,8 +233,8 @@ importers:
 
   packages/language-server:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
       chevrotain:
         specifier: ^11.0.3
@@ -258,11 +258,11 @@ importers:
 
   packages/layout:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/layout-wasm':
-        specifier: workspace:*
+      '@graphitedl/layout-wasm':
+        specifier: workspace:^
         version: link:../layout-wasm
       elkjs:
         specifier: ^0.9.1
@@ -286,14 +286,14 @@ importers:
 
   packages/markdown-it-graphite:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/layout':
-        specifier: workspace:*
+      '@graphitedl/layout':
+        specifier: workspace:^
         version: link:../layout
-      '@graphite/renderer-svg':
-        specifier: workspace:*
+      '@graphitedl/renderer-svg':
+        specifier: workspace:^
         version: link:../renderer-svg
     devDependencies:
       markdown-it:
@@ -317,28 +317,28 @@ importers:
       '@codemirror/view':
         specifier: ^6.26.0
         version: 6.39.15
-      '@graphite/ai':
+      '@graphitedl/ai':
         specifier: workspace:*
         version: link:../ai
-      '@graphite/core':
+      '@graphitedl/core':
         specifier: workspace:*
         version: link:../core
-      '@graphite/editor':
+      '@graphitedl/editor':
         specifier: workspace:*
         version: link:../editor
-      '@graphite/layout':
+      '@graphitedl/layout':
         specifier: workspace:*
         version: link:../layout
-      '@graphite/renderer-canvas':
+      '@graphitedl/renderer-canvas':
         specifier: workspace:*
         version: link:../renderer-canvas
-      '@graphite/renderer-drawio':
+      '@graphitedl/renderer-drawio':
         specifier: workspace:*
         version: link:../renderer-drawio
-      '@graphite/renderer-svg':
+      '@graphitedl/renderer-svg':
         specifier: workspace:*
         version: link:../renderer-svg
-      '@graphite/web-component':
+      '@graphitedl/web-component':
         specifier: workspace:*
         version: link:../web-component
       y-codemirror.next:
@@ -357,14 +357,14 @@ importers:
 
   packages/remark-graphite:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/layout':
-        specifier: workspace:*
+      '@graphitedl/layout':
+        specifier: workspace:^
         version: link:../layout
-      '@graphite/renderer-svg':
-        specifier: workspace:*
+      '@graphitedl/renderer-svg':
+        specifier: workspace:^
         version: link:../renderer-svg
       unist-util-visit:
         specifier: ^5.0.0
@@ -385,8 +385,8 @@ importers:
 
   packages/renderer-canvas:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
     devDependencies:
       tsup:
@@ -401,11 +401,11 @@ importers:
 
   packages/renderer-drawio:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
     devDependencies:
-      '@graphite/layout':
+      '@graphitedl/layout':
         specifier: workspace:*
         version: link:../layout
       tsup:
@@ -420,8 +420,8 @@ importers:
 
   packages/renderer-json:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
     devDependencies:
       tsup:
@@ -436,11 +436,11 @@ importers:
 
   packages/renderer-pdf:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/renderer-svg':
-        specifier: workspace:*
+      '@graphitedl/renderer-svg':
+        specifier: workspace:^
         version: link:../renderer-svg
       pdfkit:
         specifier: ^0.15.0
@@ -464,11 +464,11 @@ importers:
 
   packages/renderer-png:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/renderer-svg':
-        specifier: workspace:*
+      '@graphitedl/renderer-svg':
+        specifier: workspace:^
         version: link:../renderer-svg
       '@resvg/resvg-js':
         specifier: ^2.6.2
@@ -486,11 +486,11 @@ importers:
 
   packages/renderer-svg:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/layout':
-        specifier: workspace:*
+      '@graphitedl/layout':
+        specifier: workspace:^
         version: link:../layout
       mathjax-full:
         specifier: ^3.2.2
@@ -508,11 +508,11 @@ importers:
 
   packages/renderer-terminal:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/layout':
-        specifier: workspace:*
+      '@graphitedl/layout':
+        specifier: workspace:^
         version: link:../layout
     devDependencies:
       '@vitest/coverage-v8':
@@ -530,22 +530,22 @@ importers:
 
   packages/server:
     dependencies:
-      '@graphite/core':
+      '@graphitedl/core':
         specifier: workspace:*
         version: link:../core
-      '@graphite/layout':
+      '@graphitedl/layout':
         specifier: workspace:*
         version: link:../layout
-      '@graphite/renderer-drawio':
+      '@graphitedl/renderer-drawio':
         specifier: workspace:*
         version: link:../renderer-drawio
-      '@graphite/renderer-pdf':
+      '@graphitedl/renderer-pdf':
         specifier: workspace:*
         version: link:../renderer-pdf
-      '@graphite/renderer-png':
+      '@graphitedl/renderer-png':
         specifier: workspace:*
         version: link:../renderer-png
-      '@graphite/renderer-svg':
+      '@graphitedl/renderer-svg':
         specifier: workspace:*
         version: link:../renderer-svg
       '@hono/node-server':
@@ -570,19 +570,19 @@ importers:
 
   packages/vscode-extension:
     dependencies:
-      '@graphite/core':
+      '@graphitedl/core':
         specifier: workspace:*
         version: link:../core
-      '@graphite/language-server':
+      '@graphitedl/language-server':
         specifier: workspace:*
         version: link:../language-server
-      '@graphite/layout':
+      '@graphitedl/layout':
         specifier: workspace:*
         version: link:../layout
-      '@graphite/renderer-drawio':
+      '@graphitedl/renderer-drawio':
         specifier: workspace:*
         version: link:../renderer-drawio
-      '@graphite/renderer-svg':
+      '@graphitedl/renderer-svg':
         specifier: workspace:*
         version: link:../renderer-svg
       vscode-languageclient:
@@ -604,14 +604,14 @@ importers:
 
   packages/web-component:
     dependencies:
-      '@graphite/core':
-        specifier: workspace:*
+      '@graphitedl/core':
+        specifier: workspace:^
         version: link:../core
-      '@graphite/layout':
-        specifier: workspace:*
+      '@graphitedl/layout':
+        specifier: workspace:^
         version: link:../layout
-      '@graphite/renderer-svg':
-        specifier: workspace:*
+      '@graphitedl/renderer-svg':
+        specifier: workspace:^
         version: link:../renderer-svg
       lit:
         specifier: ^3.1.2
