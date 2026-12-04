@@ -16,8 +16,10 @@ Complete syntax documentation for the GraphiteDL text-to-diagram DSL.
 8. [Gantt Charts](#gantt-charts)
 9. [Mind Maps](#mind-maps)
 10. [Network Diagrams](#network-diagrams)
-11. [Common Elements](#common-elements)
-12. [Style & Variables](#style--variables)
+11. [Timelines](#timelines)
+12. [Git Graphs](#git-graphs)
+13. [Common Elements](#common-elements)
+14. [Style & Variables](#style--variables)
 
 ---
 
@@ -44,6 +46,8 @@ c4 { ... }
 gantt { ... }
 mindmap { ... }
 net { ... }
+timeline { ... }
+gitgraph { ... }
 ```
 
 **Note:** `flowchart` is the default - if no keyword is specified, the parser assumes flowchart syntax.
@@ -124,6 +128,33 @@ flowchart {
   client "Client" -> api
 }
 ```
+
+### Swimlanes
+
+`lane id "Label" { ... }` blocks split a flowchart into lanes (one per team, system or role):
+
+```gr
+flowchart {
+  lane customer "Customer" {
+    order "Place order" -> pay "Pay"
+  }
+  lane shop "Shop" [fill: "#f0f5ff"] {
+    check "In stock?" {}
+    ship "Ship"
+  }
+  pay -> check
+  check -> ship : "yes"
+  check -> order : "no"
+}
+```
+
+- A node belongs to the lane it is declared in, or else the lane whose edges first mention it.
+  Nodes outside every lane go into an extra, unlabelled lane at the end.
+- Edges may cross lanes and can be written inside or outside the lane blocks.
+- Lanes are stacked top to bottom and the flow runs left to right. With `--direction DOWN`
+  (`-d DOWN`) the lanes sit side by side and the flow runs downwards.
+- Lane properties: `fill` (band colour), `header` (header colour), `color` (label colour).
+- Lanes are top-level only. Groups and lanes nested inside a lane are flattened into it.
 
 ### Edge/Arrow Syntax
 
@@ -880,6 +911,111 @@ net {
   db1 -> db2 : "Replication"
 }
 ```
+
+---
+
+## Timelines
+
+### Starting a Timeline
+
+```
+timeline { ... }
+```
+
+### Event Syntax
+
+An event is a point in time, drawn as a card connected to the axis:
+
+```gr
+event id "Label" : "2024-03-01"
+event id "Label" [at: "2024-03", description: "Optional second line"]
+event moon "Moon landing" : 1969
+```
+
+### Period Syntax
+
+A period is a span of time, drawn as a bar under the axis:
+
+```gr
+period id "Label" [start: "2024-01-01", end: "2024-02-15"]
+period id "Label" [start: "2024-02-01", duration: 6w]
+```
+
+| Property | Applies to | Description |
+|----------|-----------|-------------|
+| `at` | event | Date (instead of `: date`) |
+| `start`, `end` | period | Start and end (also `from`, `to`) |
+| `duration` | period | Instead of `end`: days, or `w` weeks, `m` months, `y` years (`6w`, `3m`, `1y`) |
+| `description` | both | Extra line(s) of text on the card |
+| `fill` | both | Colour (defaults to a palette) |
+
+### Dates
+
+- `"YYYY-MM-DD"` and `"YYYY-MM"` are calendar dates (quote them).
+- Bare numbers are years on a calendar axis (`1969`), or plain numbers when the timeline uses
+  no calendar dates at all (sprints, weeks, versions). Quote negative years: `"-500"`.
+- The axis picks year, month or day ticks to fit the span.
+
+### Timeline Example
+
+```gr
+timeline {
+  period design "Design" [start: "2024-01-08", end: "2024-02-23"]
+  period build "Build" [start: "2024-02-12", duration: 10w]
+  event kickoff "Kickoff" : "2024-01-08"
+  event launch "1.0 launch" [at: "2024-06-17", description: "General availability"]
+}
+```
+
+---
+
+## Git Graphs
+
+### Starting a Git Graph
+
+```
+gitgraph { ... }
+```
+
+### Statements
+
+Statements are applied in order, like running git commands:
+
+```gr
+commit                              // a commit on the current branch
+commit c1 "Message" [tag: "v1.0"]   // optional id, message and tag
+branch develop                      // create a branch at the current commit and switch to it
+branch hotfix [from: c1]            // ...or at a commit id / another branch
+checkout main                       // switch branch
+merge develop                       // merge commit on the current branch
+merge develop m1 "Message" [tag: "v2.0"]
+```
+
+- The first branch is `main`. Start the file with `checkout <name>` to use another name.
+- Quote branch names that contain `/` or `-`: `branch "feature/login"`.
+- The optional id and message must be on the same line as `commit` / `merge`.
+- Merges get the message `Merge branch '<name>'` unless you give one.
+- `branch name [color: "#hex"]` overrides the lane colour.
+
+### Git Graph Example
+
+```gr
+gitgraph {
+  commit "Initial commit"
+  branch develop
+  commit "Set up CI"
+  branch "feature/login"
+  commit "Login form"
+  checkout develop
+  merge "feature/login"
+  checkout main
+  merge develop [tag: "v1.0.0"]
+}
+```
+
+The graph is drawn like `git log --graph`: one row per commit from oldest to newest, one coloured
+lane per branch, branch names on branch tips and tags beside their commits. The terminal
+renderer prints it as text.
 
 ---
 

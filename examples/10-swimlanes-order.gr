@@ -1,0 +1,26 @@
+// Swimlane Example
+// Online order fulfilment across the customer, the shop and the warehouse
+
+flowchart {
+  lane customer "Customer" {
+    browse "Browse catalog" -> cart "Add to cart" -> checkout "Checkout"
+  }
+
+  lane shop "Online shop" {
+    validate "Payment valid?" {}
+    confirm "Send confirmation"
+    refund "Notify customer"
+  }
+
+  lane warehouse "Warehouse" {
+    pick "Pick items" -> pack "Pack" -> ship "Ship order"
+  }
+
+  checkout -> validate
+  validate -> confirm : "yes"
+  validate -> refund : "no"
+  refund -> checkout : "retry"
+  confirm -> pick
+  ship -> received "Order received" [shape: stadium]
+  style received { fill: "#e0f5e0" }
+}

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434.5" height="463" viewBox="-20 -20 434.5 463" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A gitgraph diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        <text x="126" y="22" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Initial commit</text>
+<text x="236" y="22" font-family="sans-serif" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#aaaaaa" data-role="git-id">init</text>
+<text x="126" y="56" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Add README</text>
+<text x="126" y="90" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Set up CI</text>
+<text x="126" y="124" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Login form</text>
+<rect x="124" y="149" width="94.36" height="18" rx="9" ry="9" fill="#59a14f" stroke="none" stroke-width="1" data-role="git-branch" />
+<text x="171.18" y="158" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" font-weight="bold" fill="#ffffff" data-role="git-branch-label">feature/login</text>
+<text x="226.36" y="158" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Session handling</text>
+<text x="126" y="192" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Bump dependencies</text>
+<text x="126" y="226" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Merge login</text>
+<rect x="124" y="251" width="50.9" height="18" rx="3" ry="3" fill="#2a2a2a" stroke="#999999" stroke-width="1" data-role="git-tag" />
+<text x="149.45" y="260" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#eeeeee" data-role="git-tag-label">v1.0.0</text>
+<text x="182.9" y="260" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Merge branch &#39;develop&#39;</text>
+<rect x="124" y="285" width="50.9" height="18" rx="9" ry="9" fill="#e15759" stroke="none" stroke-width="1" data-role="git-branch" />
+<text x="149.45" y="294" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" font-weight="bold" fill="#ffffff" data-role="git-branch-label">hotfix</text>
+<text x="182.9" y="294" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Fix crash on empty cart</text>
+<text x="355.9" y="294" font-family="sans-serif" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#aaaaaa" data-role="git-id">fix</text>
+<rect x="124" y="319" width="38.599999999999994" height="18" rx="9" ry="9" fill="#4e79a7" stroke="none" stroke-width="1" data-role="git-branch" />
+<text x="143.3" y="328" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" font-weight="bold" fill="#ffffff" data-role="git-branch-label">main</text>
+<rect x="168.6" y="319" width="50.9" height="18" rx="3" ry="3" fill="#2a2a2a" stroke="#999999" stroke-width="1" data-role="git-tag" />
+<text x="194.04999999999998" y="328" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#eeeeee" data-role="git-tag-label">v1.0.1</text>
+<text x="227.5" y="328" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Merge branch &#39;hotfix&#39;</text>
+<text x="126" y="362" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Merge branch &#39;main&#39;</text>
+<rect x="124" y="387" width="57.46" height="18" rx="9" ry="9" fill="#f28e2b" stroke="none" stroke-width="1" data-role="git-branch" />
+<text x="152.73" y="396" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" font-weight="bold" fill="#ffffff" data-role="git-branch-label">develop</text>
+<text x="189.46" y="396" font-family="sans-serif" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#eeeeee" data-role="git-message">Start v1.1</text>
+        <path class="edge-path git-edge" id="edge-init-c1-0" d="M 18 22 L 18 56" style="stroke: #4e79a7; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c1-c2-1" d="M 18 56 L 34 56 Q 44 56 44 66 L 44 90" style="stroke: #f28e2b; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c2-c3-2" d="M 44 90 L 60 90 Q 70 90 70 100 L 70 124" style="stroke: #59a14f; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c3-c4-3" d="M 70 124 L 70 158" style="stroke: #59a14f; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c2-c5-4" d="M 44 90 L 44 192" style="stroke: #f28e2b; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c5-c6-5" d="M 44 192 L 44 226" style="stroke: #f28e2b; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c4-c6-6" d="M 70 158 L 70 216 Q 70 226 60 226 L 44 226" style="stroke: #59a14f; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c1-c7-7" d="M 18 56 L 18 260" style="stroke: #4e79a7; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c6-c7-8" d="M 44 226 L 44 250 Q 44 260 34 260 L 18 260" style="stroke: #f28e2b; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c7-fix-9" d="M 18 260 L 86 260 Q 96 260 96 270 L 96 294" style="stroke: #e15759; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c7-c8-10" d="M 18 260 L 18 328" style="stroke: #4e79a7; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-fix-c8-11" d="M 96 294 L 96 318 Q 96 328 86 328 L 18 328" style="stroke: #e15759; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c6-c9-12" d="M 44 226 L 44 362" style="stroke: #f28e2b; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c8-c9-13" d="M 18 328 L 18 352 Q 18 362 28 362 L 44 362" style="stroke: #4e79a7; stroke-width: 2.5px;" role="presentation" />
+<path class="edge-path git-edge" id="edge-c9-c10-14" d="M 44 362 L 44 396" style="stroke: #f28e2b; stroke-width: 2.5px;" role="presentation" />
+      <g transform="translate(11, 15)" id="node-init" data-id="init" class="git-commit " role="group" aria-label="Commit init: Initial commit">
+        <circle cx="7" cy="7" r="7" style="fill: #4e79a7; stroke: #4e79a7; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(11, 49)" id="node-c1" data-id="c1" class="git-commit " role="group" aria-label="Commit c1: Add README">
+        <circle cx="7" cy="7" r="7" style="fill: #4e79a7; stroke: #4e79a7; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(37, 83)" id="node-c2" data-id="c2" class="git-commit " role="group" aria-label="Commit c2: Set up CI">
+        <circle cx="7" cy="7" r="7" style="fill: #f28e2b; stroke: #f28e2b; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(63, 117)" id="node-c3" data-id="c3" class="git-commit " role="group" aria-label="Commit c3: Login form">
+        <circle cx="7" cy="7" r="7" style="fill: #59a14f; stroke: #59a14f; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(63, 151)" id="node-c4" data-id="c4" class="git-commit " role="group" aria-label="Commit c4: Session handling">
+        <circle cx="7" cy="7" r="7" style="fill: #59a14f; stroke: #59a14f; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(37, 185)" id="node-c5" data-id="c5" class="git-commit " role="group" aria-label="Commit c5: Bump dependencies">
+        <circle cx="7" cy="7" r="7" style="fill: #f28e2b; stroke: #f28e2b; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(37, 219)" id="node-c6" data-id="c6" class="git-commit " role="group" aria-label="Commit c6: Merge login">
+        <circle cx="7" cy="7" r="7" style="fill: #1e1e1e; stroke: #f28e2b; stroke-width: 3px;" />
+      </g>
+      
+
+      <g transform="translate(11, 253)" id="node-c7" data-id="c7" class="git-commit " role="group" aria-label="Commit c7: Merge branch &#39;develop&#39;">
+        <circle cx="7" cy="7" r="7" style="fill: #1e1e1e; stroke: #4e79a7; stroke-width: 3px;" />
+      </g>
+      
+
+      <g transform="translate(89, 287)" id="node-fix" data-id="fix" class="git-commit " role="group" aria-label="Commit fix: Fix crash on empty cart">
+        <circle cx="7" cy="7" r="7" style="fill: #e15759; stroke: #e15759; stroke-width: 2px;" />
+      </g>
+      
+
+      <g transform="translate(11, 321)" id="node-c8" data-id="c8" class="git-commit " role="group" aria-label="Commit c8: Merge branch &#39;hotfix&#39;">
+        <circle cx="7" cy="7" r="7" style="fill: #1e1e1e; stroke: #4e79a7; stroke-width: 3px;" />
+      </g>
+      
+
+      <g transform="translate(37, 355)" id="node-c9" data-id="c9" class="git-commit " role="group" aria-label="Commit c9: Merge branch &#39;main&#39;">
+        <circle cx="7" cy="7" r="7" style="fill: #1e1e1e; stroke: #f28e2b; stroke-width: 3px;" />
+      </g>
+      
+
+      <g transform="translate(37, 389)" id="node-c10" data-id="c10" class="git-commit " role="group" aria-label="Commit c10: Start v1.1">
+        <circle cx="7" cy="7" r="7" style="fill: #f28e2b; stroke: #f28e2b; stroke-width: 2px;" />
+      </g>
+      
+        
+        
+        
+      </g>
+    </svg>

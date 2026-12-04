@@ -2,7 +2,10 @@ import type { Renderer, GraphiteDiagram } from '@graphite/core';
 import type { RenderOptions as CoreRenderOptions } from '@graphite/core';
 import { renderToAscii, renderToAnsi, scaleLayoutForTerminal, type LayoutData, type RenderOptions } from './ascii-renderer';
 
+import { renderGitGraphText, renderTimelineText } from './special';
+
 export { renderToAscii, renderToAnsi, scaleLayoutForTerminal } from './ascii-renderer';
+export { renderGitGraphText, renderTimelineText } from './special';
 export type { LayoutData, RenderOptions } from './ascii-renderer';
 export * from './ansi-colors';
 export * from './box-drawing';
@@ -23,6 +26,9 @@ const terminalRenderer: Renderer<string> = {
 
   render(diagram: GraphiteDiagram, layoutData: unknown, options?: TerminalRenderOptions): string {
     const raw = layoutData as any;
+    // Git graphs and timelines read best as text
+    if (diagram?.type === 'gitgraph' && raw?.git) return renderGitGraphText(raw, { style: options?.style });
+    if (diagram?.type === 'timeline' && raw?.timeline) return renderTimelineText(raw, { style: options?.style });
     const layout = options?.scale === false ? (raw as LayoutData) : scaleLayoutForTerminal(diagram, raw);
     const useAnsi = options?.useAnsi ?? false;
 

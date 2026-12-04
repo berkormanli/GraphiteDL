@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diagram types | GraphiteDL docs</title>
-  <meta name="description" content="Syntax and examples for all nine GraphiteDL diagram types: flowchart, sequence, ERD, class, state, C4, Gantt, mind map and network.">
+  <meta name="description" content="Syntax and examples for all eleven GraphiteDL diagram types: flowchart (with swimlanes), sequence, ERD, class, state, C4, Gantt, mind map, network, timeline and git graph.">
 <!-- include:head -->
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
@@ -76,7 +76,7 @@
 <main id="main" class="docs-main">
   <p class="crumb"><a href="./">Docs</a> / The language</p>
   <h1>Diagram types</h1>
-  <p class="lede">Nine diagram types share one syntax. Each section below shows what's specific to a type, with the source followed by GraphiteDL's own rendering of it.</p>
+  <p class="lede">Eleven diagram types share one syntax. Each section below shows what's specific to a type, with the source followed by GraphiteDL's own rendering of it.</p>
 
   <!-- ===== Flowchart ===== -->
   <h2 id="flowchart">Flowchart</h2>
@@ -96,6 +96,28 @@
       <img class="on-dark" src="../diagrams/flowchart-dark.svg" alt="Rendered flowchart with a decision diamond and a cylinder database." loading="lazy">
     </div>
   </div>
+
+  <h3 id="swimlanes">Swimlanes</h3>
+  <p><code>lane id "Label" { ... }</code> blocks split a flowchart into lanes, one per team, system or role. A node belongs to the lane it is declared in, or else to the lane whose edges first mention it; anything outside every lane goes into an extra lane at the end. Edges can cross lanes and can be written anywhere.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/swimlanes.gr">flowchart {
+  lane customer "Customer" {
+    order "Place order" -&gt; pay "Pay"
+  }
+  lane shop "Shop" {
+    check "In stock?" {}
+    ship "Ship"
+  }
+  pay -&gt; check
+  check -&gt; ship : "yes"
+  check -&gt; order : "no"
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/swimlanes.svg" alt="Rendered swimlane flowchart with Customer and Shop lanes and a decision that loops back to the customer." loading="lazy">
+      <img class="on-dark" src="../diagrams/swimlanes-dark.svg" alt="Rendered swimlane flowchart with Customer and Shop lanes and a decision that loops back to the customer." loading="lazy">
+    </div>
+  </div>
+  <p>Lanes are stacked top to bottom and the flow runs left to right. Render with <code>-d DOWN</code> for side-by-side lanes and a downward flow. A lane takes <code>fill</code>, <code>header</code> and <code>color</code> properties. Groups inside a lane are flattened into it.</p>
 
   <!-- ===== Sequence ===== -->
   <h2 id="sequence">Sequence diagram</h2>
@@ -358,6 +380,60 @@
     </div>
   </div>
   <p>The available icons are listed in <a href="styling.html#icons">Styling and reuse</a>. Icons also work in flowcharts, which is how cloud architecture diagrams are drawn.</p>
+
+  <!-- ===== Timeline ===== -->
+  <h2 id="timeline">Timeline</h2>
+  <p>A timeline has <code>event</code>s (points in time, drawn as cards) and <code>period</code>s (spans, drawn as bars under the axis). Dates are quoted <code>"YYYY-MM-DD"</code> or <code>"YYYY-MM"</code>; bare numbers are years, or plain numbers when no calendar dates are used. The axis picks year, month or day ticks to fit.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/timeline.gr">timeline {
+  period build "Build" [start: "2024-02-01", end: "2024-04-30"]
+  period beta "Beta" [start: "2024-05-01", duration: 6w]
+  event kickoff "Kickoff" : "2024-02-01"
+  event alpha "Alpha" : "2024-04-15"
+  event launch "Launch" [at: "2024-06-17", description: "General availability"]
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/timeline.svg" alt="Rendered timeline with Build and Beta bars under the axis and Kickoff, Alpha and Launch cards above it." loading="lazy">
+      <img class="on-dark" src="../diagrams/timeline-dark.svg" alt="Rendered timeline with Build and Beta bars under the axis and Kickoff, Alpha and Launch cards above it." loading="lazy">
+    </div>
+  </div>
+<pre><code class="lang-graphite">timeline {
+  event moon "Moon landing" : 1969
+  event web "World Wide Web" [at: 1991, description: "CERN"]
+  period space "Space race" [start: 1955, end: 1975]
+  period build "Build" [start: "2024-02-01", duration: 10w]
+}</code></pre>
+  <p>An event takes <code>at</code> (instead of <code>: date</code>), <code>description</code> and <code>fill</code>; a period takes <code>start</code>, <code>end</code> or <code>duration</code> (<code>d</code>, <code>w</code>, <code>m</code>, <code>y</code>), <code>description</code> and <code>fill</code>.</p>
+
+  <!-- ===== Git graph ===== -->
+  <h2 id="gitgraph">Git graph</h2>
+  <p>A git graph replays <code>commit</code>, <code>branch</code>, <code>checkout</code> and <code>merge</code> in order and draws the history like <code>git log --graph</code>: a row per commit, a coloured lane per branch, branch names on branch tips and tags beside their commits.</p>
+  <div class="render-pair">
+<pre><code class="lang-graphite" data-src="diagrams/gitgraph.gr">gitgraph {
+  commit "Initial commit"
+  branch develop
+  commit "Set up CI"
+  branch "feature/search"
+  commit "Add search"
+  checkout develop
+  merge "feature/search"
+  checkout main
+  merge develop [tag: "v1.0"]
+}</code></pre>
+    <div class="shot">
+      <img class="on-light" src="../diagrams/gitgraph.svg" alt="Rendered git graph: main, develop and feature/search lanes, with merges and a v1.0 tag." loading="lazy">
+      <img class="on-dark" src="../diagrams/gitgraph-dark.svg" alt="Rendered git graph: main, develop and feature/search lanes, with merges and a v1.0 tag." loading="lazy">
+    </div>
+  </div>
+<pre><code class="lang-graphite">gitgraph {
+  commit c1 "Release 1.0" [tag: "v1.0"]   // optional id, message and tag
+  commit
+  branch hotfix [from: c1]                // start a branch at a commit or branch
+  commit "Patch crash"
+  checkout main
+  merge hotfix m1 "Ship the fix" [tag: "v1.0.1"]
+}</code></pre>
+  <p>The first branch is <code>main</code>; start the file with <code>checkout master</code> to name it differently. Quote branch names that contain <code>/</code> or <code>-</code>. The terminal renderer prints git graphs as text, the way <code>git log --graph</code> does.</p>
 
   <nav class="pager" aria-label="Pagination">
     <a href="syntax.html"><small>Previous</small>Syntax basics</a>

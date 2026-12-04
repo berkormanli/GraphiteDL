@@ -1,5 +1,13 @@
 import { GraphiteDiagram, NodeDefinition, EdgeDefinition, DiagramElement, GanttTask, GanttMilestone, MindMapNode } from '@graphite/core';
 import ELK, { ElkNode, ElkExtendedEdge } from 'elkjs/lib/elk.bundled.js';
+import { textWidth } from './metrics';
+import { hasLanes, layoutSwimlanes } from './lanes';
+import { layoutTimeline } from './timeline';
+import { layoutGitGraph } from './gitgraph';
+
+export { textWidth } from './metrics';
+export { parseTimeValue } from './timeline';
+export { simulateGitGraph } from './gitgraph';
 
 const elk = new ELK();
 
@@ -14,6 +22,8 @@ export interface LayoutOptions {
   engine?: 'elk' | 'wasm' | 'auto';
   /** Node count at which `engine: 'auto'` switches to WASM (default 500) */
   wasmThreshold?: number;
+  /** Extra ELK options for the root graph (e.g. `{ 'elk.layered.cycleBreaking.strategy': 'MODEL_ORDER' }`) */
+  elkOptions?: Record<string, string>;
 }
 
 export async function layoutDiagram(diagram: GraphiteDiagram, options: LayoutOptions = {}) {
@@ -26,6 +36,15 @@ export async function layoutDiagram(diagram: GraphiteDiagram, options: LayoutOpt
   if (diagram.type === 'mindmap') {
     return layoutMindMap(diagram, options);
   }
+  if (diagram.type === 'timeline') {
+    return layoutTimeline(diagram, options);
+  }
+  if (diagram.type === 'gitgraph') {
+    return layoutGitGraph(diagram, options);
+  }
+  if (diagram.type === 'flowchart' && hasLanes(diagram)) {
+    return layoutSwimlanes(diagram, options, layoutGraph);
+  }
 
   return layoutGraph(diagram, options);
 }
@@ -33,13 +52,6 @@ export async function layoutDiagram(diagram: GraphiteDiagram, options: LayoutOpt
 const EDGE_TYPES = new Set(['edge', 'relationship', 'class-rel']);
 const sanitizeId = (id: string) => id === '[*]' ? '__start_end__' : id;
 
-/** Rough text metrics used to size nodes and labels before rendering. */
-const CHAR_WIDTH = 7.5;
-const textWidth = (text?: string) => {
-  if (!text) return 0;
-  if (text.startsWith('$') && text.endsWith('$')) return Math.min(200, text.length * 6);
-  return Math.ceil(text.length * CHAR_WIDTH);
-};
 
 const getLayoutOptions = (props?: Record<string, string>) => {
   if (!props) return {};
@@ -239,7 +251,8 @@ async function layoutGraph(diagram: GraphiteDiagram, options: LayoutOptions) {
       'elk.spacing.edgeEdge': String(options.edgeSpacing || 20),
       'elk.layered.spacing.nodeNodeBetweenLayers': String(options.nodeSpacing || 50),
       'elk.edgeLabels.inline': 'false',
-      'elk.hierarchyHandling': 'INCLUDE_CHILDREN'
+      'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
+      ...(options.elkOptions || {})
     },
     children: top.children,
     edges: top.edges

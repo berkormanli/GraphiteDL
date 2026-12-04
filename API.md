@@ -72,7 +72,7 @@ const diagram = parser.diagram();
 
 // diagram:
 // {
-//   type: 'flowchart' | 'sequence' | 'erd' | 'class' | 'state' | 'c4' | 'gantt' | 'mindmap' | 'net',
+//   type: 'flowchart' | 'sequence' | 'erd' | 'class' | 'state' | 'c4' | 'gantt' | 'mindmap' | 'net' | 'timeline' | 'gitgraph',
 //   elements: DiagramElement[]
 // }
 
@@ -111,7 +111,9 @@ import { layoutDiagram } from '@graphite/layout';
 ### `layoutDiagram(diagram: GraphiteDiagram, options?: LayoutOptions): Promise<LayoutData>`
 
 Computes layout positions for all elements in a diagram. Graph diagrams use ELK.js (or the
-WASM engine); sequence, Gantt and mind map diagrams use dedicated layouts.
+WASM engine); sequence, Gantt, mind map, timeline and git graph diagrams, and flowcharts with
+swimlanes, use dedicated layouts. Those layouts may add a `decorations` array of simple shapes
+(`rect`, `line`, `circle`, `text`) that every renderer draws behind the nodes.
 
 ```typescript
 interface LayoutOptions {
@@ -287,7 +289,9 @@ type DiagramType =
   | 'c4'
   | 'gantt'
   | 'mindmap'
-  | 'net';
+  | 'net'
+  | 'timeline'
+  | 'gitgraph';
 ```
 
 ### GraphiteDiagram
@@ -319,7 +323,11 @@ type DiagramElement =
   | C4Boundary
   | GanttTask
   | GanttMilestone
-  | MindMapNode;
+  | MindMapNode
+  | FlowchartLane     // lane id "Label" { ... }
+  | TimelineEvent     // event id "Label" : "2024-03-01"
+  | TimelinePeriod    // period id "Label" [start: ..., end: ...]
+  | GitCommand;       // commit / branch / checkout / merge
 ```
 
 ### NodeDefinition

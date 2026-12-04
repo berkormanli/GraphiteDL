@@ -8,6 +8,7 @@ This directory contains comprehensive examples for all Graphite diagram types.
 - Basic flow
 - Decision flows
 - Parallel processing
+- Swimlanes
 - Node shapes
 - Styling and themes
 
@@ -60,6 +61,16 @@ This directory contains comprehensive examples for all Graphite diagram types.
 - Decision trees
 - Organizational charts
 
+### [Timelines](./timeline/)
+- Product launch with periods
+- History with years
+- Sprints with plain numbers
+
+### [Git Graphs](./gitgraph/)
+- Feature branches
+- Git flow with tags
+- Hotfix from an older commit
+
 ### [Network Diagrams](./network/)
 - Basic topology
 - Data center
@@ -69,7 +80,7 @@ This directory contains comprehensive examples for all Graphite diagram types.
 
 ## Running Examples
 
-The numbered files in this directory (`01-basic-flowchart.gr` … `09-network-architecture.gr`)
+The numbered files in this directory (`01-basic-flowchart.gr` … `12-gitgraph-release.gr`)
 are complete, renderable diagrams. Each sub-directory README contains many more snippets.
 
 ### Using the CLI
@@ -196,6 +207,37 @@ mindmap {
     Branch1 "Branch 1"
     Branch2 "Branch 2"
   }
+}
+```
+
+### Swimlane Syntax
+
+```
+flowchart {
+  lane sales "Sales" { lead "Lead" -> deal "Deal" }
+  lane ops "Operations" { setup "Set up account" }
+  deal -> setup
+}
+```
+
+### Timeline Syntax
+
+```
+timeline {
+  event launch "Launch" : "2024-03-01"
+  period beta "Beta" [start: "2024-01-01", end: "2024-02-15"]
+}
+```
+
+### Git Graph Syntax
+
+```
+gitgraph {
+  commit "Initial commit"
+  branch feature
+  commit "Work"
+  checkout main
+  merge feature [tag: "v1.0"]
 }
 ```
 

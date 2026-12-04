@@ -1,7 +1,12 @@
 export interface GraphiteDiagram {
-  type: 'flowchart' | 'sequence' | 'erd' | 'class' | 'state' | 'c4' | 'gantt' | 'mindmap' | 'net';
+  type: 'flowchart' | 'sequence' | 'erd' | 'class' | 'state' | 'c4' | 'gantt' | 'mindmap' | 'net' | 'timeline' | 'gitgraph';
   elements: DiagramElement[];
 }
+
+/** Every diagram type keyword, in the order they are documented. */
+export const DIAGRAM_TYPES: GraphiteDiagram['type'][] = [
+  'flowchart', 'sequence', 'erd', 'class', 'state', 'c4', 'gantt', 'mindmap', 'net', 'timeline', 'gitgraph'
+];
 
 export type DiagramElement = 
   | NodeDefinition 
@@ -20,7 +25,57 @@ export type DiagramElement =
   | C4Boundary
   | GanttTask
   | GanttMilestone
-  | MindMapNode;
+  | MindMapNode
+  | FlowchartLane
+  | TimelineEvent
+  | TimelinePeriod
+  | GitCommand;
+
+/** A swimlane in a flowchart: `lane ops "Operations" { ... }` */
+export interface FlowchartLane {
+  type: 'lane';
+  id: string;
+  label: string;
+  children: DiagramElement[];
+  properties?: Record<string, string>;
+}
+
+/** A point in time on a timeline: `event launch "Launch" : "2024-03-01"` */
+export interface TimelineEvent {
+  type: 'timeline-event';
+  id: string;
+  label: string;
+  /** Date (`"2024-03-01"`, `"2024-03"`), year (`1969`) or plain number */
+  at: string;
+  properties?: Record<string, string>;
+}
+
+/** A span of time on a timeline: `period beta "Beta" [start: "2024-01-01", end: "2024-02-15"]` */
+export interface TimelinePeriod {
+  type: 'timeline-period';
+  id: string;
+  label: string;
+  start: string;
+  /** End date; when omitted, `duration` (days or `2w`, `3m`...) is used instead */
+  end?: string;
+  duration?: string;
+  properties?: Record<string, string>;
+}
+
+/**
+ * One statement of a git graph, applied in order:
+ * `commit [id] ["message"]`, `branch name [from: ref]`, `checkout name`, `merge name [id] ["message"]`
+ */
+export interface GitCommand {
+  type: 'git';
+  command: 'commit' | 'branch' | 'checkout' | 'merge';
+  /** Commit id (commit/merge) or branch name (branch/checkout) */
+  id?: string;
+  /** Branch being merged (merge) */
+  ref?: string;
+  message?: string;
+  properties?: Record<string, string>;
+}
 
 export interface GanttTask {
   type: 'gantt-task';

@@ -1,4 +1,4 @@
-import { GraphiteDiagram, Renderer, RenderOptions } from '@graphite/core';
+import { GraphiteDiagram, Renderer, RenderOptions, LayoutDecoration, resolveDecorationColor } from '@graphite/core';
 
 /**
  * Exports a laid-out Graphite diagram as an uncompressed draw.io (diagrams.net) file.
@@ -171,6 +171,45 @@ export function renderDrawio(diagram: GraphiteDiagram, layoutData: any, options:
 
   const baseText = { fontColor: theme.text, fontFamily: 'Helvetica' };
 
+  // Layout decorations (lane bands, timeline axes, git graph labels) become plain shapes
+  const decorationTheme = options.theme === 'dark' ? 'dark' : 'light';
+  const dc = (value: string | undefined, fallback = 'none') => resolveDecorationColor(value, decorationTheme, fallback);
+  const line = (x1: number, y1: number, x2: number, y2: number, style: Record<string, any>) => cells.push({
+    xml: `<mxCell id="${nextId()}" value="" style="${escapeAttr(styleString({ endArrow: 'none', html: 1, ...style }))}" edge="1" parent="1">` +
+      `<mxGeometry relative="1" as="geometry"><mxPoint x="${round(x1)}" y="${round(y1)}" as="sourcePoint" /><mxPoint x="${round(x2)}" y="${round(y2)}" as="targetPoint" /></mxGeometry></mxCell>`
+  });
+  const drawDecoration = (d: LayoutDecoration) => {
+    if (d.kind === 'rect') {
+      vertex(nextId(), '', d.x, d.y, d.width, d.height, {
+        fillColor: dc(d.fill), strokeColor: dc(d.stroke), ...(d.rx ? { rounded: 1, arcSize: Math.round((d.rx / Math.max(1, Math.min(d.width, d.height))) * 100) } : {}),
+        ...(d.dash ? { dashed: 1 } : {}), ...(d.opacity !== undefined ? { opacity: Math.round(d.opacity * 100) } : {}), movable: 0
+      });
+    } else if (d.kind === 'line') {
+      line(d.x1, d.y1, d.x2, d.y2, { strokeColor: dc(d.stroke, theme.edge), strokeWidth: d.width ?? 1, ...(d.dash ? { dashed: 1 } : {}) });
+    } else if (d.kind === 'circle') {
+      vertex(nextId(), '', d.cx - d.r, d.cy - d.r, d.r * 2, d.r * 2, { ellipse: '', fillColor: dc(d.fill), strokeColor: dc(d.stroke), strokeWidth: 2 });
+    } else if (d.kind === 'text') {
+      const width = Math.max(20, d.text.length * (d.size ?? 12) * 0.62 + 8);
+      const x = d.anchor === 'middle' ? d.x - width / 2 : d.anchor === 'end' ? d.x - width : d.x - 4;
+      vertex(nextId(), escapeHtml(d.text), x, d.y - 10, width, 20, {
+        text: '', strokeColor: 'none', fillColor: 'none', align: d.anchor === 'middle' ? 'center' : d.anchor === 'end' ? 'right' : 'left',
+        verticalAlign: 'middle', fontSize: d.size ?? 12, fontStyle: d.bold ? 1 : 0, fontFamily: 'Helvetica', fontColor: dc(d.color, theme.text)
+      });
+    }
+  };
+  const decorations: LayoutDecoration[] = layoutData?.decorations || [];
+  decorations.filter(d => d.layer !== 'front').forEach(drawDecoration);
+
+  // Git graph branch lines go under the commits
+  if (diagram.type === 'gitgraph') {
+    for (const edge of edges) {
+      const s = edge.sections?.[0];
+      if (!s) continue;
+      const pts = [s.startPoint, ...(s.bendPoints || []), s.endPoint];
+      for (let i = 0; i < pts.length - 1; i++) line(pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y, { strokeColor: edge.stroke || theme.edge, strokeWidth: edge.strokeWidth || 2 });
+    }
+  }
+
   // Gantt row labels and axis
   if (diagram.type === 'gantt' && layoutData?.axis) {
     const axis = layoutData.axis;
@@ -203,6 +242,24 @@ export function renderDrawio(diagram: GraphiteDiagram, layoutData: any, options:
     const id = nextId();
     cellIds.set(node.id, id);
     const label = node.labels?.[0]?.text ?? el?.label ?? node.id;
+
+    if (node.kind === 'git-commit') {
+      vertex(id, '', node.x, node.y, node.width, node.height, { ellipse: '', fillColor: node.isMerge ? theme.bg : node.color, strokeColor: node.color, strokeWidth: node.isMerge ? 3 : 2 });
+      continue;
+    }
+    if (node.kind === 'timeline-event') {
+      const lines: string[] = node.lines || [label];
+      const html = lines.map((l, i) => i === 0 ? `<b>${escapeHtml(l)}</b>` : i === 1 ? `<font color="${node.color}" style="font-size:11px">${escapeHtml(l)}</font>` : `<font style="font-size:11px">${escapeHtml(l)}</font>`).join('<br>');
+      vertex(id, html, node.x, node.y, node.width, node.height, { rounded: 1, arcSize: 12, align: 'left', spacingLeft: 8, verticalAlign: 'middle', fillColor: theme.bg, strokeColor: node.color, strokeWidth: 1.5, ...baseText });
+      continue;
+    }
+    if (node.kind === 'timeline-period') {
+      vertex(id, node.labelInside ? `<b>${escapeHtml(label)}</b>` : '', node.x, node.y, node.width, node.height, { rounded: 1, arcSize: 20, align: 'left', spacingLeft: 8, fillColor: node.color, strokeColor: 'none', fontColor: '#ffffff', fontFamily: 'Helvetica' });
+      if (!node.labelInside) {
+        vertex(nextId(), `<b>${escapeHtml(label)}</b>`, node.x + node.width + 4, node.y, Math.max(40, label.length * 8 + 8), node.height, { text: '', align: 'left', verticalAlign: 'middle', strokeColor: 'none', fillColor: 'none', ...baseText });
+      }
+      continue;
+    }
 
     if (isPseudoState(String(node.id))) {
       const isStart = String(node.id).startsWith('__start__') ||
@@ -291,6 +348,7 @@ export function renderDrawio(diagram: GraphiteDiagram, layoutData: any, options:
   }
 
   for (const edge of edges) {
+    if (edge.kind === 'git') continue;
     const from = edge.sources?.[0];
     const to = edge.targets?.[0];
     const section = edge.sections?.[0];
@@ -311,6 +369,7 @@ export function renderDrawio(diagram: GraphiteDiagram, layoutData: any, options:
     };
 
     if (diagram.type === 'mindmap') { style.endArrow = 'none'; style.curved = 1; }
+    if (edge.stroke) style.strokeColor = edge.stroke;
     if (def?.type === 'edge') {
       const props = propsFor('__edge__', def.properties);
       if (props.stroke) style.strokeColor = props.stroke;
@@ -363,6 +422,8 @@ export function renderDrawio(diagram: GraphiteDiagram, layoutData: any, options:
         (attach ? ` source="${sourceId}" target="${targetId}"` : '') + `>${geometry}</mxCell>`
     });
   }
+
+  decorations.filter(d => d.layer === 'front').forEach(drawDecoration);
 
   const width = Math.ceil(layoutData?.width || 800);
   const height = Math.ceil(layoutData?.height || 600);

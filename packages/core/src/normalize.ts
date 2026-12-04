@@ -13,7 +13,8 @@ export function normalizeGraphiteSource(source: string): string {
         line.startsWith('erd') || line.startsWith('class') ||
         line.startsWith('state') || line.startsWith('c4') ||
         line.startsWith('gantt') || line.startsWith('mindmap') ||
-        line.startsWith('net')) {
+        line.startsWith('net') || line.startsWith('timeline') ||
+        line.startsWith('gitgraph')) {
       lines.push(rawLine);
       continue;
     }

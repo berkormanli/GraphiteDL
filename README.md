@@ -16,7 +16,8 @@ flowchart {
 
 ## Features
 
-- **Nine diagram types**: flowcharts, sequence, ERD, UML class, state, C4, Gantt, mind maps and network diagrams
+- **Eleven diagram types**: flowcharts (with swimlanes), sequence, ERD, UML class, state, C4, Gantt, mind maps,
+  network diagrams, timelines and git graphs
 - **Renderers**: SVG, PNG, PDF (streaming), draw.io/Lucidchart, HTML5 Canvas, terminal (ASCII/ANSI), JSON
 - **Layout**: ELK.js by default, plus a Rust/WebAssembly layered engine that is ~30× faster on 1 000+ node graphs
 - **Tooling**: CLI with batch builds and CI checks, a GitHub Action, a language server and VS Code extension
@@ -131,14 +132,34 @@ gantt {
 }
 ```
 
-C4, mind map and network diagrams are covered in [SYNTAX.md](SYNTAX.md).
+```graphite
+// Flowchart with swimlanes
+flowchart {
+  lane sales "Sales" { lead "Lead" -> deal "Deal" }
+  lane ops "Operations" { setup "Set up account" }
+  deal -> setup
+}
+```
+
+```graphite
+// Git graph, drawn like `git log --graph`
+gitgraph {
+  commit "Initial commit"
+  branch feature
+  commit "Add search"
+  checkout main
+  merge feature [tag: "v1.0"]
+}
+```
+
+C4, mind map, network, timeline and git graph diagrams, and flowchart swimlanes, are covered in [SYNTAX.md](SYNTAX.md).
 
 ## Packages
 
 | Package | Description |
 | --- | --- |
 | [`@graphite/core`](packages/core) | Lexer, parser, AST and `parseGraphite` |
-| [`@graphite/layout`](packages/layout) | Layout (ELK.js, WASM engine, sequence/gantt/mind map layouts) |
+| [`@graphite/layout`](packages/layout) | Layout (ELK.js, WASM engine, sequence/gantt/mind map/timeline/git graph/swimlane layouts) |
 | [`@graphite/layout-wasm`](packages/layout-wasm) | Rust layered layout engine compiled to WebAssembly |
 | [`@graphite/renderer-svg`](packages/renderer-svg) | SVG (themes, shapes, icons, LaTeX labels, accessibility) |
 | [`@graphite/renderer-png`](packages/renderer-png) | PNG via resvg |

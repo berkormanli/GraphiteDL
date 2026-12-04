@@ -43,7 +43,7 @@ export function applyPositionOverride(text: string, id: string, x: number, y: nu
     if (lines[i].trim() === '}') { closing = i; break; }
     if (lines[i].trim() !== '') break;
   }
-  const hasBlock = /^\s*(flowchart|sequence|erd|class|state|c4|gantt|mindmap|net)\s*\{/m.test(text);
+  const hasBlock = /^\s*(flowchart|sequence|erd|class|state|c4|gantt|mindmap|net|timeline|gitgraph)\s*\{/m.test(text);
   if (hasBlock && closing >= 0) {
     lines.splice(closing, 0, `  ${declaration}`);
   } else {

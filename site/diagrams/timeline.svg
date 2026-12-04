@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="246" viewBox="-20 -20 810 246" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A timeline diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#ffffff" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#666666" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#666666" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#666666" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#666666" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#666666" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#666666" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#666666" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#ffffff" stroke="#666666" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #333333; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #666666; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #eeeeee; stroke: #333333; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #fff5ad; stroke: #e6db74; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #333333; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #cccccc; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        <line x1="61.818181818175674" y1="10" x2="61.818181818175674" y2="200" stroke="#dddddd" stroke-width="1" stroke-dasharray="4,4" data-role="timeline-grid" />
+<line x1="61.818181818175674" y1="93" x2="61.818181818175674" y2="103" stroke="#666666" stroke-width="1.5" data-role="timeline-tick" />
+<text x="61.818181818175674" y="116" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#777777" data-role="timeline-tick-label">Feb 2024</text>
+<line x1="196.52289316522538" y1="10" x2="196.52289316522538" y2="200" stroke="#dddddd" stroke-width="1" stroke-dasharray="4,4" data-role="timeline-grid" />
+<line x1="196.52289316522538" y1="93" x2="196.52289316522538" y2="103" stroke="#666666" stroke-width="1.5" data-role="timeline-tick" />
+<text x="196.52289316522538" y="116" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#777777" data-role="timeline-tick-label">Mar</text>
+<line x1="340.51758460517505" y1="10" x2="340.51758460517505" y2="200" stroke="#dddddd" stroke-width="1" stroke-dasharray="4,4" data-role="timeline-grid" />
+<line x1="340.51758460517505" y1="93" x2="340.51758460517505" y2="103" stroke="#666666" stroke-width="1.5" data-role="timeline-tick" />
+<text x="340.51758460517505" y="116" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#777777" data-role="timeline-tick-label">Apr</text>
+<line x1="479.8672859986748" y1="10" x2="479.8672859986748" y2="200" stroke="#dddddd" stroke-width="1" stroke-dasharray="4,4" data-role="timeline-grid" />
+<line x1="479.8672859986748" y1="93" x2="479.8672859986748" y2="103" stroke="#666666" stroke-width="1.5" data-role="timeline-tick" />
+<text x="479.8672859986748" y="116" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#777777" data-role="timeline-tick-label">May</text>
+<line x1="623.8619774386245" y1="10" x2="623.8619774386245" y2="200" stroke="#dddddd" stroke-width="1" stroke-dasharray="4,4" data-role="timeline-grid" />
+<line x1="623.8619774386245" y1="93" x2="623.8619774386245" y2="103" stroke="#666666" stroke-width="1.5" data-role="timeline-tick" />
+<text x="623.8619774386245" y="116" font-family="sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#777777" data-role="timeline-tick-label">Jun</text>
+<line x1="20" y1="98" x2="740" y2="98" stroke="#666666" stroke-width="2" data-role="timeline-axis" />
+<line x1="61.818181818175674" y1="98" x2="61.818181818175674" y2="82" stroke="#59a14f" stroke-width="1.5" data-role="timeline-stem" />
+<circle cx="61.818181818175674" cy="98" r="6" fill="#59a14f" stroke="#ffffff" stroke-width="2" data-role="timeline-dot" />
+<line x1="405.54744525547494" y1="98" x2="405.54744525547494" y2="82" stroke="#e15759" stroke-width="1.5" data-role="timeline-stem" />
+<circle cx="405.54744525547494" cy="98" r="6" fill="#e15759" stroke="#ffffff" stroke-width="2" data-role="timeline-dot" />
+<line x1="698.1818181818244" y1="98" x2="698.1818181818244" y2="82" stroke="#b07aa1" stroke-width="1.5" data-role="timeline-stem" />
+<circle cx="698.1818181818244" cy="98" r="6" fill="#b07aa1" stroke="#ffffff" stroke-width="2" data-role="timeline-dot" />
+        
+      <g transform="translate(16.543181818175675, 38)" id="node-kickoff" data-id="kickoff" class="timeline-event" role="group" aria-label="Event: Kickoff, Feb 1, 2024">
+        <rect width="90.55" height="44" rx="6" ry="6" style="fill: #ffffff; stroke: #59a14f; stroke-width: 1.5px;" />
+        <rect width="4" height="44" rx="2" ry="2" style="fill: #59a14f;" />
+        <text x="10" y="14" style="font-family: sans-serif; dominant-baseline: middle; font-size: 13px; font-weight: bold; fill: #333333;">Kickoff</text><text x="10" y="30" style="font-family: sans-serif; dominant-baseline: middle; font-size: 11px; fill: #59a14f;">Feb 1, 2024</text>
+      </g>
+      
+
+      <g transform="translate(357.29744525547494, 38)" id="node-alpha" data-id="alpha" class="timeline-event" role="group" aria-label="Event: Alpha, Apr 15, 2024">
+        <rect width="96.5" height="44" rx="6" ry="6" style="fill: #ffffff; stroke: #e15759; stroke-width: 1.5px;" />
+        <rect width="4" height="44" rx="2" ry="2" style="fill: #e15759;" />
+        <text x="10" y="14" style="font-family: sans-serif; dominant-baseline: middle; font-size: 13px; font-weight: bold; fill: #333333;">Alpha</text><text x="10" y="30" style="font-family: sans-serif; dominant-baseline: middle; font-size: 11px; fill: #e15759;">Apr 15, 2024</text>
+      </g>
+      
+
+      <g transform="translate(620, 22)" id="node-launch" data-id="launch" class="timeline-event" role="group" aria-label="Event: Launch, Jun 17, 2024">
+        <rect width="140" height="60" rx="6" ry="6" style="fill: #ffffff; stroke: #b07aa1; stroke-width: 1.5px;" />
+        <rect width="4" height="60" rx="2" ry="2" style="fill: #b07aa1;" />
+        <text x="10" y="14" style="font-family: sans-serif; dominant-baseline: middle; font-size: 13px; font-weight: bold; fill: #333333;">Launch</text><text x="10" y="30" style="font-family: sans-serif; dominant-baseline: middle; font-size: 11px; fill: #b07aa1;">Jun 17, 2024</text><text x="10" y="46" style="font-family: sans-serif; dominant-baseline: middle; font-size: 11px; fill: #333333;">General availability</text>
+      </g>
+      
+
+      <g transform="translate(61.818181818175674, 128)" id="node-build" data-id="build" class="timeline-period" role="group" aria-label="Period: Build, Feb 1, 2024 – Apr 30, 2024">
+        <rect width="413.4041141340491" height="24" rx="5" ry="5" style="fill: #4e79a7; opacity: 0.9;" />
+        <text x="8" y="12" style="font-family: sans-serif; font-size: 12px; font-weight: bold; dominant-baseline: middle; fill: #ffffff;">Build</text>
+      </g>
+      
+
+      <g transform="translate(479.8672859986748, 158)" id="node-beta" data-id="beta" class="timeline-period" role="group" aria-label="Period: Beta, May 1, 2024 – Jun 12, 2024">
+        <rect width="195.08958195089951" height="24" rx="5" ry="5" style="fill: #f28e2b; opacity: 0.9;" />
+        <text x="8" y="12" style="font-family: sans-serif; font-size: 12px; font-weight: bold; dominant-baseline: middle; fill: #ffffff;">Beta</text>
+      </g>
+      
+        
+        
+        
+      </g>
+    </svg>

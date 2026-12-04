@@ -50,7 +50,8 @@
   const GRAPHITE_KEYWORDS = [
     'flowchart', 'sequence', 'erd', 'class', 'state', 'c4', 'gantt', 'mindmap', 'net', 'node', 'boundary',
     'person', 'system', 'container', 'component', 'task', 'milestone', 'set', 'mixin', 'style', 'note',
-    'activate', 'deactivate', 'interface', 'abstract', 'pk',
+    'activate', 'deactivate', 'interface', 'abstract', 'pk', 'lane', 'timeline', 'event', 'period',
+    'gitgraph', 'commit', 'branch', 'checkout', 'merge',
   ];
 
   const GRAMMARS = {

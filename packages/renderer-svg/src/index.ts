@@ -1,4 +1,4 @@
-import { GraphiteDiagram, Renderer, RenderOptions } from '@graphite/core';
+import { GraphiteDiagram, Renderer, RenderOptions, LayoutDecoration, resolveDecorationColor } from '@graphite/core';
 import { mathjax } from 'mathjax-full/js/mathjax.js';
 import { TeX } from 'mathjax-full/js/input/tex.js';
 import { SVG } from 'mathjax-full/js/output/svg.js';
@@ -153,6 +153,44 @@ function shapeMarkup(shape: string, w: number, h: number, rx: number, style: str
   }
 }
 
+/** Polyline with rounded corners (used for git graph branch lines). */
+export function roundedPath(points: Array<{ x: number; y: number }>, radius = 8): string {
+  if (points.length === 0) return '';
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 1; i < points.length - 1; i++) {
+    const prev = points[i - 1], cur = points[i], next = points[i + 1];
+    const lenIn = Math.hypot(cur.x - prev.x, cur.y - prev.y);
+    const lenOut = Math.hypot(next.x - cur.x, next.y - cur.y);
+    const r = Math.min(radius, lenIn / 2, lenOut / 2);
+    if (r <= 0) { d += ` L ${cur.x} ${cur.y}`; continue; }
+    const a = { x: cur.x - ((cur.x - prev.x) / lenIn) * r, y: cur.y - ((cur.y - prev.y) / lenIn) * r };
+    const b = { x: cur.x + ((next.x - cur.x) / lenOut) * r, y: cur.y + ((next.y - cur.y) / lenOut) * r };
+    d += ` L ${a.x} ${a.y} Q ${cur.x} ${cur.y} ${b.x} ${b.y}`;
+  }
+  const last = points[points.length - 1];
+  return d + ` L ${last.x} ${last.y}`;
+}
+
+/** SVG markup for layout decorations (lane bands, timeline axes, git graph labels). */
+export function renderDecorations(decorations: LayoutDecoration[], theme: 'light' | 'dark'): string {
+  const c = (value: string | undefined, fallback = 'none') => escapeXml(resolveDecorationColor(value, theme, fallback));
+  return decorations.map(d => {
+    const role = d.role ? ` data-role="${escapeXml(d.role)}"` : '';
+    switch (d.kind) {
+      case 'rect':
+        return `<rect x="${d.x}" y="${d.y}" width="${d.width}" height="${d.height}"${d.rx ? ` rx="${d.rx}" ry="${d.rx}"` : ''} fill="${c(d.fill)}" stroke="${c(d.stroke)}" stroke-width="1"${d.dash ? ' stroke-dasharray="4,4"' : ''}${d.opacity !== undefined ? ` opacity="${d.opacity}"` : ''}${role} />`;
+      case 'line':
+        return `<line x1="${d.x1}" y1="${d.y1}" x2="${d.x2}" y2="${d.y2}" stroke="${c(d.stroke, '#666666')}" stroke-width="${d.width ?? 1}"${d.dash ? ' stroke-dasharray="4,4"' : ''}${role} />`;
+      case 'circle':
+        return `<circle cx="${d.cx}" cy="${d.cy}" r="${d.r}" fill="${c(d.fill)}" stroke="${c(d.stroke)}" stroke-width="2"${role} />`;
+      case 'text':
+        return `<text x="${d.x}" y="${d.y}" font-family="sans-serif" font-size="${d.size ?? 12}" text-anchor="${d.anchor ?? 'start'}" dominant-baseline="middle"${d.bold ? ' font-weight="bold"' : ''} fill="${c(d.color, '#333333')}"${role}>${escapeXml(d.text)}</text>`;
+      default:
+        return '';
+    }
+  }).join('\n');
+}
+
 const cloudIcons: Record<string, string> = {
   'aws.ec2': '<rect x="4" y="4" width="32" height="32" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h16v16h-16z" fill="currentColor"/>',
   'aws.s3': '<path d="M20 4L4 12v16l16 8 16-8V12L20 4z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="currentColor"/>',
@@ -257,7 +295,8 @@ export function renderSVG(diagram: GraphiteDiagram, layoutData: any, options: Re
     .activation-rect { fill: ${theme.activation}; stroke: ${theme.nodeStroke}; stroke-width: 1px; transition: all 0.3s ease-in-out; }
     .note-rect { fill: ${theme.noteBg}; stroke: ${theme.noteStroke}; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
     .note-text { font-family: sans-serif; font-size: 11px; fill: ${theme.text}; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
-    .lifeline { stroke: ${theme.lifeline}; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: ${theme.lifeline}; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }${layoutData.lanes ? `
+    .edge-label { paint-order: stroke; stroke: ${theme.bg}; stroke-width: 4px; stroke-linejoin: round; }` : ''}
     g { transition: transform 0.3s ease-in-out; }
     .debug-active { 
       filter: drop-shadow(0 0 5px #ffcc00);
@@ -266,9 +305,54 @@ export function renderSVG(diagram: GraphiteDiagram, layoutData: any, options: Re
     }
   `;
 
+  const decorationTheme = themeName === 'dark' ? 'dark' : 'light';
+  const decorations: LayoutDecoration[] = layoutData.decorations || [];
+  const backDecorations = renderDecorations(decorations.filter(d => d.layer !== 'front'), decorationTheme);
+  const frontDecorations = renderDecorations(decorations.filter(d => d.layer === 'front'), decorationTheme);
+
   const renderedNodes = children.map((node: any) => {
     const el = elementsById.get(node.id) ?? (node.id === '__start_end__' ? elementsById.get('[*]') : undefined);
     const idAttr = `id="node-${esc(node.id)}"`;
+
+    if (node.kind === 'git-commit') {
+      const r = node.width / 2;
+      const isActive = options.activeElementId === node.id;
+      return `
+      <g transform="translate(${node.x}, ${node.y})" ${idAttr} data-id="${esc(node.id)}" class="git-commit ${isActive ? 'debug-active' : ''}" role="group" aria-label="Commit ${esc(node.id)}${node.message ? `: ${esc(node.message)}` : ''}">
+        <circle cx="${r}" cy="${r}" r="${r}" style="fill: ${node.isMerge ? theme.bg : esc(node.color)}; stroke: ${esc(node.color)}; stroke-width: ${node.isMerge ? 3 : 2}px;" />
+      </g>
+      `;
+    }
+
+    if (node.kind === 'timeline-event') {
+      const lines: string[] = node.lines || [node.labels?.[0]?.text || node.id];
+      const text = lines.map((line: string, i: number) => {
+        const style = i === 0
+          ? `font-size: 13px; font-weight: bold; fill: ${theme.text};`
+          : i === 1 ? `font-size: 11px; fill: ${esc(node.color)};` : `font-size: 11px; fill: ${theme.text};`;
+        return `<text x="10" y="${8 + 8 + i * 16 - 2}" style="font-family: sans-serif; dominant-baseline: middle; ${style}">${esc(line)}</text>`;
+      }).join('');
+      return `
+      <g transform="translate(${node.x}, ${node.y})" ${idAttr} data-id="${esc(node.id)}" class="timeline-event" role="group" aria-label="Event: ${esc(lines[0])}, ${esc(node.date || '')}">
+        <rect width="${node.width}" height="${node.height}" rx="6" ry="6" style="fill: ${theme.bg}; stroke: ${esc(node.color)}; stroke-width: 1.5px;" />
+        <rect width="4" height="${node.height}" rx="2" ry="2" style="fill: ${esc(node.color)};" />
+        ${text}
+      </g>
+      `;
+    }
+
+    if (node.kind === 'timeline-period') {
+      const label = node.labels?.[0]?.text || node.id;
+      const labelMarkup = node.labelInside
+        ? `<text x="8" y="${node.height / 2}" style="font-family: sans-serif; font-size: 12px; font-weight: bold; dominant-baseline: middle; fill: #ffffff;">${esc(label)}</text>`
+        : `<text x="${node.width + 6}" y="${node.height / 2}" style="font-family: sans-serif; font-size: 12px; font-weight: bold; dominant-baseline: middle; fill: ${theme.text};">${esc(label)}</text>`;
+      return `
+      <g transform="translate(${node.x}, ${node.y})" ${idAttr} data-id="${esc(node.id)}" class="timeline-period" role="group" aria-label="Period: ${esc(label)}, ${esc(node.date || '')}">
+        <rect width="${node.width}" height="${node.height}" rx="5" ry="5" style="fill: ${esc(node.color)}; opacity: 0.9;" />
+        ${labelMarkup}
+      </g>
+      `;
+    }
     
     if (el?.type === 'entity') {
       const entity = el as any;
@@ -506,6 +590,13 @@ export function renderSVG(diagram: GraphiteDiagram, layoutData: any, options: Re
     const to = edge.targets?.[0];
     const edgeId = `edge-${from}-${to}-${i}`;
 
+    if (edge.kind === 'git') {
+      const section = edge.sections?.[0];
+      if (!section) return '';
+      const points = [section.startPoint, ...(section.bendPoints || []), section.endPoint];
+      return `<path class="edge-path git-edge" id="${esc(edgeId)}" d="${roundedPath(points, 10)}" style="stroke: ${esc(edge.stroke || theme.edge)}; stroke-width: ${edge.strokeWidth || 2}px;" role="presentation" />`;
+    }
+
     // Start/end pseudo states are laid out as `__start__<scope>` / `__end__<scope>`
     const sanitize = (id: string) =>
       (id === '[*]' || id === '__start_end__' || String(id).startsWith('__start__') || String(id).startsWith('__end__')) ? '[*]' : id;
@@ -530,7 +621,7 @@ export function renderSVG(diagram: GraphiteDiagram, layoutData: any, options: Re
     const isActive = options.activeElementId && (options.activeElementId === edgeDef.id || options.activeElementId === edge.id);
 
     const props = resolveProps(edgeDef.properties || {});
-    const stroke = props.stroke || theme.edge;
+    const stroke = props.stroke || edge.stroke || theme.edge;
     const isDashed = props.style === 'dashed' || (edgeDef.arrowType === '<--') || (edgeDef.arrowType === '-->') ||
       edgeDef.relType === '..|>' || edgeDef.relType === '..>';
     const strokeDash = props.style === 'dotted' ? '2,4' : (isDashed ? '5,5' : 'none');
@@ -632,11 +723,11 @@ export function renderSVG(diagram: GraphiteDiagram, layoutData: any, options: Re
         <style>${nodeStyles}</style>
       </defs>
       <g role="presentation">
-        ${ganttGrid}
-        ${renderedNodes}
+        ${backDecorations}${ganttGrid}
+        ${diagram.type === 'gitgraph' ? renderedEdges : ''}${renderedNodes}
         ${renderedActivations}
-        ${renderedEdges}
-        ${renderedNotes}
+        ${diagram.type === 'gitgraph' ? '' : renderedEdges}
+        ${renderedNotes}${frontDecorations}
       </g>
     </svg>
   `.trim();

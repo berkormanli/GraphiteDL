@@ -1,4 +1,4 @@
-import { GraphiteDiagram, RenderOptions } from '@graphite/core';
+import { GraphiteDiagram, RenderOptions, LayoutDecoration, resolveDecorationColor } from '@graphite/core';
 
 /**
  * High-performance HTML5 Canvas renderer for very large diagrams, where thousands of
@@ -21,6 +21,11 @@ export function renderCanvas(
   ctx.fillStyle = theme.bg;
   ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   ctx.translate(padding, padding);
+
+  // Lane bands, timeline axes, git graph labels...
+  const decorationTheme = options.theme === 'dark' ? 'dark' : 'light';
+  const decorations: LayoutDecoration[] = (layout && layout.decorations) || [];
+  drawDecorations(ctx, decorations.filter(d => d.layer !== 'front'), decorationTheme);
 
   // 0. Containers first so their contents draw on top
   nodes.filter(n => n.isContainer || elements.byId.get(n.id)?.type === 'c4-boundary').forEach(node => {
@@ -58,12 +63,24 @@ export function renderCanvas(
   edges.forEach((edge: any) => {
     const section = edge.sections?.[0];
     if (!section) return;
+    if (edge.kind === 'git') {
+      ctx.save();
+      ctx.strokeStyle = edge.stroke || theme.edge;
+      ctx.lineWidth = edge.strokeWidth || 2;
+      ctx.beginPath();
+      ctx.moveTo(section.startPoint.x, section.startPoint.y);
+      section.bendPoints?.forEach((bp: any) => ctx.lineTo(bp.x, bp.y));
+      ctx.lineTo(section.endPoint.x, section.endPoint.y);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
     const def = findEdgeDef(elements.edges, edge);
     const dashed = def && (def.arrowType === '-->' || def.arrowType === '<--' || def.relType === '..|>' || def.relType === '..>' || def.properties?.style === 'dashed');
 
     ctx.save();
     ctx.beginPath();
-    ctx.strokeStyle = def?.properties?.stroke || theme.edge;
+    ctx.strokeStyle = def?.properties?.stroke || edge.stroke || theme.edge;
     ctx.lineWidth = 1.5;
     if (dashed) ctx.setLineDash?.([5, 5]);
     ctx.moveTo(section.startPoint.x, section.startPoint.y);
@@ -109,6 +126,52 @@ export function renderCanvas(
     if (isActive) {
       ctx.shadowBlur = 10;
       ctx.shadowColor = '#ffcc00';
+    }
+
+    if (node.kind === 'git-commit') {
+      const r = node.width / 2;
+      ctx.beginPath();
+      ctx.arc(r, r, r, 0, Math.PI * 2);
+      ctx.fillStyle = node.isMerge ? theme.bg : node.color;
+      ctx.fill();
+      ctx.strokeStyle = node.color;
+      ctx.lineWidth = node.isMerge ? 3 : 2;
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+    if (node.kind === 'timeline-event') {
+      ctx.fillStyle = theme.bg;
+      ctx.strokeStyle = node.color;
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, 0, 0, node.width, node.height, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = node.color;
+      ctx.fillRect(0, 0, 4, node.height);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      (node.lines || [node.labels?.[0]?.text || node.id]).forEach((line: string, i: number) => {
+        ctx.font = i === 0 ? 'bold 13px sans-serif' : '11px sans-serif';
+        ctx.fillStyle = i === 1 ? node.color : theme.text;
+        ctx.fillText(line, 10, 14 + i * 16);
+      });
+      ctx.restore();
+      return;
+    }
+    if (node.kind === 'timeline-period') {
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = node.color;
+      roundRect(ctx, 0, 0, node.width, node.height, 5);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = node.labelInside ? '#ffffff' : theme.text;
+      ctx.fillText(node.labels?.[0]?.text || node.id, node.labelInside ? 8 : node.width + 6, node.height / 2);
+      ctx.restore();
+      return;
     }
 
     // Start / end pseudo states
@@ -197,7 +260,42 @@ export function renderCanvas(
     ctx.restore();
   });
 
+  drawDecorations(ctx, decorations.filter(d => d.layer === 'front'), decorationTheme);
   ctx.restore();
+}
+
+/** Draw layout decorations (lane bands, axes, labels) in order. */
+export function drawDecorations(ctx: CanvasRenderingContext2D, decorations: LayoutDecoration[], theme: 'light' | 'dark') {
+  const c = (value: string | undefined) => resolveDecorationColor(value, theme);
+  for (const d of decorations) {
+    ctx.save();
+    if (d.kind === 'rect') {
+      if (d.opacity !== undefined) ctx.globalAlpha = d.opacity;
+      if (d.rx) roundRect(ctx, d.x, d.y, d.width, d.height, d.rx); else { ctx.beginPath(); ctx.rect(d.x, d.y, d.width, d.height); }
+      if (c(d.fill) !== 'none') { ctx.fillStyle = c(d.fill); ctx.fill(); }
+      if (c(d.stroke) !== 'none') { ctx.strokeStyle = c(d.stroke); ctx.lineWidth = 1; if (d.dash) ctx.setLineDash?.([4, 4]); ctx.stroke(); }
+    } else if (d.kind === 'line') {
+      ctx.strokeStyle = resolveDecorationColor(d.stroke, theme, '#666666');
+      ctx.lineWidth = d.width ?? 1;
+      if (d.dash) ctx.setLineDash?.([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(d.x1, d.y1);
+      ctx.lineTo(d.x2, d.y2);
+      ctx.stroke();
+    } else if (d.kind === 'circle') {
+      ctx.beginPath();
+      ctx.arc(d.cx, d.cy, d.r, 0, Math.PI * 2);
+      if (c(d.fill) !== 'none') { ctx.fillStyle = c(d.fill); ctx.fill(); }
+      if (c(d.stroke) !== 'none') { ctx.strokeStyle = c(d.stroke); ctx.lineWidth = 2; ctx.stroke(); }
+    } else if (d.kind === 'text') {
+      ctx.fillStyle = resolveDecorationColor(d.color, theme, '#333333');
+      ctx.font = `${d.bold ? 'bold ' : ''}${d.size ?? 12}px sans-serif`;
+      ctx.textAlign = d.anchor === 'middle' ? 'center' : d.anchor === 'end' ? 'right' : 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(d.text, d.x, d.y);
+    }
+    ctx.restore();
+  }
 }
 
 function flattenLayout(layout: any) {

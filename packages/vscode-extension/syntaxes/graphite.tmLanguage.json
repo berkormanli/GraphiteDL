@@ -71,7 +71,7 @@
       "patterns": [
         {
           "name": "storage.type.diagram.graphite",
-          "match": "\\b(flowchart|sequence|erd|class|state|c4|gantt|mindmap|net)(?=\\s*\\{)"
+          "match": "\\b(flowchart|sequence|erd|class|state|c4|gantt|mindmap|net|timeline|gitgraph)(?=\\s*\\{)"
         }
       ]
     },
@@ -83,7 +83,7 @@
         },
         {
           "name": "keyword.other.graphite",
-          "match": "\\b(node|class|interface|abstract|state|style|set|mixin|activate|deactivate|note|pk|person|system|container|component|boundary|task|milestone)\\b"
+          "match": "\\b(node|class|interface|abstract|state|style|set|mixin|activate|deactivate|note|pk|person|system|container|component|boundary|task|milestone|lane|event|period|commit|branch|checkout|merge)\\b"
         }
       ]
     },

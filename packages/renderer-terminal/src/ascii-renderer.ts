@@ -23,12 +23,24 @@ export interface LayoutEdge {
   }>;
 }
 
+export interface LayoutLane {
+  label: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  header: { x: number; y: number; width: number; height: number };
+}
+
 export interface LayoutData {
   id: string;
   width: number;
   height: number;
   children: LayoutNode[];
   edges: LayoutEdge[];
+  /** Swimlanes (character units) */
+  lanes?: LayoutLane[];
+  laneOrientation?: 'horizontal' | 'vertical';
 }
 
 export interface RenderOptions {
@@ -126,7 +138,7 @@ function renderEdge(
       if ((existing === BoxDrawing.horizontal && ch === BoxDrawing.vertical) ||
           (existing === BoxDrawing.vertical && ch === BoxDrawing.horizontal)) {
         buffer[y][x] = '┼';
-      } else if (existing === ' ' || existing === '┆') {
+      } else if (existing === ' ' || existing === '┆' || existing === '┄') {
         buffer[y][x] = ch;
       }
     }
@@ -274,6 +286,28 @@ export function renderToAscii(
     options: opts,
   };
 
+  // Swimlanes: separators between lanes and the lane names in the header strip
+  if (layoutData.lanes?.length) {
+    const vertical = layoutData.laneOrientation === 'vertical';
+    const put = (x: number, y: number, ch: string) => {
+      if (y >= 0 && y < height && x >= 0 && x < width) ctx.buffer[y][x] = ch;
+    };
+    layoutData.lanes.forEach((lane, i) => {
+      if (vertical) {
+        if (i > 0) for (let y = 0; y < lane.y + lane.height; y++) put(lane.x, y, '┆');
+        const text = lane.label.slice(0, Math.max(0, lane.width - 2));
+        const start = lane.x + Math.max(1, Math.floor((lane.width - text.length) / 2));
+        for (let k = 0; k < text.length; k++) put(start + k, lane.header.y + Math.floor(lane.header.height / 2), text[k]);
+        for (let x = lane.x; x < lane.x + lane.width; x++) put(x, lane.header.y + lane.header.height, '┄');
+      } else {
+        if (i > 0) for (let x = 0; x < lane.x + lane.width; x++) put(x, lane.y, '┄');
+        const text = lane.label.slice(0, Math.max(0, lane.header.width - 2));
+        for (let k = 0; k < text.length; k++) put(lane.header.x + 1 + k, lane.y + Math.floor(lane.height / 2), text[k]);
+        for (let y = lane.y; y < lane.y + lane.height; y++) if (ctx.buffer[y]?.[lane.header.x + lane.header.width] === ' ') put(lane.header.x + lane.header.width, y, '┆');
+      }
+    });
+  }
+
   const nodeMap = new Map<string, LayoutNode>();
   for (const child of layoutData.children) {
     nodeMap.set(child.id, child);
@@ -403,5 +437,18 @@ export function scaleLayoutForTerminal(diagram: GraphiteDiagram, layoutData: any
   const right = Math.max(0, ...children.map(c => c.x + c.width), ...scaledEdges.flatMap(e => e.labels.map((l: any) => l.x + l.text.length + 2)));
   const edgeBottom = scaledEdges.flatMap(e => [e.sections[0].startPoint.y, e.sections[0].endPoint.y, ...e.labels.map((l: any) => l.y)]);
   const bottom = Math.max(0, ...children.map(c => c.y + c.height), ...edgeBottom.map(y => y + 2));
-  return { id: 'root', width: right + 1, height: bottom + 1, children, edges: scaledEdges };
+  const lanes = Array.isArray(layoutData.lanes) ? layoutData.lanes.map((lane: any) => {
+    const box = (r: any) => ({ x: Math.round(r.x * sx), y: Math.round(r.y * sy), width: Math.round(r.width * sx), height: Math.round(r.height * sy) });
+    return { label: lane.label || '', ...box(lane), header: box(lane.header) };
+  }) : undefined;
+  const laneRight = lanes ? Math.max(0, ...lanes.map((l: any) => l.x + l.width)) : 0;
+  const laneBottom = lanes ? Math.max(0, ...lanes.map((l: any) => l.y + l.height)) : 0;
+  return {
+    id: 'root',
+    width: Math.max(right, laneRight) + 1,
+    height: Math.max(bottom, laneBottom) + 1,
+    children,
+    edges: scaledEdges,
+    ...(lanes ? { lanes, laneOrientation: layoutData.laneOrientation } : {})
+  };
 }

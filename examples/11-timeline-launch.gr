@@ -1,0 +1,14 @@
+// Timeline Example
+// From kickoff to general availability
+
+timeline {
+  period design "Design" [start: "2024-01-08", end: "2024-02-23"]
+  period build "Build" [start: "2024-02-12", duration: 10w]
+  period beta "Public beta" [start: "2024-04-22", end: "2024-06-14"]
+
+  event kickoff "Kickoff" : "2024-01-08"
+  event review "Design review" : "2024-02-23"
+  event alpha "Internal alpha" [at: "2024-04-15", description: "Shipped to staff for dogfooding"]
+  event launch "1.0 launch" [at: "2024-06-17", description: "General availability", fill: "#e15759"]
+  event retro "Retro" : "2024-06-28"
+}

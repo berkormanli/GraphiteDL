@@ -121,3 +121,24 @@ flowchart {
   }
 }
 ```
+
+## Swimlanes
+
+`lane` blocks split a flowchart into lanes, one per team, system or role. Each node stays in the
+lane it is declared (or first used) in; edges can cross lanes. Lanes are stacked top to bottom
+and the flow runs left to right; render with `-d DOWN` for side-by-side lanes and a downward flow.
+
+```
+flowchart {
+  lane customer "Customer" {
+    order "Place order" -> pay "Pay"
+  }
+  lane shop "Shop" {
+    check "In stock?" {}
+    ship "Ship"
+  }
+  pay -> check
+  check -> ship : "yes"
+  check -> order : "no"
+}
+```

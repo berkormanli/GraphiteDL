@@ -199,7 +199,7 @@ describe('documentation examples', () => {
     for (const m of text.matchAll(/```(\w*)\n([\s\S]*?)```/g)) {
       const [, lang, src] = m;
       const isGraphite = lang === 'graphite' || lang === 'gr' ||
-        (lang === '' && /^\s*(\/\/.*\n\s*)*(flowchart|sequence|erd|class|state|c4|gantt|mindmap|net)\s*\{/.test(src));
+        (lang === '' && /^\s*(\/\/.*\n\s*)*(flowchart|sequence|erd|class|state|c4|gantt|mindmap|net|timeline|gitgraph)\s*\{/.test(src));
       if (isGraphite) blocks.push([`${doc.slice(repoRoot.length + 1)}:${text.slice(0, m.index).split('\n').length}`, src]);
     }
   }

@@ -1,0 +1,12 @@
+flowchart {
+  lane customer "Customer" {
+    order "Place order" -> pay "Pay"
+  }
+  lane shop "Shop" {
+    check "In stock?" {}
+    ship "Ship"
+  }
+  pay -> check
+  check -> ship : "yes"
+  check -> order : "no"
+}

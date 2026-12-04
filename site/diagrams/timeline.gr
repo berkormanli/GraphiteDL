@@ -1,0 +1,7 @@
+timeline {
+  period build "Build" [start: "2024-02-01", end: "2024-04-30"]
+  period beta "Beta" [start: "2024-05-01", duration: 6w]
+  event kickoff "Kickoff" : "2024-02-01"
+  event alpha "Alpha" : "2024-04-15"
+  event launch "Launch" [at: "2024-06-17", description: "General availability"]
+}

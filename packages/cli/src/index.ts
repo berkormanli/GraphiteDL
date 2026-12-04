@@ -270,7 +270,7 @@ export function createProgram(): Command {
 
   const aiOptions = (cmd: Command) => cmd
     .option('-o, --output <file>', 'Write the generated .gr source to a file instead of stdout')
-    .option('--type <type>', 'Force a diagram type (flowchart, sequence, erd, class, state, c4, gantt, mindmap, net)')
+    .option('--type <type>', 'Force a diagram type (flowchart, sequence, erd, class, state, c4, gantt, mindmap, net, timeline, gitgraph)')
     .option('--model <model>', 'Model name (env: GRAPHITE_AI_MODEL)')
     .option('--base-url <url>', 'OpenAI-compatible API base URL (env: GRAPHITE_AI_BASE_URL)')
     .option('--api-key <key>', 'API key (env: GRAPHITE_AI_API_KEY or OPENAI_API_KEY)');

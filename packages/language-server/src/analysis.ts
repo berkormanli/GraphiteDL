@@ -1,4 +1,4 @@
-import { GraphiteLexer, parseGraphite, IdentifierLike, LSquare, RSquare, Colon, Comma, GraphiteDiagram } from '@graphite/core';
+import { GraphiteLexer, parseGraphite, IdentifierLike, LSquare, RSquare, Colon, Comma, GraphiteDiagram, DIAGRAM_TYPES } from '@graphite/core';
 import { tokenMatcher } from 'chevrotain';
 import type { IToken } from 'chevrotain';
 
@@ -66,6 +66,9 @@ const KIND_NAMES: Record<string, string> = {
   'gantt-task': 'task',
   'gantt-milestone': 'milestone',
   'mindmap-node': 'mind map node',
+  'lane': 'lane',
+  'timeline-event': 'event',
+  'timeline-period': 'period',
   'variable': 'variable',
   'mixin': 'mixin'
 };
@@ -133,6 +136,11 @@ export function analyze(text: string): Analysis {
 
   const walk = (elements: any[], container?: string) => {
     for (const el of elements) {
+      if (el.type === 'git') {
+        if ((el.command === 'commit' || el.command === 'merge') && el.id) ensure(el.id, 'commit', { label: el.message, element: el });
+        if (el.command === 'branch' && el.id) ensure(el.id, 'branch', { element: el });
+        continue;
+      }
       if (EDGE_TYPES.has(el.type)) {
         const from = ensure(el.from, 'node (implicit)');
         const to = ensure(el.to, 'node (implicit)');
@@ -162,6 +170,59 @@ export function analyze(text: string): Analysis {
   for (const sym of symbols.values()) {
     const decl = declarationOf(sym.id);
     if (decl) sym.range = tokenRange(decl);
+  }
+
+  // Git graphs: replay branch names to catch checkouts/merges of unknown branches
+  if (diagram.type === 'gitgraph') {
+    const firstUse = (name: string) => {
+      const occ = occurrences.get(name);
+      if (occ?.length) return tokenRange(occ[0]);
+      const quoted = lexResult.tokens.find(t => t.image === `"${name}"`);
+      return quoted ? tokenRange(quoted) : { start: { line: 0, character: 0 }, end: { line: 0, character: 1 } };
+    };
+    const commands = (diagram.elements as any[]).filter(e => e.type === 'git');
+    const branches = new Set<string>([commands[0]?.command === 'checkout' && commands[0].id ? commands[0].id : 'main']);
+    let current = [...branches][0];
+    const commitIds = new Set<string>();
+    for (const cmd of commands) {
+      if ((cmd.command === 'commit' || cmd.command === 'merge') && cmd.id) {
+        if (commitIds.has(cmd.id)) diagnostics.push({ severity: 'warning', message: `Commit id "${cmd.id}" is used more than once`, range: firstUse(cmd.id) });
+        commitIds.add(cmd.id);
+      }
+      if (cmd.command === 'branch') {
+        const from = cmd.properties?.from;
+        if (from !== undefined && !branches.has(from) && !commitIds.has(from)) {
+          diagnostics.push({ severity: 'warning', message: `Unknown commit or branch "${from}"`, range: firstUse(from) });
+        }
+        branches.add(cmd.id);
+        current = cmd.id;
+      } else if (cmd.command === 'checkout') {
+        if (!branches.has(cmd.id)) {
+          diagnostics.push({ severity: 'warning', message: `Unknown branch "${cmd.id}" (create it with \`branch ${cmd.id}\`)`, range: firstUse(cmd.id) });
+          branches.add(cmd.id);
+        }
+        current = cmd.id;
+      } else if (cmd.command === 'merge') {
+        if (!branches.has(cmd.ref)) diagnostics.push({ severity: 'warning', message: `Unknown branch "${cmd.ref}"`, range: firstUse(cmd.ref) });
+        else if (cmd.ref === current) diagnostics.push({ severity: 'warning', message: `Cannot merge "${cmd.ref}" into itself`, range: firstUse(cmd.ref) });
+      }
+    }
+  }
+
+  // Timelines: values that are not dates or numbers
+  if (diagram.type === 'timeline') {
+    const isTime = (v?: string) => v === undefined || /^-?\d{1,6}(-\d{1,2}(-\d{1,2})?)?([T ].*)?$/.test(String(v).trim()) || /^-?\d+(\.\d+)?$/.test(String(v).trim());
+    for (const el of diagram.elements as any[]) {
+      const values = el.type === 'timeline-event' ? [el.at] : el.type === 'timeline-period' ? [el.start, el.end] : [];
+      if (el.type === 'timeline-event' && !el.at) {
+        diagnostics.push({ severity: 'warning', message: `Event "${el.id}" has no date (write \`: "2024-03-01"\` or [at: ...])`, range: tokenRange(declarationOf(el.id) ?? lexResult.tokens[0]) });
+      } else if (el.type === 'timeline-period' && !el.start) {
+        diagnostics.push({ severity: 'warning', message: `Period "${el.id}" has no start`, range: tokenRange(declarationOf(el.id) ?? lexResult.tokens[0]) });
+      }
+      for (const v of values) {
+        if (v && !isTime(v)) diagnostics.push({ severity: 'warning', message: `"${v}" is not a date (YYYY-MM-DD, YYYY-MM) or number`, range: tokenRange(declarationOf(el.id) ?? lexResult.tokens[0]) });
+      }
+    }
   }
 
   // Warn about edges to ids that are only ever mentioned once in a style block
@@ -211,6 +272,17 @@ export function hoverAt(analysis: Analysis, position: Position): string | undefi
   } else if (el?.type === 'gantt-task') {
     lines.push('', `Start: ${el.start ?? 'after dependencies'} · Duration: ${el.duration ?? '1'}`);
     if (el.dependencies?.length) lines.push('', `Depends on: ${el.dependencies.join(', ')}`);
+  } else if (el?.type === 'timeline-event') {
+    lines.push('', `At: ${el.at || '?'}`);
+    if (el.properties?.description) lines.push('', el.properties.description);
+  } else if (el?.type === 'timeline-period') {
+    lines.push('', `From ${el.start || '?'} to ${el.end ?? (el.duration ? `+${el.duration}` : '?')}`);
+    if (el.properties?.description) lines.push('', el.properties.description);
+  } else if (el?.type === 'git' && el.command !== 'branch') {
+    if (el.command === 'merge') lines.push('', `Merge of \`${el.ref}\``);
+    if (el.properties?.tag) lines.push('', `Tag: ${el.properties.tag}`);
+  } else if (el?.type === 'git' && el.properties?.from) {
+    lines.push('', `From: \`${el.properties.from}\``);
   } else if (el?.type === 'variable') {
     lines.push('', `= \`${el.value}\``);
   } else if (el?.type === 'mixin') {
@@ -224,9 +296,9 @@ export function hoverAt(analysis: Analysis, position: Position): string | undefi
   return lines.join('\n');
 }
 
-const DIAGRAM_KEYWORDS = ['flowchart', 'sequence', 'erd', 'class', 'state', 'c4', 'gantt', 'mindmap', 'net'];
+const DIAGRAM_KEYWORDS: string[] = [...DIAGRAM_TYPES];
 const ELEMENT_KEYWORDS: Record<string, string[]> = {
-  flowchart: ['node', 'style', 'set', 'mixin', '@import'],
+  flowchart: ['node', 'lane', 'style', 'set', 'mixin', '@import'],
   sequence: ['activate', 'deactivate', 'note', 'style'],
   erd: ['pk', 'style'],
   class: ['class', 'interface', 'abstract', 'note', 'style'],
@@ -234,7 +306,9 @@ const ELEMENT_KEYWORDS: Record<string, string[]> = {
   c4: ['person', 'system', 'container', 'component', 'boundary', 'style'],
   gantt: ['task', 'milestone'],
   mindmap: [],
-  net: ['node', 'boundary', 'style', 'set', 'mixin']
+  net: ['node', 'boundary', 'style', 'set', 'mixin'],
+  timeline: ['event', 'period'],
+  gitgraph: ['commit', 'branch', 'checkout', 'merge']
 };
 
 export const PROPERTY_KEYS: Record<string, string> = {
@@ -249,9 +323,13 @@ export const PROPERTY_KEYS: Record<string, string> = {
   mixin: 'Apply a mixin',
   description: 'C4 description',
   technology: 'C4 technology',
-  start: 'Gantt start (day offset or date)',
+  start: 'Gantt start (day offset or date) or timeline period start',
   duration: 'Gantt duration (e.g. 5, 3d, 2w)',
   dependsOn: 'Gantt dependencies (comma separated)',
+  at: 'Timeline event date, e.g. "2024-03-01", "2024-03" or 1969',
+  end: 'Timeline period end date',
+  tag: 'Git tag on a commit, e.g. "v1.0.0"',
+  from: 'Git branch start: a commit id or branch name',
   'layout.direction': 'ELK direction for this subgraph: DOWN | RIGHT | UP | LEFT',
   x: 'Pinned x position',
   y: 'Pinned y position'

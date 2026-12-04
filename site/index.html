@@ -6,7 +6,7 @@
   <title>GraphiteDL: diagrams as plain text</title>
   <meta name="description" content="GraphiteDL is a text-to-diagram language and toolchain. Write flowcharts, sequence diagrams, ERDs, class, state, C4, Gantt, mind map and network diagrams as text, and render them to SVG, PNG, PDF, draw.io or the terminal.">
   <meta property="og:title" content="GraphiteDL: diagrams as plain text">
-  <meta property="og:description" content="Nine diagram types, one small language. Render to SVG, PNG, PDF, draw.io, Canvas or the terminal from the CLI, CI, Markdown, VS Code or the browser.">
+  <meta property="og:description" content="Eleven diagram types, one small language. Render to SVG, PNG, PDF, draw.io, Canvas or the terminal from the CLI, CI, Markdown, VS Code or the browser.">
 <!-- include:head -->
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <script>(function(){try{var t=localStorage.getItem('graphitedl-theme');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
@@ -49,7 +49,7 @@
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">Write the diagram. <span class="line2">Commit the text.</span></h1>
     <div class="hero-intro">
-      <p>GraphiteDL is a small language for <strong>nine kinds of diagram</strong> and a toolchain that renders them to SVG, PNG, PDF, draw.io, Canvas or your terminal. Diagrams live in <code>.gr</code> files next to your code, show up in diffs, and are rebuilt by CI when they change.</p>
+      <p>GraphiteDL is a small language for <strong>eleven kinds of diagram</strong> and a toolchain that renders them to SVG, PNG, PDF, draw.io, Canvas or your terminal. Diagrams live in <code>.gr</code> files next to your code, show up in diffs, and are rebuilt by CI when they change.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="docs/">Get started</a>
         <a class="btn btn-ghost" href="docs/syntax.html">Learn the syntax</a>
@@ -67,6 +67,9 @@
         <button role="tab" id="t-gantt" aria-controls="p-gantt" aria-selected="false" tabindex="-1" data-file="gantt.gr">gantt</button>
         <button role="tab" id="t-mindmap" aria-controls="p-mindmap" aria-selected="false" tabindex="-1" data-file="mindmap.gr">mindmap</button>
         <button role="tab" id="t-net" aria-controls="p-net" aria-selected="false" tabindex="-1" data-file="net.gr">net</button>
+        <button role="tab" id="t-swimlanes" aria-controls="p-swimlanes" aria-selected="false" tabindex="-1" data-file="swimlanes.gr">lanes</button>
+        <button role="tab" id="t-timeline" aria-controls="p-timeline" aria-selected="false" tabindex="-1" data-file="timeline.gr">timeline</button>
+        <button role="tab" id="t-gitgraph" aria-controls="p-gitgraph" aria-selected="false" tabindex="-1" data-file="gitgraph.gr">gitgraph</button>
       </div>
 
       <div class="board-panel" role="tabpanel" id="p-flowchart" aria-labelledby="t-flowchart">
@@ -259,6 +262,63 @@
           <div class="board-canvas">
             <img class="on-light" src="diagrams/net.svg" alt="Network diagram: Internet through a firewall to two web servers in an app tier, both connected to a database." loading="lazy">
             <img class="on-dark" src="diagrams/net-dark.svg" alt="Network diagram: Internet through a firewall to two web servers in an app tier, both connected to a database." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-swimlanes" aria-labelledby="t-swimlanes" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/swimlanes.gr">flowchart {
+  lane customer "Customer" {
+    order "Place order" -&gt; pay "Pay"
+  }
+  lane shop "Shop" {
+    check "In stock?" {}
+    ship "Ship"
+  }
+  pay -&gt; check
+  check -&gt; ship : "yes"
+  check -&gt; order : "no"
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/swimlanes.svg" alt="Swimlane flowchart: the customer places an order and pays; the shop checks stock, ships if yes, and sends the customer back to ordering if no." loading="lazy">
+            <img class="on-dark" src="diagrams/swimlanes-dark.svg" alt="Swimlane flowchart: the customer places an order and pays; the shop checks stock, ships if yes, and sends the customer back to ordering if no." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-timeline" aria-labelledby="t-timeline" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/timeline.gr">timeline {
+  period build "Build" [start: "2024-02-01", end: "2024-04-30"]
+  period beta "Beta" [start: "2024-05-01", duration: 6w]
+  event kickoff "Kickoff" : "2024-02-01"
+  event alpha "Alpha" : "2024-04-15"
+  event launch "Launch" [at: "2024-06-17", description: "General availability"]
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/timeline.svg" alt="Timeline from February to June 2024: Build and Beta periods under the axis, Kickoff, Alpha and Launch events above it." loading="lazy">
+            <img class="on-dark" src="diagrams/timeline-dark.svg" alt="Timeline from February to June 2024: Build and Beta periods under the axis, Kickoff, Alpha and Launch events above it." loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel" role="tabpanel" id="p-gitgraph" aria-labelledby="t-gitgraph" hidden>
+        <div class="board-body">
+          <div class="board-source"><pre><code class="lang-graphite" data-src="diagrams/gitgraph.gr">gitgraph {
+  commit "Initial commit"
+  branch develop
+  commit "Set up CI"
+  branch "feature/search"
+  commit "Add search"
+  checkout develop
+  merge "feature/search"
+  checkout main
+  merge develop [tag: "v1.0"]
+}</code></pre></div>
+          <div class="board-canvas">
+            <img class="on-light" src="diagrams/gitgraph.svg" alt="Git graph: main, develop and feature/search branches; the feature is merged into develop, then develop into main, tagged v1.0." loading="lazy">
+            <img class="on-dark" src="diagrams/gitgraph-dark.svg" alt="Git graph: main, develop and feature/search branches; the feature is merged into develop, then develop into main, tagged v1.0." loading="lazy">
           </div>
         </div>
       </div>

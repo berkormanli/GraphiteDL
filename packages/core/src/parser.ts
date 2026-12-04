@@ -1,6 +1,6 @@
 import { EmbeddedActionsParser, TokenType } from 'chevrotain';
 import * as t from './lexer';
-import { GraphiteDiagram, DiagramElement, NodeDefinition, EdgeDefinition, StyleBlock, SequenceAction, NoteDefinition, ERDEntity, ERDRelationship, ERDAttribute, ClassDefinition, ClassRelationship, ClassMember, VariableDefinition, MixinDefinition, ImportDefinition, C4Element, C4Boundary, GanttTask, GanttMilestone, MindMapNode } from './ast';
+import { GraphiteDiagram, DiagramElement, NodeDefinition, EdgeDefinition, StyleBlock, SequenceAction, NoteDefinition, ERDEntity, ERDRelationship, ERDAttribute, ClassDefinition, ClassRelationship, ClassMember, VariableDefinition, MixinDefinition, ImportDefinition, C4Element, C4Boundary, GanttTask, GanttMilestone, MindMapNode, FlowchartLane, TimelineEvent, TimelinePeriod, GitCommand } from './ast';
 
 /** Tokens that may be used wherever an identifier is expected (keywords are contextual). */
 const IDENTIFIER_LIKE: TokenType[] = t.allTokens.filter(tok =>
@@ -13,6 +13,9 @@ const CARDINALITIES: TokenType[] = [t.OneToMany, t.ManyToOne, t.OneToOne, t.Many
 const ALL_ARROWS: TokenType[] = [...EDGE_ARROWS, ...CLASS_ARROWS, ...CARDINALITIES];
 
 const isOneOf = (tokenType: TokenType | undefined, set: TokenType[]) => !!tokenType && set.includes(tokenType);
+
+/** Statement keywords of a git graph: never read as an optional commit id. */
+const GIT_KEYWORDS: TokenType[] = [t.Commit, t.Branch, t.Checkout, t.Merge, t.Style, t.Set, t.Mixin];
 
 export class GraphiteParser extends EmbeddedActionsParser {
   private currentType: GraphiteDiagram['type'] = 'flowchart';
@@ -93,6 +96,20 @@ export class GraphiteParser extends EmbeddedActionsParser {
         this.MANY9(() => { push(this.SUBRULE9(this.element)); });
         this.CONSUME8(t.RCurly);
       }},
+      { ALT: () => {
+        this.CONSUME(t.Timeline);
+        this.currentType = type = 'timeline';
+        this.CONSUME9(t.LCurly);
+        this.many(10, () => { push(this.SUBRULE(this.timelineElement)); });
+        this.CONSUME9(t.RCurly);
+      }},
+      { ALT: () => {
+        this.CONSUME(t.GitGraph);
+        this.currentType = type = 'gitgraph';
+        this.consume(10, t.LCurly);
+        this.many(11, () => { push(this.SUBRULE(this.gitElement)); });
+        this.consume(10, t.RCurly);
+      }},
       {
         GATE: () => !this.isDiagramHeader(),
         ALT: () => {
@@ -109,7 +126,7 @@ export class GraphiteParser extends EmbeddedActionsParser {
   private isDiagramHeader(): boolean {
     const la1 = this.LA(1).tokenType;
     if (la1 === t.Flowchart) return true;
-    const headers = [t.Sequence, t.ERD, t.Class, t.State, t.C4, t.Gantt, t.MindMap, t.Net];
+    const headers = [t.Sequence, t.ERD, t.Class, t.State, t.C4, t.Gantt, t.MindMap, t.Net, t.Timeline, t.GitGraph];
     return headers.includes(la1) && this.LA(2).tokenType === t.LCurly;
   }
 
@@ -130,11 +147,38 @@ export class GraphiteParser extends EmbeddedActionsParser {
     ]);
   });
 
+  /** Statements allowed in a timeline body */
+  private timelineElement = this.RULE('timelineElement', () => {
+    return this.OR([
+      { ALT: () => this.SUBRULE(this.timelineEvent) },
+      { ALT: () => this.SUBRULE(this.timelinePeriod) },
+      { ALT: () => this.SUBRULE(this.styleBlock) },
+      { ALT: () => this.SUBRULE(this.variableDefinition) },
+      { ALT: () => this.SUBRULE(this.mixinDefinition) },
+      { ALT: () => this.SUBRULE(this.importDefinition) }
+    ]);
+  });
+
+  /** Statements allowed in a git graph body */
+  private gitElement = this.RULE('gitElement', () => {
+    return this.OR([
+      { ALT: () => this.SUBRULE(this.gitCommand) },
+      { ALT: () => this.SUBRULE(this.styleBlock) },
+      { ALT: () => this.SUBRULE(this.variableDefinition) },
+      { ALT: () => this.SUBRULE(this.mixinDefinition) },
+      { ALT: () => this.SUBRULE(this.importDefinition) }
+    ]);
+  });
+
   private element = this.RULE('element', () => {
     return this.OR([
       {
         GATE: () => this.currentType === 'mindmap' && isOneOf(this.LA(1).tokenType, IDENTIFIER_LIKE),
         ALT: () => this.SUBRULE(this.mindMapNode)
+      },
+      {
+        GATE: () => this.currentType === 'flowchart' && this.LA(1).tokenType === t.Lane && isOneOf(this.LA(2).tokenType, IDENTIFIER_LIKE),
+        ALT: () => this.SUBRULE(this.flowchartLane)
       },
       { ALT: () => this.SUBRULE(this.styleBlock) },
       { ALT: () => this.SUBRULE(this.variableDefinition) },
@@ -370,6 +414,122 @@ export class GraphiteParser extends EmbeddedActionsParser {
     });
 
     return { type: 'mindmap-node', id, label, children } as MindMapNode;
+  });
+
+  /** `lane id "Label" [props] { ...nodes and edges... }` */
+  private flowchartLane = this.RULE('flowchartLane', () => {
+    this.CONSUME(t.Lane);
+    const id = this.SUBRULE(this.anyIdentifier);
+    let label = id;
+    this.OPTION(() => {
+      label = this.CONSUME(t.StringLiteral).image.slice(1, -1);
+    });
+    let properties: Record<string, string> | undefined;
+    this.OPTION1(() => {
+      properties = this.SUBRULE(this.propertyList);
+    });
+    const children: DiagramElement[] = [];
+    this.CONSUME(t.LCurly);
+    this.MANY(() => {
+      const el = this.SUBRULE(this.element);
+      if (Array.isArray(el)) children.push(...el); else children.push(el);
+    });
+    this.CONSUME(t.RCurly);
+    const lane: FlowchartLane = { type: 'lane', id, label, children };
+    if (properties) lane.properties = properties;
+    return lane;
+  });
+
+  /** `event id "Label" : "2024-03-01" [props]` or `event id "Label" [at: 1969]` */
+  private timelineEvent = this.RULE('timelineEvent', () => {
+    this.CONSUME(t.Event);
+    const id = this.SUBRULE(this.anyIdentifier);
+    let label = id;
+    this.OPTION(() => {
+      label = this.CONSUME(t.StringLiteral).image.slice(1, -1);
+    });
+    let at = '';
+    this.OPTION1(() => {
+      this.CONSUME(t.Colon);
+      at = this.SUBRULE(this.scalarValue);
+    });
+    let properties: Record<string, string> | undefined;
+    this.OPTION2(() => {
+      properties = this.SUBRULE(this.propertyList);
+    });
+    const event: TimelineEvent = { type: 'timeline-event', id, label, at: at || properties?.at || properties?.date || '' };
+    if (properties) event.properties = properties;
+    return event;
+  });
+
+  /** `period id "Label" [start: "2024-01-01", end: "2024-03-31"]` (or `duration: 6w` instead of `end`) */
+  private timelinePeriod = this.RULE('timelinePeriod', () => {
+    this.CONSUME(t.Period);
+    const id = this.SUBRULE(this.anyIdentifier);
+    let label = id;
+    this.OPTION(() => {
+      label = this.CONSUME(t.StringLiteral).image.slice(1, -1);
+    });
+    let properties: Record<string, string> = {};
+    this.OPTION1(() => {
+      properties = this.SUBRULE(this.propertyList);
+    });
+    const period: TimelinePeriod = { type: 'timeline-period', id, label, start: properties.start ?? properties.from ?? '', properties };
+    const end = properties.end ?? properties.to;
+    if (end !== undefined) period.end = end;
+    if (properties.duration !== undefined) period.duration = properties.duration;
+    return period;
+  });
+
+  /** A branch name: an identifier or a quoted name such as `"feature/login"` */
+  private gitRef = this.RULE('gitRef', () => {
+    return this.OR([
+      { ALT: () => this.SUBRULE(this.anyIdentifier) },
+      { ALT: () => this.CONSUME(t.StringLiteral).image.slice(1, -1) }
+    ]);
+  });
+
+  /**
+   * Git graph statements, applied in order:
+   *   commit [id] ["message"] [props]
+   *   branch name [from: ref]
+   *   checkout name
+   *   merge name [id] ["message"] [props]
+   * The optional id and message must be on the same line as the keyword.
+   */
+  private gitCommand = this.RULE('gitCommand', () => {
+    const sameLine = (keyword: { startLine?: number }) => this.LA(1).startLine === keyword.startLine;
+    const optionalId = (keyword: { startLine?: number }) =>
+      sameLine(keyword) && isOneOf(this.LA(1).tokenType, IDENTIFIER_LIKE) && !isOneOf(this.LA(1).tokenType, GIT_KEYWORDS);
+
+    return this.OR([
+      { ALT: () => {
+        const keyword = this.CONSUME(t.Commit);
+        const cmd: GitCommand = { type: 'git', command: 'commit' };
+        this.OPTION({ GATE: () => optionalId(keyword), DEF: () => { cmd.id = this.SUBRULE(this.anyIdentifier); } });
+        this.OPTION1({ GATE: () => sameLine(keyword), DEF: () => { cmd.message = this.CONSUME(t.StringLiteral).image.slice(1, -1); } });
+        this.OPTION2(() => { cmd.properties = this.SUBRULE(this.propertyList); });
+        return cmd;
+      }},
+      { ALT: () => {
+        this.CONSUME(t.Branch);
+        const cmd: GitCommand = { type: 'git', command: 'branch', id: this.SUBRULE(this.gitRef) };
+        this.OPTION3(() => { cmd.properties = this.SUBRULE1(this.propertyList); });
+        return cmd;
+      }},
+      { ALT: () => {
+        this.CONSUME(t.Checkout);
+        return { type: 'git', command: 'checkout', id: this.SUBRULE1(this.gitRef) } as GitCommand;
+      }},
+      { ALT: () => {
+        const keyword = this.CONSUME(t.Merge);
+        const cmd: GitCommand = { type: 'git', command: 'merge', ref: this.SUBRULE2(this.gitRef) };
+        this.OPTION4({ GATE: () => optionalId(keyword), DEF: () => { cmd.id = this.SUBRULE1(this.anyIdentifier); } });
+        this.OPTION5({ GATE: () => sameLine(keyword), DEF: () => { cmd.message = this.CONSUME1(t.StringLiteral).image.slice(1, -1); } });
+        this.OPTION6(() => { cmd.properties = this.SUBRULE2(this.propertyList); });
+        return cmd;
+      }}
+    ]);
   });
 
   private stateDefinition = this.RULE('stateDefinition', () => {

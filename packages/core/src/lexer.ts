@@ -70,6 +70,18 @@ export const Note = keyword('Note', /note/);
 export const Interface = keyword('Interface', /interface/);
 export const Abstract = keyword('Abstract', /abstract/);
 export const PK = keyword('PK', /pk/i);
+// Swimlanes (flowcharts)
+export const Lane = keyword('Lane', /lane/);
+// Timelines
+export const Timeline = keyword('Timeline', /timeline/);
+export const Event = keyword('Event', /event/);
+export const Period = keyword('Period', /period/);
+// Git graphs
+export const GitGraph = keyword('GitGraph', /gitgraph/i);
+export const Commit = keyword('Commit', /commit/);
+export const Branch = keyword('Branch', /branch/);
+export const Checkout = keyword('Checkout', /checkout/);
+export const Merge = keyword('Merge', /merge/);
 
 // Relationships (Order: Longest first)
 // ERD Cardinality (Crow's Foot)
@@ -171,6 +183,15 @@ export const allTokens = [
   Interface,
   Abstract,
   PK,
+  Lane,
+  Timeline,
+  Event,
+  Period,
+  GitGraph,
+  Commit,
+  Branch,
+  Checkout,
+  Merge,
   OneToMany,
   ManyToOne,
   OneToOne,

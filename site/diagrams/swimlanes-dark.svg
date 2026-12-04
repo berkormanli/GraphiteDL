@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="899" height="276" viewBox="-20 -20 899 276" role="img" aria-labelledby="title desc">
+      <title id="title">Graphite Diagram</title>
+      <desc id="desc">A flowchart diagram showing relationships between elements.</desc>
+      <rect width="100%" height="100%" fill="#1e1e1e" />
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#999999" />
+        </marker>
+        <marker id="arrowhead-start" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+          <polygon points="10 0, 0 3.5, 10 7" fill="#999999" />
+        </marker>
+        <marker id="many-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="10" y1="0" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="10" x2="0" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="circle-end" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <circle cx="5" cy="5" r="4" fill="#1e1e1e" stroke="#999999" stroke-width="1.5" />
+        </marker>
+        <marker id="one-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="2" y1="0" x2="2" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="one" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+          <line x1="5" y1="0" x2="5" y2="10" stroke="#999999" stroke-width="2" />
+          <line x1="8" y1="0" x2="8" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="many" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <line x1="0" y1="0" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="0" y1="10" x2="10" y2="5" stroke="#999999" stroke-width="2" />
+          <line x1="10" y1="0" x2="10" y2="10" stroke="#999999" stroke-width="2" />
+        </marker>
+        <marker id="inheritance" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <marker id="composition" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#999999" />
+        </marker>
+        <marker id="aggregation" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto">
+          <polygon points="0 6, 6 0, 12 6, 6 12" fill="#1e1e1e" stroke="#999999" stroke-width="1" />
+        </marker>
+        <style>
+    .node-rect { stroke-width: 2px; rx: 8; ry: 8; transition: all 0.3s ease-in-out; }
+    .node-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #eeeeee; transition: all 0.3s ease-in-out; }
+    .edge-path { fill: none; stroke-width: 1.5px; transition: all 0.3s ease-in-out; }
+    .edge-label { font-family: sans-serif; font-size: 12px; fill: #999999; text-anchor: middle; transition: all 0.3s ease-in-out; }
+    .activation-rect { fill: #3d3d3d; stroke: #bbbbbb; stroke-width: 1px; transition: all 0.3s ease-in-out; }
+    .note-rect { fill: #444433; stroke: #666644; stroke-width: 1px; rx: 4; ry: 4; transition: all 0.3s ease-in-out; }
+    .note-text { font-family: sans-serif; font-size: 11px; fill: #eeeeee; text-anchor: middle; dominant-baseline: middle; transition: all 0.3s ease-in-out; }
+    .lifeline { stroke: #444444; stroke-dasharray: 5,5; transition: all 0.3s ease-in-out; }
+    .edge-label { paint-order: stroke; stroke: #1e1e1e; stroke-width: 4px; stroke-linejoin: round; }
+    g { transition: transform 0.3s ease-in-out; }
+    .debug-active { 
+      filter: drop-shadow(0 0 5px #ffcc00);
+      stroke: #ffcc00 !important;
+      stroke-width: 3px !important;
+    }
+  </style>
+      </defs>
+      <g role="presentation">
+        <rect x="0" y="0" width="859" height="108" fill="#262a30" stroke="#444444" stroke-width="1" data-role="lane" />
+<rect x="0" y="0" width="88" height="108" fill="#2a2a2a" stroke="#444444" stroke-width="1" data-role="lane-header" />
+<text x="44" y="54" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="bold" fill="#eeeeee" data-role="lane-label">Customer</text>
+<rect x="0" y="108" width="859" height="128" fill="#22252a" stroke="#444444" stroke-width="1" data-role="lane" />
+<rect x="0" y="108" width="88" height="128" fill="#2a2a2a" stroke="#444444" stroke-width="1" data-role="lane-header" />
+<text x="44" y="172" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="bold" fill="#eeeeee" data-role="lane-label">Shop</text>
+        
+    <g transform="translate(112, 24)" id="node-order" data-id="order" class="draggable " role="group" aria-label="Node: Place order">
+      
+      <rect class="node-rect" width="120" height="60" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="60" y="30">Place order</text>
+    </g>
+    
+
+    <g transform="translate(282, 24)" id="node-pay" data-id="pay" class="draggable " role="group" aria-label="Node: Pay">
+      
+      <rect class="node-rect" width="120" height="60" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="60" y="30">Pay</text>
+    </g>
+    
+
+    <g transform="translate(452, 132)" id="node-check" data-id="check" class="draggable " role="group" aria-label="Node: In stock?">
+      
+      <polygon class="node-rect node-shape-diamond" points="70,0 140,40 70,80 0,40" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="70" y="40">In stock?</text>
+    </g>
+    
+
+    <g transform="translate(715, 142)" id="node-ship" data-id="ship" class="draggable " role="group" aria-label="Node: Ship">
+      
+      <rect class="node-rect" width="120" height="60" rx="8" ry="8" style="fill: #2d2d2d; stroke: #bbbbbb;" />
+      
+      <text class="node-label" x="60" y="30">Ship</text>
+    </g>
+    
+        
+        
+    <g role="group" aria-label="Connection from order to pay" class="">
+ <path class="edge-path" id="edge-order-pay-0" d="M 232 54 L 282 54" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from pay to check" class="">
+ <path class="edge-path" id="edge-pay-check-1" d="M 402 54 L 427 54 L 427 172 L 452 172" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      
+    </g>
+    
+
+    <g role="group" aria-label="Connection from check to ship: yes" class="">
+ <path class="edge-path" id="edge-check-ship-2" d="M 592 172 L 715 172" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="653.5" y="166">yes</text>
+    </g>
+    
+
+    <g role="group" aria-label="Connection from check to order: no" class="">
+ <path class="edge-path" id="edge-check-order-3" d="M 522 132 L 522 96 L 172 96 L 172 84" style="stroke: #999999; stroke-dasharray: none; marker-start: none; marker-end: url(#arrowhead);" />
+      <text class="edge-label" x="347" y="90">no</text>
+    </g>
+    
+        
+      </g>
+    </svg>

@@ -1,0 +1,11 @@
+gitgraph {
+  commit "Initial commit"
+  branch develop
+  commit "Set up CI"
+  branch "feature/search"
+  commit "Add search"
+  checkout develop
+  merge "feature/search"
+  checkout main
+  merge develop [tag: "v1.0"]
+}

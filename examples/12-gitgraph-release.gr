@@ -1,0 +1,31 @@
+// Git Graph Example
+// Git flow: feature branches into develop, releases and a hotfix on main
+
+gitgraph {
+  commit init "Initial commit"
+  commit "Add README"
+
+  branch develop
+  commit "Set up CI"
+
+  branch "feature/login"
+  commit "Login form"
+  commit "Session handling"
+
+  checkout develop
+  commit "Bump dependencies"
+  merge "feature/login" "Merge login"
+
+  checkout main
+  merge develop [tag: "v1.0.0"]
+
+  branch hotfix
+  commit fix "Fix crash on empty cart"
+
+  checkout main
+  merge hotfix [tag: "v1.0.1"]
+
+  checkout develop
+  merge main
+  commit "Start v1.1"
+}
