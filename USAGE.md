@@ -169,6 +169,66 @@ import { renderCanvas } from '@graphite/renderer-canvas';
 renderCanvas(diagram, layout, canvas.getContext('2d')!, { theme: 'dark' });
 ```
 
+Calling `renderSVG` yourself in a browser? MathJax for `$...$` labels is a separate chunk
+there, so load it first (it is fetched only when the diagram has formulas; under Node it
+is always loaded and this resolves immediately):
+
+```typescript
+import { renderSVG, prepareMath } from '@graphite/renderer-svg';
+await prepareMath(diagram);
+const svg = renderSVG(diagram, layout);
+```
+
+### Embedding an editor
+
+`@graphite/editor` is the playground's editor without the playground: a CodeMirror source
+pane with Graphite highlighting and error underlines, an error bar, and a live preview that
+keeps the last valid diagram on screen while the source is broken.
+
+```typescript
+import { mountGraphiteEditor } from '@graphite/editor';
+
+// Fills the element (give it a height); stacks vertically below 720px wide.
+const editor = mountGraphiteEditor(document.getElementById('diagram-editor')!, {
+  value: source,
+  theme: 'light',
+  onChange: source => save(source),
+  onErrors: errors => setCanSave(errors.length === 0)
+});
+
+editor.setValue(aiResult.source);   // one undoable change
+editor.getValue();
+editor.setTheme('dark');
+editor.setReadOnly(true);
+editor.destroy();
+```
+
+To place the pieces in your own layout pass `{ code, preview?, errors? }` instead of an
+element; `preview` may be an existing `<graphite-diagram>`. Extra CodeMirror extensions go in
+`extensions` (the playground passes `yCollab` there for real-time collaboration). Restyle the
+built-in layout through the `--ge-*` custom properties listed in
+[packages/editor/src/styles.ts](packages/editor/src/styles.ts).
+
+### AI from your own backend
+
+`GraphiteAI` can run in the browser with a user-supplied key (as the playground does), but
+in an application keep the key on the server and inject your own client. Anything with an
+OpenAI-style `chat.completions.create` works; the `openai` SDK is only loaded when no client
+is given.
+
+```typescript
+import { GraphiteAI } from '@graphite/ai';
+
+const ai = new GraphiteAI({ client: myChatClient, model: 'gpt-4o-mini', language: 'Turkish' });
+
+const created = await ai.generate('purchase approval flow with manager and finance steps');
+const edited = await ai.editDiagram(created.source, 'add a rejection path back to the requester');
+// { source, valid, errors, repairs, usage: { promptTokens, completionTokens, totalTokens } | null }
+```
+
+Every result is checked with the parser and sent back to the model for repair (up to
+`maxRepairAttempts`, default 2); `usage` adds up the tokens of all those requests.
+
 ## VS Code
 
 The `graphite-vscode` extension (`packages/vscode-extension`) provides:

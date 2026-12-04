@@ -173,11 +173,12 @@ C4, mind map, network, timeline and git graph diagrams, and flowchart swimlanes,
 | [`@graphite/cloud-api`](packages/cloud-api) | Save, version and share diagrams |
 | [`@graphite/playground`](packages/playground) | Browser editor with live preview, collaboration, sharing, AI and exports |
 | [`@graphite/web-component`](packages/web-component) | `<graphite-diagram src="…">` |
+| [`@graphite/editor`](packages/editor) | Embeddable editor: highlighted source, inline errors, live preview (`mountGraphiteEditor`) |
 | [`@graphite/remark-graphite`](packages/remark-graphite) | remark plugin |
 | [`@graphite/markdown-it-graphite`](packages/markdown-it-graphite) | markdown-it plugin (placeholder, web component, image URL or inline SVG) |
 | [`@graphite/language-server`](packages/language-server) | LSP: diagnostics, completion, hover, definition, references, outline |
 | [`graphite-vscode`](packages/vscode-extension) | VS Code extension: highlighting, LSP, preview with drag-to-pin, exports |
-| [`@graphite/ai`](packages/ai) | Text-to-diagram and image-to-diagram with validation and repair |
+| [`@graphite/ai`](packages/ai) | Text-to-diagram, AI edits of existing diagrams and image-to-diagram, with validation and repair |
 | [`@graphite/autodoc-typescript`](packages/autodoc-typescript) | Class and sequence diagrams from TypeScript |
 | [`@graphite/autodoc-python`](packages/autodoc-python) | Class diagrams from Python |
 | [`@graphite/autodoc-go`](packages/autodoc-go) | Class diagrams from Go |

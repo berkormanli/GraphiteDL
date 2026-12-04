@@ -1,4 +1,3 @@
-import OpenAI from 'openai';
 import { parseGraphite, GraphiteDiagram } from '@graphite/core';
 
 /**
@@ -9,13 +8,27 @@ import { parseGraphite, GraphiteDiagram } from '@graphite/core';
 export interface ChatClient {
   chat: {
     completions: {
-      create(body: any): Promise<{ choices: Array<{ message: { content: string | null } }> }>;
+      create(body: any): Promise<ChatCompletion>;
     };
   };
 }
 
+/** The part of an OpenAI-style chat completion that GraphiteAI reads. */
+export interface ChatCompletion {
+  choices: Array<{ message: { content: string | null } }>;
+  /** OpenAI-style usage block; optional because some providers and proxies omit it */
+  usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number } | null;
+}
+
+export interface TokenUsage {
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+}
+
 export interface AIConfig {
-  apiKey: string;
+  /** API key for the built-in OpenAI client. Not needed when `client` is given. */
+  apiKey?: string;
   baseURL?: string;
   /** Text model used for generation and repair */
   model?: string;
@@ -25,6 +38,11 @@ export interface AIConfig {
   client?: ChatClient;
   /** Maximum automatic repair attempts when generated source fails to parse (default 2) */
   maxRepairAttempts?: number;
+  /**
+   * Language for labels the model writes, e.g. "Turkish". Ids stay ASCII identifiers.
+   * Can be overridden per call. Default: the model follows the language of the request.
+   */
+  language?: string;
 }
 
 export type DiagramType = GraphiteDiagram['type'];
@@ -34,7 +52,11 @@ export interface GenerateOptions {
   diagramType?: DiagramType;
   /** Validate the result with the Graphite parser and ask the model to repair errors */
   validate?: boolean;
+  /** Language for labels (overrides AIConfig.language) */
+  language?: string;
 }
+
+export type EditOptions = Omit<GenerateOptions, 'diagramType'>;
 
 export interface ImageToDiagramOptions extends GenerateOptions {
   /** MIME type for binary input (default: detected from magic bytes, else image/png) */
@@ -51,6 +73,11 @@ export interface GenerationResult {
   errors: string[];
   /** Number of repair round-trips that were needed */
   repairs: number;
+  /**
+   * Tokens used across every request this result took (including repairs).
+   * Null when the provider returned no usage block for any of them.
+   */
+  usage: TokenUsage | null;
 }
 
 export const GRAPHITE_SYSTEM_PROMPT = `
@@ -156,30 +183,79 @@ export function validateGraphite(source: string): string[] {
     `${e.line !== undefined ? `line ${e.line}${e.column !== undefined ? `:${e.column}` : ''}: ` : ''}${e.message}`);
 }
 
+interface Completion {
+  text: string;
+  usage: TokenUsage | null;
+}
+
+function readUsage(response: ChatCompletion): TokenUsage | null {
+  const u = response.usage;
+  if (!u) return null;
+  const prompt = Number(u.prompt_tokens);
+  const completion = Number(u.completion_tokens);
+  if (!Number.isFinite(prompt) || !Number.isFinite(completion)) return null;
+  const total = Number(u.total_tokens);
+  return { promptTokens: prompt, completionTokens: completion, totalTokens: Number.isFinite(total) ? total : prompt + completion };
+}
+
+function addUsage(a: TokenUsage | null, b: TokenUsage | null): TokenUsage | null {
+  if (!a) return b;
+  if (!b) return a;
+  return {
+    promptTokens: a.promptTokens + b.promptTokens,
+    completionTokens: a.completionTokens + b.completionTokens,
+    totalTokens: a.totalTokens + b.totalTokens
+  };
+}
+
 export class GraphiteAI {
-  private client: ChatClient;
+  private config: AIConfig;
+  private client: Promise<ChatClient> | undefined;
   private model: string;
   private visionModel: string;
   private maxRepairAttempts: number;
 
   constructor(config: AIConfig) {
-    this.client = config.client ?? (new OpenAI({
-      apiKey: config.apiKey,
-      baseURL: config.baseURL || 'https://api.openai.com/v1',
-      dangerouslyAllowBrowser: true
-    }) as unknown as ChatClient);
+    this.config = config;
+    this.client = config.client ? Promise.resolve(config.client) : undefined;
     this.model = config.model || 'gpt-4o';
     this.visionModel = config.visionModel || this.model;
     this.maxRepairAttempts = config.maxRepairAttempts ?? 2;
   }
 
-  private async complete(messages: any[], model = this.model, temperature = 0.2): Promise<string> {
-    const response = await this.client.chat.completions.create({ model, messages, temperature });
-    return cleanResponse(response.choices?.[0]?.message?.content || '');
+  /** The OpenAI SDK is only loaded when no client was injected. */
+  private getClient(): Promise<ChatClient> {
+    if (!this.client) {
+      const { apiKey, baseURL } = this.config;
+      if (!apiKey) {
+        return Promise.reject(new Error('GraphiteAI needs either an apiKey or a client'));
+      }
+      this.client = import('openai').then(({ default: OpenAI }) => new OpenAI({
+        apiKey,
+        baseURL: baseURL || 'https://api.openai.com/v1',
+        dangerouslyAllowBrowser: true
+      }) as unknown as ChatClient);
+      // Let a failed load (e.g. openai not installed) be retried on the next call
+      this.client.catch(() => { this.client = undefined; });
+    }
+    return this.client;
+  }
+
+  private async complete(messages: any[], model = this.model, temperature = 0.2): Promise<Completion> {
+    const client = await this.getClient();
+    const response = await client.chat.completions.create({ model, messages, temperature });
+    return { text: cleanResponse(response.choices?.[0]?.message?.content || ''), usage: readUsage(response) };
   }
 
   private typeInstruction(options: GenerateOptions = {}) {
     return options.diagramType ? ` Use a "${options.diagramType}" diagram.` : '';
+  }
+
+  private languageInstruction(options: { language?: string } = {}) {
+    const language = options.language ?? this.config.language;
+    return language
+      ? ` Write every label, note and description in ${language}; keep identifiers as ASCII letters, digits and underscores.`
+      : '';
   }
 
   /** Generate Graphite source from a natural-language description. */
@@ -189,15 +265,41 @@ export class GraphiteAI {
 
   /** Generate Graphite source and report whether it is valid. */
   async generate(prompt: string, options: GenerateOptions = {}): Promise<GenerationResult> {
-    const source = await this.complete([
+    const first = await this.complete([
       { role: 'system', content: GRAPHITE_SYSTEM_PROMPT },
-      { role: 'user', content: `Create a Graphite diagram for: ${prompt}${this.typeInstruction(options)}` }
+      { role: 'user', content: `Create a Graphite diagram for: ${prompt}${this.typeInstruction(options)}${this.languageInstruction(options)}` }
     ]);
-    return options.validate === false ? this.unvalidated(source) : this.repairUntilValid(source);
+    return this.finish(first, options);
+  }
+
+  /**
+   * Change an existing diagram according to an instruction ("add a cache between the API
+   * and the database", "make the payment step red") and return the complete updated source.
+   */
+  async editDiagram(source: string, instruction: string, options: EditOptions = {}): Promise<GenerationResult> {
+    const first = await this.complete([
+      { role: 'system', content: GRAPHITE_SYSTEM_PROMPT },
+      {
+        role: 'user',
+        content: [
+          'Apply the requested change to the Graphite diagram below and reply with the complete updated source.',
+          'Keep the diagram type, identifiers, labels, styles, comments and ordering of everything the change does not touch.',
+          `Requested change: ${instruction}${this.languageInstruction(options)}`,
+          '',
+          'Current source:',
+          source
+        ].join('\n')
+      }
+    ]);
+    return this.finish(first, options);
   }
 
   /** Ask the model to fix source given a reported error. */
   async fixDiagram(source: string, error: string): Promise<string> {
+    return (await this.requestFix(source, error)).text;
+  }
+
+  private requestFix(source: string, error: string): Promise<Completion> {
     return this.complete([
       { role: 'system', content: GRAPHITE_SYSTEM_PROMPT },
       { role: 'user', content: `Fix the following Graphite diagram source. Error reported: ${error}\n\nSource:\n${source}` }
@@ -224,10 +326,11 @@ export class GraphiteAI {
       'Preserve every box, label, connection, arrow direction and grouping you can see.',
       'Choose the diagram type that best matches the picture.' + this.typeInstruction(options),
       'If handwriting is ambiguous, pick the most plausible reading.',
-      options.hint ? `Context from the user: ${options.hint}` : ''
+      options.hint ? `Context from the user: ${options.hint}` : '',
+      this.languageInstruction(options).trim()
     ].filter(Boolean).join(' ');
 
-    const source = await this.complete([
+    const first = await this.complete([
       { role: 'system', content: GRAPHITE_SYSTEM_PROMPT },
       {
         role: 'user',
@@ -238,23 +341,29 @@ export class GraphiteAI {
       }
     ], this.visionModel);
 
-    return options.validate === false ? this.unvalidated(source) : this.repairUntilValid(source);
+    return this.finish(first, options);
   }
 
-  private unvalidated(source: string): GenerationResult {
-    const errors = validateGraphite(source);
-    return { source, valid: errors.length === 0, errors, repairs: 0 };
+  private finish(first: Completion, options: GenerateOptions): Promise<GenerationResult> | GenerationResult {
+    if (options.validate === false) {
+      const errors = validateGraphite(first.text);
+      return { source: first.text, valid: errors.length === 0, errors, repairs: 0, usage: first.usage };
+    }
+    return this.repairUntilValid(first);
   }
 
-  private async repairUntilValid(source: string): Promise<GenerationResult> {
-    let current = source;
+  private async repairUntilValid(first: Completion): Promise<GenerationResult> {
+    let current = first.text;
+    let usage = first.usage;
     let errors = validateGraphite(current);
     let repairs = 0;
     while (errors.length > 0 && repairs < this.maxRepairAttempts) {
-      current = await this.fixDiagram(current, errors.join('; '));
+      const fixed = await this.requestFix(current, errors.join('; '));
+      current = fixed.text;
+      usage = addUsage(usage, fixed.usage);
       repairs++;
       errors = validateGraphite(current);
     }
-    return { source: current, valid: errors.length === 0, errors, repairs };
+    return { source: current, valid: errors.length === 0, errors, repairs, usage };
   }
 }

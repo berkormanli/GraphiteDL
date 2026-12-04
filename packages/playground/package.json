@@ -9,19 +9,19 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@codemirror/lang-javascript": "^6.2.2",
-    "@codemirror/theme-one-dark": "^6.1.2",
+    "@codemirror/state": "^6.4.0",
+    "@codemirror/view": "^6.26.0",
+    "@graphite/ai": "workspace:*",
     "@graphite/core": "workspace:*",
+    "@graphite/editor": "workspace:*",
     "@graphite/layout": "workspace:*",
+    "@graphite/renderer-canvas": "workspace:*",
+    "@graphite/renderer-drawio": "workspace:*",
+    "@graphite/renderer-svg": "workspace:*",
     "@graphite/web-component": "workspace:*",
-    "codemirror": "^6.0.1",
     "y-codemirror.next": "^0.3.5",
     "y-webrtc": "^10.3.0",
-    "yjs": "^13.6.29",
-    "@graphite/ai": "workspace:*",
-    "@graphite/renderer-canvas": "workspace:*",
-    "@graphite/renderer-svg": "workspace:*",
-    "@graphite/renderer-drawio": "workspace:*"
+    "yjs": "^13.6.29"
   },
   "devDependencies": {
     "vite": "^5.2.11"
